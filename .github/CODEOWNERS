@@ -1,0 +1,5 @@
+/.github/ @mmap-atlas/owners
+/schema/ @mmap-atlas/owners
+/scripts/ @mmap-atlas/owners
+/src/ @mmap-atlas/owners
+* @mmap-atlas/owners @mmap-atlas/global-admins
