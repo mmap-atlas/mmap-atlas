@@ -1,0 +1,11 @@
+{
+  "states": [
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "geojson": "data/states/ri.geojson",
+      "kml": "data/kml/ri.kml",
+      "count": 9
+    }
+  ]
+}

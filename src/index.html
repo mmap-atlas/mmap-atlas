@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMAP Atlas — Public GIS Directory</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+    header { background: #1e293b; color: #f8fafc; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.1rem; font-weight: 600; }
+    .controls { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; }
+    .controls a { color: #93c5fd; text-decoration: none; }
+    .controls a:hover { text-decoration: underline; }
+    #map { flex: 1; width: 100%; }
+    .popup-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; color: #0f172a; }
+    .popup-row { font-size: 0.85rem; margin-bottom: 3px; color: #334155; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MMAP Atlas — Public GIS Directory</h1>
+    <div class="controls">
+      <span id="record-count">Loading records...</span>
+      <span>|</span>
+      <a href="../data/states/ri.geojson" download>Download GeoJSON</a>
+      <a href="../data/kml/ri.kml" download>Download KML</a>
+    </div>
+  </header>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([41.75, -71.45], 9);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    async function loadAtlas() {
+      try {
+        const manifestRes = await fetch('../data/states.json');
+        const manifest = await manifestRes.json();
+        let total = 0;
+        const bounds = [];
+
+        for (const state of manifest.states) {
+          const res = await fetch('../' + state.geojson);
+          const geojson = await res.json();
+          total += geojson.features.length;
+
+          L.geoJSON(geojson, {
+            onEachFeature: (feature, layer) => {
+              const p = feature.properties;
+              const webLink = p.website ? `<div class="popup-row"><strong>Web:</strong> <a href="${p.website}" target="_blank" rel="noopener">${p.website}</a></div>` : '';
+              const phoneRow = p.phone ? `<div class="popup-row"><strong>Phone:</strong> ${p.phone}</div>` : '';
+              layer.bindPopup(`
+                <div class="popup-title">${p.name}</div>
+                <div class="popup-row">${p.address}, ${p.city}, ${p.state} ${p.zip}</div>
+                <div class="popup-row"><strong>County:</strong> ${p.county} | <strong>ID:</strong> ${p.id}</div>
+                ${phoneRow}
+                ${webLink}
+              `);
+              bounds.push([p.lat, p.lon]);
+            }
+          }).addTo(map);
+        }
+
+        document.getElementById('record-count').textContent = `${total} verified locations`;
+        if (bounds.length > 0) {
+          map.fitBounds(bounds, { padding: [40, 40] });
+        }
+      } catch (err) {
+        document.getElementById('record-count').textContent = 'Error loading dataset';
+        console.error(err);
+      }
+    }
+
+    loadAtlas();
+  </script>
+</body>
+</html>

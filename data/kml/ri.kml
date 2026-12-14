@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Rhode Island Atlas Pilot (ri)</name>
+    <Placemark id="ri-001">
+      <name>Masjid Al-Islam</name>
+      <address>40 Sayles Hill Rd, North Smithfield, RI 02896</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-001</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-476-9359</value></Data>
+        <Data name="website"><value>https://www.masjidalislamri.org</value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; facility website</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.49072,41.96218,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-002">
+      <name>Masjid Al-Hoda</name>
+      <address>60 Fortin Rd, Kingston, RI 02881</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-002</value></Data>
+        <Data name="county"><value>Washington</value></Data>
+        <Data name="phone"><value></value></Data>
+        <Data name="website"><value>http://masjidalhoda.org</value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; university chaplaincy directory</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.53124,41.48096,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-003">
+      <name>Islamic Center of Rhode Island (Masjid Al-Kareem)</name>
+      <address>39 Haskins St, Providence, RI 02903</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-003</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-274-3986</value></Data>
+        <Data name="website"><value>http://masjid-alkareem.org</value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; IRS 501(c)(3) filing</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.41927,41.81556,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-004">
+      <name>Muslim Society of Rhode Island (Masjid Ar-Rahman)</name>
+      <address>18 Dunnell Ln, Pawtucket, RI 02860</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-004</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-729-0745</value></Data>
+        <Data name="website"><value></value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; IRS 501(c)(3) filing</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.37563,41.87421,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-005">
+      <name>Muslim Community Center of RI (Masjid Ar-Razzaq)</name>
+      <address>1148 Broad St, Providence, RI 02905</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-005</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-467-0011</value></Data>
+        <Data name="website"><value>https://www.mccri.org</value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; IRS 501(c)(3) filing</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.41195,41.78762,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-006">
+      <name>Muslim American Dawah Center of Rhode Island</name>
+      <address>59 McClellan St, Providence, RI 02909</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-006</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-529-4251</value></Data>
+        <Data name="website"><value></value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.44812,41.82458,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-007">
+      <name>Masjid Ali</name>
+      <address>575 Charles St, Providence, RI 02904</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-007</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-626-1700</value></Data>
+        <Data name="website"><value>https://masjid-ali.com</value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Facility website; IRS 501(c)(3) filing</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.42389,41.85514,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-008">
+      <name>Kent County Islamic Center (Masjid Aisha)</name>
+      <address>430 Buttonwoods Ave, Warwick, RI 02886</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-008</value></Data>
+        <Data name="county"><value>Kent</value></Data>
+        <Data name="phone"><value>401-337-9731</value></Data>
+        <Data name="website"><value></value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>IRS 501(c)(3) filing; local directory</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.42815,41.68941,0</coordinates></Point>
+    </Placemark>
+    <Placemark id="ri-009">
+      <name>Brown-RISD Muslim Community</name>
+      <address>69 Brown St, Box 1931, Providence, RI 02912</address>
+      <ExtendedData>
+        <Data name="id"><value>ri-009</value></Data>
+        <Data name="county"><value>Providence</value></Data>
+        <Data name="phone"><value>401-863-1820</value></Data>
+        <Data name="website"><value></value></Data>
+        <Data name="status"><value>active</value></Data>
+        <Data name="source"><value>Municipal directory; campus chaplaincy listing</value></Data>
+      </ExtendedData>
+      <Point><coordinates>-71.40255,41.82677,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>
