@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import sys
@@ -27,10 +28,13 @@ def build_kml(state_name, state_code, features):
 def main():
     state_code = os.environ["STATE_CODE"].strip().upper()
     state_name = os.environ["STATE_NAME"].strip()
-    raw_geojson = os.environ["GEOJSON_PAYLOAD"].strip()
+    raw_payload = os.environ["GEOJSON_PAYLOAD"].strip()
+
+    if not raw_payload.startswith("{"):
+        raw_payload = base64.b64decode(raw_payload).decode("utf-8")
 
     code_lower = state_code.lower()
-    data = json.loads(raw_geojson)
+    data = json.loads(raw_payload)
 
     if data.get("type") != "FeatureCollection" or not isinstance(data.get("features"), list):
         sys.exit("Error: Payload must be a valid GeoJSON FeatureCollection.")
