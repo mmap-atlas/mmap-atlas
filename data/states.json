@@ -1,6 +1,13 @@
 {
   "states": [
     {
+      "code": "MD",
+      "name": "Maryland",
+      "geojson": "data/states/md.geojson",
+      "kml": "data/kml/md.kml",
+      "count": 10
+    },
+    {
       "code": "RI",
       "name": "Rhode Island",
       "geojson": "data/states/ri.geojson",

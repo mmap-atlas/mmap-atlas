@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Maryland (MD)</name>
+    <Placemark>
+      <name>Islamic Society of Baltimore (Masjid Al-Rahmah)</name>
+      <description>ID: md-001 | 6631 Johnnycake Rd, Windsor Mill, MD 21244 | County: Baltimore</description>
+      <Point>
+        <coordinates>-76.7429,39.2981,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muslim Community Center (MCC)</name>
+      <description>ID: md-002 | 15200 New Hampshire Ave, Silver Spring, MD 20905 | County: Montgomery</description>
+      <Point>
+        <coordinates>-76.9936,39.1068,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dar Al-Taqwa</name>
+      <description>ID: md-003 | 10740 Route 108, Ellicott City, MD 21042 | County: Howard</description>
+      <Point>
+        <coordinates>-76.8672,39.2421,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Maryland (ICM)</name>
+      <description>ID: md-004 | 19411 Woodfield Rd, Gaithersburg, MD 20879 | County: Montgomery</description>
+      <Point>
+        <coordinates>-77.2244,39.1748,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Prince George's Muslim Association (PGMA)</name>
+      <description>ID: md-005 | 9150 Lanham Severn Rd, Lanham, MD 20706 | County: Prince George's</description>
+      <Point>
+        <coordinates>-76.8664,38.9478,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dar-us-Salaam (Al-Huda)</name>
+      <description>ID: md-006 | 5301 Edgewood Rd, College Park, MD 20740 | County: Prince George's</description>
+      <Point>
+        <coordinates>-76.9234,39.0135,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muslim Community Cultural Center of Baltimore (MCCCB)</name>
+      <description>ID: md-007 | 101 W 34th St, Baltimore, MD 21218 | County: Baltimore City</description>
+      <Point>
+        <coordinates>-76.6203,39.3292,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Frederick</name>
+      <description>ID: md-008 | 1403 W Patrick St, Frederick, MD 21702 | County: Frederick</description>
+      <Point>
+        <coordinates>-77.4191,39.4237,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Western Maryland</name>
+      <description>ID: md-009 | 2036 Day Rd, Hagerstown, MD 21740 | County: Washington</description>
+      <Point>
+        <coordinates>-77.6974,39.6223,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Community Center of Laurel</name>
+      <description>ID: md-010 | 7306 Contee Rd, Laurel, MD 20707 | County: Prince George's</description>
+      <Point>
+        <coordinates>-76.7872,38.9436,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
