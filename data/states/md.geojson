@@ -1,0 +1,255 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7429,
+          39.2981
+        ]
+      },
+      "properties": {
+        "id": "md-001",
+        "name": "Islamic Society of Baltimore (Masjid Al-Rahmah)",
+        "address": "6631 Johnnycake Rd",
+        "city": "Windsor Mill",
+        "state": "MD",
+        "zip": "21244",
+        "county": "Baltimore",
+        "lat": 39.2981,
+        "lon": -76.7429,
+        "phone": "410-747-4869",
+        "website": "https://www.isb.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9936,
+          39.1068
+        ]
+      },
+      "properties": {
+        "id": "md-002",
+        "name": "Muslim Community Center (MCC)",
+        "address": "15200 New Hampshire Ave",
+        "city": "Silver Spring",
+        "state": "MD",
+        "zip": "20905",
+        "county": "Montgomery",
+        "lat": 39.1068,
+        "lon": -76.9936,
+        "phone": "301-384-3454",
+        "website": "https://www.mccmd.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8672,
+          39.2421
+        ]
+      },
+      "properties": {
+        "id": "md-003",
+        "name": "Dar Al-Taqwa",
+        "address": "10740 Route 108",
+        "city": "Ellicott City",
+        "state": "MD",
+        "zip": "21042",
+        "county": "Howard",
+        "lat": 39.2421,
+        "lon": -76.8672,
+        "phone": "410-997-5711",
+        "website": "https://www.taqwa.net",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.2244,
+          39.1748
+        ]
+      },
+      "properties": {
+        "id": "md-004",
+        "name": "Islamic Center of Maryland (ICM)",
+        "address": "19411 Woodfield Rd",
+        "city": "Gaithersburg",
+        "state": "MD",
+        "zip": "20879",
+        "county": "Montgomery",
+        "lat": 39.1748,
+        "lon": -77.2244,
+        "phone": "301-840-9440",
+        "website": "https://www.icomd.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.8664,
+          38.9478
+        ]
+      },
+      "properties": {
+        "id": "md-005",
+        "name": "Prince George's Muslim Association (PGMA)",
+        "address": "9150 Lanham Severn Rd",
+        "city": "Lanham",
+        "state": "MD",
+        "zip": "20706",
+        "county": "Prince George's",
+        "lat": 38.9478,
+        "lon": -76.8664,
+        "phone": "301-459-4942",
+        "website": "https://www.pgma.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.9234,
+          39.0135
+        ]
+      },
+      "properties": {
+        "id": "md-006",
+        "name": "Dar-us-Salaam (Al-Huda)",
+        "address": "5301 Edgewood Rd",
+        "city": "College Park",
+        "state": "MD",
+        "zip": "20740",
+        "county": "Prince George's",
+        "lat": 39.0135,
+        "lon": -76.9234,
+        "phone": "301-982-9848",
+        "website": "https://www.darussalaam.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6203,
+          39.3292
+        ]
+      },
+      "properties": {
+        "id": "md-007",
+        "name": "Muslim Community Cultural Center of Baltimore (MCCCB)",
+        "address": "101 W 34th St",
+        "city": "Baltimore",
+        "state": "MD",
+        "zip": "21218",
+        "county": "Baltimore City",
+        "lat": 39.3292,
+        "lon": -76.6203,
+        "phone": "410-235-2723",
+        "website": null,
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.4191,
+          39.4237
+        ]
+      },
+      "properties": {
+        "id": "md-008",
+        "name": "Islamic Society of Frederick",
+        "address": "1403 W Patrick St",
+        "city": "Frederick",
+        "state": "MD",
+        "zip": "21702",
+        "county": "Frederick",
+        "lat": 39.4237,
+        "lon": -77.4191,
+        "phone": "301-695-4041",
+        "website": "https://www.isfmd.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.6974,
+          39.6223
+        ]
+      },
+      "properties": {
+        "id": "md-009",
+        "name": "Islamic Society of Western Maryland",
+        "address": "2036 Day Rd",
+        "city": "Hagerstown",
+        "state": "MD",
+        "zip": "21740",
+        "county": "Washington",
+        "lat": 39.6223,
+        "lon": -77.6974,
+        "phone": "301-733-5772",
+        "website": "https://www.iswmd.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.7872,
+          38.9436
+        ]
+      },
+      "properties": {
+        "id": "md-010",
+        "name": "Islamic Community Center of Laurel",
+        "address": "7306 Contee Rd",
+        "city": "Laurel",
+        "state": "MD",
+        "zip": "20707",
+        "county": "Prince George's",
+        "lat": 38.9436,
+        "lon": -76.7872,
+        "phone": "301-317-4583",
+        "website": "https://www.icclmd.org",
+        "status": "active",
+        "source": "public_directory"
+      }
+    }
+  ]
+}
