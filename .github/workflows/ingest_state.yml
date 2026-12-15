@@ -1,0 +1,55 @@
+name: Ingest State Dataset
+
+on:
+  workflow_dispatch:
+    inputs:
+      state_code:
+        description: "Two-letter state code (e.g., VA)"
+        required: true
+        type: string
+      state_name:
+        description: "Full state name (e.g., Virginia)"
+        required: true
+        type: string
+      geojson_payload:
+        description: "Full GeoJSON FeatureCollection JSON"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation dependencies
+        run: pip install jsonschema
+
+      - name: Generate GeoJSON, KML, and update states.json
+        env:
+          STATE_CODE: ${{ inputs.state_code }}
+          STATE_NAME: ${{ inputs.state_name }}
+          GEOJSON_PAYLOAD: ${{ inputs.geojson_payload }}
+        run: python scripts/ingest_state.py
+
+      - name: Validate dataset against schema
+        run: python scripts/validate_data.py
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "data: add ${{ inputs.state_name }} (${{ inputs.state_code }})"
+          branch: "data/add-${{ inputs.state_code }}"
+          delete-branch: true
+          title: "Add ${{ inputs.state_name }} (${{ inputs.state_code }}) dataset"
+          body: "Automated ingestion of `${{ inputs.state_code }}` GeoJSON, KML, and `data/states.json` registry entry."
