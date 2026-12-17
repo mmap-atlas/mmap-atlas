@@ -1966,28 +1966,26 @@ if (boxSelectMode) setBoxSelectMode(false);
             data: "https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json"
           });
 
-          map.addLayer({
+         map.addLayer({
             id: "us-states-outline",
             type: "line",
             source: "us-states-boundaries",
             paint: {
-              "line-color": "#4b5563",
+              "line-color": "#9ca3af",
               "line-width": [
                 "interpolate", ["linear"], ["zoom"],
-                3, 1.0,
-                6, 1.5,
-                8, 0.8
+                3, 0.75,
+                6, 1.1,
+                8, 0.6
               ],
               "line-opacity": [
                 "interpolate", ["linear"], ["zoom"],
-                5, 0.85,
-                7, 0.45,
+                5, 0.55,
+                7, 0.3,
                 9, 0
               ]
             }
           });
-        }
-
         rebuildLocationSourceAndLayers();
         bindLayerInteractions();
       }
