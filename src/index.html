@@ -325,7 +325,7 @@
           filter: ["has", "point_count"],
           layout: {
             "text-field": "{point_count_abbreviated}",
-            "text-font": ["Noto Sans Regular"],
+            "text-font": ["Noto Sans Regular", "Open Sans Regular"],
             "text-size": 12
           },
           paint: { "text-color": "#ffffff" }
@@ -371,7 +371,7 @@
         });
       }
 
-      map.on("style.load", () => {
+map.on("style.load", () => {
         addDataLayers();
       });
 
@@ -379,7 +379,10 @@
         btn.addEventListener("click", () => {
           const key = btn.dataset.style;
           styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
-          map.setStyle(STYLES[key]);
+          map.setStyle(STYLES[key], { diff: false });
+          map.once("styledata", () => {
+            addDataLayers();
+          });
         });
       });
 
