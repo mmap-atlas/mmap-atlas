@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -157.82417,
+          21.29667
+        ]
+      },
+      "properties": {
+        "id": "hi-001",
+        "name": "Muslim Association of Hawaii",
+        "address": "1935 Aleo Pl",
+        "city": "Honolulu",
+        "state": "HI",
+        "zip": "96822",
+        "county": "Honolulu",
+        "lat": 21.29667,
+        "lon": -157.82417,
+        "phone": "808-947-6263",
+        "website": "https://www.hawaiimasjid.com/",
+        "status": "active",
+        "source": "Facility website (hawaiimasjid.com); mosquedirectoryusa.com"
+      }
+    }
+  ]
+}

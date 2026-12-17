@@ -15,6 +15,13 @@
       "count": 6
     },
     {
+      "code": "HI",
+      "name": "Hawaii",
+      "geojson": "data/states/hi.geojson",
+      "kml": "data/kml/hi.kml",
+      "count": 1
+    },
+    {
       "code": "MD",
       "name": "Maryland",
       "geojson": "data/states/md.geojson",
