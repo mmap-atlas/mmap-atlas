@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.7022,
+          43.55103
+        ]
+      },
+      "properties": {
+        "id": "sd-001",
+        "name": "Islamic Center of Sioux Falls",
+        "address": "1909 E 6th St",
+        "city": "Sioux Falls",
+        "state": "SD",
+        "zip": "57103",
+        "county": "Minnehaha",
+        "lat": 43.55103,
+        "lon": -96.7022,
+        "phone": "605-305-6366",
+        "website": "https://islamiccenterofsiouxfalls.com",
+        "status": "active",
+        "source": "GTA Masjids / OpenStreetMap; The Masjid App"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.75139,
+          43.51139
+        ]
+      },
+      "properties": {
+        "id": "sd-002",
+        "name": "Muslim Community Center of South Dakota",
+        "address": "3932 S Western Ave",
+        "city": "Sioux Falls",
+        "state": "SD",
+        "zip": "57105",
+        "county": "Minnehaha",
+        "lat": 43.51139,
+        "lon": -96.75139,
+        "phone": "605-221-4044",
+        "website": "https://mccsdsiouxfalls.org/",
+        "status": "active",
+        "source": "Facility website (mccsdsiouxfalls.org); MosquesUSA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.79056,
+          44.30306
+        ]
+      },
+      "properties": {
+        "id": "sd-003",
+        "name": "Islamic Society of Brookings",
+        "address": "724 11th Ave",
+        "city": "Brookings",
+        "state": "SD",
+        "zip": "57006",
+        "county": "Brookings",
+        "lat": 44.30306,
+        "lon": -96.79056,
+        "phone": "605-697-6187",
+        "website": "",
+        "status": "active",
+        "source": "Dawah USA directory; Ummatey"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.22694,
+          44.05139
+        ]
+      },
+      "properties": {
+        "id": "sd-004",
+        "name": "Islamic Association of the Black Hills",
+        "address": "2526 Tomahawk Dr",
+        "city": "Rapid City",
+        "state": "SD",
+        "zip": "57701",
+        "county": "Pennington",
+        "lat": 44.05139,
+        "lon": -103.22694,
+        "phone": "605-388-9503",
+        "website": "",
+        "status": "active",
+        "source": "Awqaf America directory; MosquesUSA"
+      }
+    }
+  ]
+}

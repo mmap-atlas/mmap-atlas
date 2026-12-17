@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — South Dakota (SD)</name>
+    <Placemark>
+      <name>Islamic Center of Sioux Falls</name>
+      <description>ID: sd-001 | 1909 E 6th St, Sioux Falls, SD 57103 | County: Minnehaha</description>
+      <Point>
+        <coordinates>-96.7022,43.55103,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muslim Community Center of South Dakota</name>
+      <description>ID: sd-002 | 3932 S Western Ave, Sioux Falls, SD 57105 | County: Minnehaha</description>
+      <Point>
+        <coordinates>-96.75139,43.51139,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Brookings</name>
+      <description>ID: sd-003 | 724 11th Ave, Brookings, SD 57006 | County: Brookings</description>
+      <Point>
+        <coordinates>-96.79056,44.30306,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Association of the Black Hills</name>
+      <description>ID: sd-004 | 2526 Tomahawk Dr, Rapid City, SD 57701 | County: Pennington</description>
+      <Point>
+        <coordinates>-103.22694,44.05139,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
