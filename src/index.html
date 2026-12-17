@@ -974,9 +974,11 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-      // Single source of truth for Aerial layers AND ALL top-right button highlights
+      // Single source of truth for Aerial layers AND ALL top-right button highlights.
+      // Keeps usgs-aerial-only-layer visible underneath usgs-aerial-topo-layer when
+      // Labels: On is active so Positron does not bleed through missing/transparent tiles.
       function applyAerialVisibility() {
-        const showOnly = aerialOn && !aerialLabelsOn ? "visible" : "none";
+        const showOnly = aerialOn ? "visible" : "none";
         const showTopo = aerialOn && aerialLabelsOn ? "visible" : "none";
 
         if (map.getLayer("usgs-aerial-only-layer")) {
@@ -2151,3 +2153,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
