@@ -223,7 +223,8 @@
       color: #1f2937;
       transition: background 0.12s ease, color 0.12s ease;
     }
-    .maplibregl-ctrl-group button:hover { background: #f3f4f6 !important; }
+    .maplibregl-ctrl-group button:hover:not(:disabled) { background: #f3f4f6 !important; }
+    .maplibregl-ctrl-group button:disabled { opacity: 0.35; cursor: not-allowed; }
     .maplibregl-ctrl-group button + button { border-top: 1px solid #d1d5db !important; }
 
     .maplibregl-ctrl-icon-btn svg {
@@ -237,15 +238,17 @@
       stroke-linejoin: round;
     }
     .maplibregl-ctrl-share.copied { color: #0a7a2f !important; background: #e8f5e9 !important; }
-    .maplibregl-ctrl-measure.active,
+  .maplibregl-ctrl-measure.active,
     .maplibregl-ctrl-boxselect.active,
-    .maplibregl-ctrl-layers.active {
+    .maplibregl-ctrl-layers.active,
+    .maplibregl-ctrl-contextzoom.active {
       background: var(--primary) !important;
       color: #fff !important;
     }
     .maplibregl-ctrl-measure.active:hover,
     .maplibregl-ctrl-boxselect.active:hover,
-    .maplibregl-ctrl-layers.active:hover {
+    .maplibregl-ctrl-layers.active:hover,
+    .maplibregl-ctrl-contextzoom.active:hover {
       background: var(--primary-hover) !important;
     }
 
@@ -779,8 +782,18 @@
       const params = new URLSearchParams(window.location.search);
       const isEmbed = params.get("embed") === "1";
 
+      // Normalize feature ID across lowercase `id` (schema) and legacy `ID`
+      function getFeatureId(p) {
+        if (!p) return "";
+        return p.id || p.ID || "";
+      }
+
       // Unified crisp 16x16 inline SVG icons (stroke-aligned)
       const ICONS = {
+        zoomIn: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
+        zoomOut: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
+        back: `<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>`,
+        forward: `<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`,
         home: `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>`,
         share: `<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
         check: `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
@@ -953,8 +966,131 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-      // Standard zoom & compass controls
+   // Standard + / - zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
+
+      // Context Zoom (magnifying glass tool: click to toggle, then click map to zoom in)
+      let contextZoomMode = false;
+      let contextZoomBtnEl = null;
+
+      function setContextZoomMode(active) {
+        contextZoomMode = active;
+        if (contextZoomBtnEl) contextZoomBtnEl.classList.toggle("active", active);
+        map.getCanvas().style.cursor = active ? "zoom-in" : "";
+        if (active) {
+          showToast("Click anywhere on the map to zoom in (click icon again to exit)");
+        }
+      }
+
+      class ContextZoomControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-contextzoom";
+          btn.title = "Context zoom (click map to zoom in)";
+          btn.setAttribute("aria-label", "Context zoom tool");
+          btn.innerHTML = ICONS.zoomIn;
+          contextZoomBtnEl = btn;
+          btn.addEventListener("click", () => {
+            if (measureMode) setMeasureMode(false);
+if (boxSelectMode) setBoxSelectMode(false);
+            if (contextZoomMode) setContextZoomMode(false);
+            setContextZoomMode(!contextZoomMode);
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
+      }
+      map.addControl(new ContextZoomControl(), "top-left");
+
+      map.on("click", (e) => {
+        if (!contextZoomMode) return;
+        map.flyTo({
+          center: [e.lngLat.lng, e.lngLat.lat],
+          zoom: Math.min(map.getZoom() + 2, 18)
+        });
+      });
+      // Back / Forward View History Control
+      const viewHistory = [];
+      let historyIndex = -1;
+      let isNavigatingHistory = false;
+      let backBtnEl = null;
+      let fwdBtnEl = null;
+
+      function updateHistoryButtons() {
+        if (backBtnEl) backBtnEl.disabled = historyIndex <= 0;
+        if (fwdBtnEl) fwdBtnEl.disabled = historyIndex >= viewHistory.length - 1;
+      }
+
+      map.on("moveend", () => {
+        if (isNavigatingHistory) {
+          isNavigatingHistory = false;
+          updateHistoryButtons();
+          return;
+        }
+        const c = map.getCenter();
+        const state = { lng: c.lng, lat: c.lat, zoom: map.getZoom() };
+        const prev = viewHistory[historyIndex];
+        if (
+          prev &&
+          Math.abs(prev.lng - state.lng) < 1e-5 &&
+          Math.abs(prev.lat - state.lat) < 1e-5 &&
+          Math.abs(prev.zoom - state.zoom) < 0.01
+        ) {
+          return;
+        }
+        viewHistory.splice(historyIndex + 1);
+        viewHistory.push(state);
+        if (viewHistory.length > 50) viewHistory.shift();
+        historyIndex = viewHistory.length - 1;
+        updateHistoryButtons();
+      });
+
+      class HistoryControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+
+          backBtnEl = document.createElement("button");
+          backBtnEl.type = "button";
+          backBtnEl.className = "maplibregl-ctrl-icon-btn";
+          backBtnEl.title = "Previous map view";
+          backBtnEl.setAttribute("aria-label", "Back to previous view");
+          backBtnEl.innerHTML = ICONS.back;
+          backBtnEl.disabled = true;
+          backBtnEl.addEventListener("click", () => {
+            if (historyIndex <= 0) return;
+            historyIndex--;
+            isNavigatingHistory = true;
+            const s = viewHistory[historyIndex];
+            map.flyTo({ center: [s.lng, s.lat], zoom: s.zoom });
+          });
+
+          fwdBtnEl = document.createElement("button");
+          fwdBtnEl.type = "button";
+          fwdBtnEl.className = "maplibregl-ctrl-icon-btn";
+          fwdBtnEl.title = "Next map view";
+          fwdBtnEl.setAttribute("aria-label", "Forward to next view");
+          fwdBtnEl.innerHTML = ICONS.forward;
+          fwdBtnEl.disabled = true;
+          fwdBtnEl.addEventListener("click", () => {
+            if (historyIndex >= viewHistory.length - 1) return;
+            historyIndex++;
+            isNavigatingHistory = true;
+            const s = viewHistory[historyIndex];
+            map.flyTo({ center: [s.lng, s.lat], zoom: s.zoom });
+          });
+
+          this._container.appendChild(backBtnEl);
+          this._container.appendChild(fwdBtnEl);
+          return this._container;
+        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
+      }
+      map.addControl(new HistoryControl(), "top-left");
 
       // 2.1 Scale Bar
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "imperial" }), "bottom-left");
@@ -962,7 +1098,7 @@
 
       // 1.1 Reset View / Home Button
       class HomeControl {
-        onAdd() {
+      onAdd() {
           this._container = document.createElement("div");
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
@@ -972,6 +1108,13 @@
           btn.setAttribute("aria-label", "Reset view");
           btn.innerHTML = ICONS.home;
           btn.addEventListener("click", () => {
+            if (activePopup) {
+              activePopup.remove();
+              activePopup = null;
+            }
+            activeFeatureId = null;
+            document.querySelectorAll(".dir-item.active").forEach((el) => el.classList.remove("active"));
+
             const target = currentFiltered.length > 0 ? currentFiltered : allFeatures;
             if (target.length > 0) {
               const bounds = new maplibregl.LngLatBounds();
@@ -1084,6 +1227,7 @@
           boxSelectBtnEl = btn;
           btn.addEventListener("click", () => {
             if (measureMode) setMeasureMode(false);
+            if (contextZoomMode) setContextZoomMode(false);
             setBoxSelectMode(!boxSelectMode);
           });
           this._container.appendChild(btn);
@@ -1211,7 +1355,7 @@
         const placemarks = currentFiltered.map((f) => {
           const p = f.properties || {};
           const [lon, lat] = f.geometry.coordinates;
-          const desc = `${p.address || ""}, ${p.city || ""}, ${p.state || ""} ${p.zip || ""} | County: ${p.county || ""} | ID: ${p.ID || ""}`;
+          const desc = `${p.address || ""}, ${p.city || ""}, ${p.state || ""} ${p.zip || ""} | County: ${p.county || ""} | ID: ${getFeatureId(p)}`;
           return `    <Placemark><name>${esc(p.name)}</name><description>${esc(desc)}</description><Point><coordinates>${lon},${lat},0</coordinates></Point></Placemark>`;
         }).join("\n");
         const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>MMAP Atlas Export</name>\n${placemarks}\n  </Document>\n</kml>`;
@@ -1219,14 +1363,14 @@
       });
 
       exportCsvBtn.addEventListener("click", () => {
-        const cols = ["ID", "name", "address", "city", "state", "zip", "county", "status", "phone", "website", "lat", "lng"];
+        const cols = ["id", "name", "address", "city", "state", "zip", "county", "status", "phone", "website", "lat", "lng"];
         const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const rows = [cols.join(",")];
         currentFiltered.forEach((f) => {
           const p = f.properties || {};
           const [lng, lat] = f.geometry.coordinates;
           rows.push([
-            q(p.ID), q(p.name), q(p.address), q(p.city), q(p.state), q(p.zip),
+            q(getFeatureId(p)), q(p.name), q(p.address), q(p.city), q(p.state), q(p.zip),
             q(p.county), q(p.status), q(p.phone), q(p.website), lat, lng
           ].join(","));
         });
@@ -1631,11 +1775,16 @@
           .replace(/"/g, "&quot;");
       }
 
+      window.__mmapZoomTo = function (lng, lat) {
+        map.flyTo({ center: [lng, lat], zoom: 16 });
+      };
+
       function buildPopupHtml(p, coords) {
+        const fid = getFeatureId(p);
         const lines = [
           `<strong>${escapeHtml(p.name)}</strong>`,
           `${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}`,
-          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(p.ID)}`
+          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(fid)}`
         ];
         if (userLocation && coords) {
           const d = distanceMiles(userLocation, coords).toFixed(1);
@@ -1647,6 +1796,12 @@
           lines.push(`<strong>Web:</strong> <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`);
         }
         if (p.status) lines.push(`<strong>Status:</strong> ${escapeHtml(p.status)}`);
+        if (coords && coords.length === 2) {
+          const [lng, lat] = coords;
+          lines.push(
+            `<a href="#" class="popup-zoom-link" onclick="window.__mmapZoomTo(${lng}, ${lat}); return false;" style="display:inline-block;margin-top:4px;color:#0055cc;font-weight:600;text-decoration:none;">Zoom to location &rarr;</a>`
+          );
+        }
         return lines.join("<br>");
       }
 
@@ -1716,8 +1871,8 @@
         if (layerEventsBound) return;
         layerEventsBound = true;
 
-        map.on("click", "clusters", (e) => {
-          if (measureMode || boxSelectMode || !clusteringEnabled) return;
+     map.on("click", "clusters", (e) => {
+          if (measureMode || boxSelectMode || contextZoomMode || !clusteringEnabled) return;
           const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
           if (!features.length) return;
           const clusterId = features[0].properties.cluster_id;
@@ -1728,11 +1883,11 @@
         });
 
         map.on("click", "unclustered-point", (e) => {
-          if (measureMode || boxSelectMode) return;
+          if (measureMode || boxSelectMode || contextZoomMode) return;
           const feature = e.features[0];
           const coords = feature.geometry.coordinates.slice();
           const p = feature.properties;
-          highlightSidebarItem(p.ID, true);
+          highlightSidebarItem(getFeatureId(p), true);
           if (activePopup) activePopup.remove();
           activePopup = new maplibregl.Popup()
             .setLngLat(coords)
@@ -1884,7 +2039,7 @@
       function focusFeature(feature) {
         const coords = feature.geometry.coordinates;
         const [lon, lat] = coords;
-        highlightSidebarItem(feature.properties.ID, false);
+        highlightSidebarItem(getFeatureId(feature.properties), false);
         map.flyTo({ center: [lon, lat], zoom: 14 });
 
         if (activePopup) activePopup.remove();
@@ -1910,7 +2065,7 @@
           if (selectedCounty !== "ALL" && p.county !== selectedCounty) return false;
           if (selectedStatus !== "ALL" && p.status !== selectedStatus) return false;
           if (query) {
-            const haystack = [p.name, p.address, p.city, p.zip, p.county, p.ID]
+            const haystack = [p.name, p.address, p.city, p.zip, p.county, getFeatureId(p)]
               .filter(Boolean)
               .join(" ")
               .toLowerCase();
@@ -1965,16 +2120,17 @@
         } else {
           currentFiltered.forEach((f) => {
             const p = f.properties;
+            const fid = getFeatureId(p);
             const li = document.createElement("li");
-            li.className = "dir-item" + (p.ID === activeFeatureId ? " active" : "");
-            li.dataset.id = p.ID;
+            li.className = "dir-item" + (fid === activeFeatureId ? " active" : "");
+            li.dataset.id = fid;
             const distTag = userLocation
               ? ` &middot; <span class="dir-dist">${distanceMiles(userLocation, f.geometry.coordinates).toFixed(1)} mi</span>`
               : "";
             li.innerHTML = `
               <div class="dir-name">${escapeHtml(p.name)}</div>
               <div class="dir-addr">${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}</div>
-              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(p.ID)}${distTag}</div>
+              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(fid)}${distTag}</div>
             `;
             li.addEventListener("click", () => focusFeature(f));
             directoryList.appendChild(li);
@@ -2079,3 +2235,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
