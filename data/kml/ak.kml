@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Alaska (AK)</name>
+    <Placemark>
+      <name>Islamic Community Center of Anchorage Alaska (ICCAA)</name>
+      <description>ID: ak-001 | 8005 Spring St, Anchorage, AK 99518 | County: Anchorage</description>
+      <Point>
+        <coordinates>-149.8825,61.14833,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid in Fairbanks</name>
+      <description>ID: ak-002 | 3535 College Rd, Fairbanks, AK 99709 | County: Fairbanks North Star</description>
+      <Point>
+        <coordinates>-147.82667,64.83556,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

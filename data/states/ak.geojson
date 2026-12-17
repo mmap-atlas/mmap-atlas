@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.8825,
+          61.14833
+        ]
+      },
+      "properties": {
+        "id": "ak-001",
+        "name": "Islamic Community Center of Anchorage Alaska (ICCAA)",
+        "address": "8005 Spring St",
+        "city": "Anchorage",
+        "state": "AK",
+        "zip": "99518",
+        "county": "Anchorage",
+        "lat": 61.14833,
+        "lon": -149.8825,
+        "phone": "907-248-7333",
+        "website": "https://alaskamasjid.org/",
+        "status": "active",
+        "source": "Facility website (alaskamasjid.org); MasjidConnect directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -147.82667,
+          64.83556
+        ]
+      },
+      "properties": {
+        "id": "ak-002",
+        "name": "Masjid in Fairbanks",
+        "address": "3535 College Rd",
+        "city": "Fairbanks",
+        "state": "AK",
+        "zip": "99709",
+        "county": "Fairbanks North Star",
+        "lat": 64.83556,
+        "lon": -147.82667,
+        "phone": "907-356-1574",
+        "website": "http://www.meislam.org",
+        "status": "active",
+        "source": "Awqaf America directory; meislam.org"
+      }
+    }
+  ]
+}
