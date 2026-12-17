@@ -27,9 +27,19 @@
       border-bottom: 1px solid #ccc;
     }
     header h1 { font-size: 16px; font-weight: 700; }
-    .header-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; }
-    .header-meta a { color: #0055cc; text-decoration: none; }
-    .header-meta a:hover { text-decoration: underline; }
+    .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+    .export-group { display: flex; align-items: center; gap: 4px; }
+    .export-btn {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0055cc;
+      background: #fff;
+      border: 1px solid #999;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .export-btn:hover { background: #e8f0fe; }
     #toggle-sidebar-btn {
       padding: 4px 8px;
       font-size: 13px;
@@ -61,16 +71,30 @@
       gap: 8px;
       background: #fafafa;
     }
-    .controls label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 2px; }
+    .controls label { font-size: 11px; font-weight: 700; display: block; margin-bottom: 2px; color: #333; }
     .controls select, .controls input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 5px 7px;
       font-size: 13px;
       border: 1px solid #999;
       background: #fff;
     }
     .control-row { display: flex; gap: 8px; }
     .control-row > div { flex: 1; }
+    .geocoder-row { display: flex; gap: 4px; }
+    .geocoder-row input { flex: 1; }
+    #geocode-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #0055cc;
+      background: #0055cc;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #geocode-btn:hover { background: #0041a3; }
+    #geocode-status { font-size: 11px; color: #555; min-height: 14px; }
     .filter-actions {
       display: flex;
       justify-content: space-between;
@@ -133,12 +157,13 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button.active { background: #0055cc; color: #fff; }
 
-    /* Control stack buttons (1.1, 1.5, 2.2, 2.4, 3.2) */
+    /* Control stack buttons (1.1, 1.5, 2.2, 2.4, 3.2, 4.4) */
     .maplibregl-ctrl-home,
     .maplibregl-ctrl-share,
     .maplibregl-ctrl-measure,
     .maplibregl-ctrl-boxselect,
-    .maplibregl-ctrl-layers {
+    .maplibregl-ctrl-layers,
+    .maplibregl-ctrl-print {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -155,7 +180,8 @@
     .maplibregl-ctrl-share:hover,
     .maplibregl-ctrl-measure:hover,
     .maplibregl-ctrl-boxselect:hover,
-    .maplibregl-ctrl-layers:hover { background: #f2f2f2; }
+    .maplibregl-ctrl-layers:hover,
+    .maplibregl-ctrl-print:hover { background: #f2f2f2; }
     .maplibregl-ctrl-share.copied { color: #0a7a2f; font-weight: 700; }
     .maplibregl-ctrl-measure.active,
     .maplibregl-ctrl-boxselect.active,
@@ -263,11 +289,7 @@
       padding-bottom: 4px;
       font-weight: 700;
     }
-    .lp-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .lp-item { display: flex; flex-direction: column; gap: 3px; }
     .lp-item label {
       display: flex;
       align-items: center;
@@ -466,6 +488,34 @@
       #coord-readout { font-size: 10px; }
     }
     body.embed-mode header h1 { font-size: 14px; }
+
+    /* 4.4 Clean Print / Snapshot Layout */
+    @media print {
+      #toggle-sidebar-btn,
+      .export-group,
+      aside#sidebar,
+      .style-switcher,
+      #layers-panel,
+      #measure-panel,
+      #spatial-chip,
+      #share-toast,
+      .minimap-wrapper,
+      .maplibregl-ctrl-top-left {
+        display: none !important;
+      }
+      header {
+        background: #fff;
+        border-bottom: 2px solid #111;
+      }
+      #map-legend {
+        bottom: 40px !important;
+        right: 12px !important;
+      }
+      #app, .workspace, #map-container, #map {
+        height: 92vh !important;
+        width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -477,14 +527,31 @@
       </div>
       <div class="header-meta">
         <span id="status-count">Loading...</span>
-        <a id="dl-geojson" href="../data/states/ri.geojson" download>Download GeoJSON</a>
-        <a id="dl-kml" href="../data/kml/ri.kml" download>Download KML</a>
+        <div class="export-group" aria-label="Export filtered locations">
+          <span>Export:</span>
+          <button type="button" class="export-btn" id="export-geojson-btn">GeoJSON</button>
+          <button type="button" class="export-btn" id="export-kml-btn">KML</button>
+          <button type="button" class="export-btn" id="export-csv-btn">CSV</button>
+        </div>
       </div>
     </header>
 
     <div class="workspace">
       <aside id="sidebar">
         <div class="controls">
+          <!-- 4.1 Independent Address / City Geocoder -->
+          <div>
+            <label for="geocode-input">Jump to Address, City, or ZIP</label>
+            <div class="geocoder-row">
+              <input id="geocode-input" type="search" placeholder="e.g., Providence, RI or 02903" />
+              <button id="geocode-btn" type="button">Go</button>
+            </div>
+            <div id="geocode-status" aria-live="polite"></div>
+          </div>
+
+          <hr class="lp-divider" />
+
+          <!-- 4.2 Faceted Attribute Filters -->
           <div class="control-row">
             <div>
               <label for="state-select">State</label>
@@ -500,8 +567,17 @@
             </div>
           </div>
 
+          <div class="control-row">
+            <div>
+              <label for="status-select">Status</label>
+              <select id="status-select">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label for="search-input">Search</label>
+            <label for="search-input">Filter Directory</label>
             <input id="search-input" type="search" placeholder="Name, address, city, ZIP, or ID..." />
           </div>
 
@@ -608,33 +684,7 @@
       const params = new URLSearchParams(window.location.search);
       const isEmbed = params.get("embed") === "1";
 
-      // 3.1 Basemap styles (all free, zero API keys)
-      const DARK_RASTER_STYLE = {
-        version: 8,
-        glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-        sources: {
-          "carto-dark": {
-            type: "raster",
-            tiles: [
-              "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-              "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-              "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"
-            ],
-            tileSize: 256,
-            attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
-          }
-        },
-        layers: [
-          {
-            id: "carto-dark-layer",
-            type: "raster",
-            source: "carto-dark",
-            minzoom: 0,
-            maxzoom: 20
-          }
-        ]
-      };
-
+      // 3.1 Basemap styles (all free OpenFreeMap vector styles, zero API keys)
       const STYLES = {
         positron: "https://tiles.openfreemap.org/styles/positron",
         bright: "https://tiles.openfreemap.org/styles/bright",
@@ -646,6 +696,7 @@
       const initialStyle = STYLES[params.get("style")] ? params.get("style") : "positron";
       const initialStateParam = (params.get("state") || "ALL").toUpperCase();
       const initialCountyParam = params.get("county") || "ALL";
+      const initialStatusParam = params.get("status") || "ALL";
       const initialQueryParam = params.get("q") || "";
       const parsedLat = parseFloat(params.get("lat"));
       const parsedLng = parseFloat(params.get("lng"));
@@ -660,15 +711,20 @@
 
       const sidebar = document.getElementById("sidebar");
       const toggleBtn = document.getElementById("toggle-sidebar-btn");
+      const geocodeInput = document.getElementById("geocode-input");
+      const geocodeBtn = document.getElementById("geocode-btn");
+      const geocodeStatus = document.getElementById("geocode-status");
       const stateSelect = document.getElementById("state-select");
       const countySelect = document.getElementById("county-select");
+      const statusSelect = document.getElementById("status-select");
       const searchInput = document.getElementById("search-input");
       const resetBtn = document.getElementById("reset-btn");
       const directoryList = document.getElementById("directory-list");
       const statusCount = document.getElementById("status-count");
       const matchSummary = document.getElementById("match-summary");
-      const dlGeojson = document.getElementById("dl-geojson");
-      const dlKml = document.getElementById("dl-kml");
+      const exportGeojsonBtn = document.getElementById("export-geojson-btn");
+      const exportKmlBtn = document.getElementById("export-kml-btn");
+      const exportCsvBtn = document.getElementById("export-csv-btn");
       const styleButtons = document.querySelectorAll("#style-switcher button");
       const shareToast = document.getElementById("share-toast");
       const minimapWrapper = document.getElementById("minimap-wrapper");
@@ -719,13 +775,14 @@
       let currentFiltered = [];
       let activeFeatureId = null;
       let activePopup = null;
-      let userLocation = null; // [lon, lat] when 1.2 Geolocate is used
+      let geocodeMarker = null;
+      let userLocation = null;
       let toastTimer = null;
       let lastMouseLngLat = null;
 
       // 2.2 Measure & Radius state
       let measureMode = false;
-      let measureSubMode = "distance"; // "distance" | "radius"
+      let measureSubMode = "distance";
       let measurePoints = [];
       let radiusCenter = null;
       let measureRadiusMiles = 10;
@@ -751,12 +808,13 @@
         }, 2000);
       }
 
-      // Initialize Main MapLibre Map
+      // Initialize Main MapLibre Map (preserveDrawingBuffer for crisp snapshot/print)
       const map = new maplibregl.Map({
         container: "map",
         style: STYLES[currentStyleKey],
         center: hasUrlCamera ? [parsedLng, parsedLat] : [-98.5795, 39.8283],
-        zoom: hasUrlCamera ? parsedZoom : 4
+        zoom: hasUrlCamera ? parsedZoom : 4,
+        preserveDrawingBuffer: true
       });
 
       // 1.5 Build & sync shareable URL
@@ -766,6 +824,7 @@
         if (currentStyleKey !== "positron") next.set("style", currentStyleKey);
         if (stateSelect.value && stateSelect.value !== "ALL") next.set("state", stateSelect.value);
         if (countySelect.value && countySelect.value !== "ALL") next.set("county", countySelect.value);
+        if (statusSelect.value && statusSelect.value !== "ALL") next.set("status", statusSelect.value);
         const q = searchInput.value.trim();
         if (q) next.set("q", q);
 
@@ -786,7 +845,7 @@
       // Standard zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
 
-      // 2.1 Scale Bar (Dynamic imperial + metric)
+      // 2.1 Scale Bar
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "imperial" }), "bottom-left");
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
 
@@ -814,9 +873,7 @@
           this._container.appendChild(btn);
           return this._container;
         }
-        onRemove() {
-          this._container.parentNode.removeChild(this._container);
-        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
       }
       map.addControl(new HomeControl(), "top-left");
 
@@ -850,11 +907,9 @@
           btn.title = "Copy shareable link to this view";
           btn.setAttribute("aria-label", "Share or bookmark current view");
           btn.innerHTML = "&#128279;";
-
           btn.addEventListener("click", async () => {
             const url = buildShareUrl();
             window.history.replaceState(null, "", url);
-
             try {
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(url);
@@ -872,13 +927,10 @@
               window.prompt("Copy this link to share or bookmark:", url);
             }
           });
-
           this._container.appendChild(btn);
           return this._container;
         }
-        onRemove() {
-          this._container.parentNode.removeChild(this._container);
-        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
       }
       map.addControl(new ShareControl(), "top-left");
 
@@ -902,9 +954,7 @@
           this._container.appendChild(btn);
           return this._container;
         }
-        onRemove() {
-          this._container.parentNode.removeChild(this._container);
-        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
       }
       map.addControl(new MeasureControl(), "top-left");
 
@@ -928,9 +978,7 @@
           this._container.appendChild(btn);
           return this._container;
         }
-        onRemove() {
-          this._container.parentNode.removeChild(this._container);
-        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
       }
       map.addControl(new BoxSelectControl(), "top-left");
 
@@ -954,15 +1002,124 @@
           this._container.appendChild(btn);
           return this._container;
         }
-        onRemove() {
-          this._container.parentNode.removeChild(this._container);
-        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
       }
       map.addControl(new LayersControl(), "top-left");
 
       layersCloseBtn.addEventListener("click", () => {
         layersPanel.classList.remove("open");
         if (layersBtnEl) layersBtnEl.classList.remove("active");
+      });
+
+      // 4.4 Print / Snapshot Button
+      class PrintControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-print";
+          btn.title = "Print map or save as PDF snapshot";
+          btn.setAttribute("aria-label", "Print map view");
+          btn.innerHTML = "&#128424;";
+          btn.addEventListener("click", () => {
+            window.print();
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() { this._container.parentNode.removeChild(this._container); }
+      }
+      map.addControl(new PrintControl(), "top-left");
+
+      // 4.1 Address / City Geocoder (OpenStreetMap Nominatim — zero API key)
+      async function runGeocode() {
+        const query = geocodeInput.value.trim();
+        if (!query) {
+          geocodeStatus.textContent = "";
+          return;
+        }
+        geocodeStatus.textContent = "Searching…";
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`;
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error("Geocoder request failed");
+          const data = await res.json();
+          if (!data || data.length === 0) {
+            geocodeStatus.textContent = "No match found.";
+            return;
+          }
+          const hit = data[0];
+          const lon = parseFloat(hit.lon);
+          const lat = parseFloat(hit.lat);
+          map.flyTo({ center: [lon, lat], zoom: 12 });
+          if (geocodeMarker) geocodeMarker.remove();
+          geocodeMarker = new maplibregl.Marker({ color: "#0055cc" })
+            .setLngLat([lon, lat])
+            .setPopup(new maplibregl.Popup().setText(hit.display_name))
+            .addTo(map);
+          geocodeStatus.textContent = hit.display_name.split(",").slice(0, 2).join(",");
+        } catch (err) {
+          console.error(err);
+          geocodeStatus.textContent = "Geocoder unavailable.";
+        }
+      }
+      geocodeBtn.addEventListener("click", runGeocode);
+      geocodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runGeocode();
+        }
+      });
+
+      // 4.3 Client-Side Data Export Helpers (currently filtered points)
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportFilenameBase() {
+        const st = stateSelect.value === "ALL" ? "all" : stateSelect.value.toLowerCase();
+        return `mmap-atlas-${st}-${currentFiltered.length}`;
+      }
+
+      exportGeojsonBtn.addEventListener("click", () => {
+        const fc = { type: "FeatureCollection", features: currentFiltered };
+        triggerDownload(`${exportFilenameBase()}.geojson`, JSON.stringify(fc, null, 2), "application/geo+json");
+      });
+
+      exportKmlBtn.addEventListener("click", () => {
+        const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const placemarks = currentFiltered.map((f) => {
+          const p = f.properties || {};
+          const [lon, lat] = f.geometry.coordinates;
+          const desc = `${p.address || ""}, ${p.city || ""}, ${p.state || ""} ${p.zip || ""} | County: ${p.county || ""} | ID: ${p.ID || ""}`;
+          return `    <Placemark><name>${esc(p.name)}</name><description>${esc(desc)}</description><Point><coordinates>${lon},${lat},0</coordinates></Point></Placemark>`;
+        }).join("\n");
+        const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>MMAP Atlas Export</name>\n${placemarks}\n  </Document>\n</kml>`;
+        triggerDownload(`${exportFilenameBase()}.kml`, kml, "application/vnd.google-earth.kml+xml");
+      });
+
+      exportCsvBtn.addEventListener("click", () => {
+        const cols = ["ID", "name", "address", "city", "state", "zip", "county", "status", "phone", "website", "lat", "lng"];
+        const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = [cols.join(",")];
+        currentFiltered.forEach((f) => {
+          const p = f.properties || {};
+          const [lng, lat] = f.geometry.coordinates;
+          rows.push([
+            q(p.ID), q(p.name), q(p.address), q(p.city), q(p.state), q(p.zip),
+            q(p.county), q(p.status), q(p.phone), q(p.website), lat, lng
+          ].join(","));
+        });
+        triggerDownload(`${exportFilenameBase()}.csv`, rows.join("\n"), "text/csv;charset=utf-8");
       });
 
       // 1.4 Overview / Minimap
@@ -1075,9 +1232,7 @@
       function applyLayerStyles() {
         const locVis = locationsVisible ? "visible" : "none";
         ["clusters", "cluster-count", "unclustered-point"].forEach((id) => {
-          if (map.getLayer(id)) {
-            map.setLayoutProperty(id, "visibility", locVis);
-          }
+          if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", locVis);
         });
         if (map.getLayer("clusters")) {
           map.setPaintProperty("clusters", "circle-opacity", locationsOpacity);
@@ -1093,9 +1248,7 @@
 
         const measVis = measureVisible ? "visible" : "none";
         ["measure-circle-fill", "measure-circle-outline", "measure-radius-center", "measure-line", "measure-points"].forEach((id) => {
-          if (map.getLayer(id)) {
-            map.setLayoutProperty(id, "visibility", measVis);
-          }
+          if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", measVis);
         });
         if (map.getLayer("measure-circle-fill")) {
           map.setPaintProperty("measure-circle-fill", "fill-opacity", 0.14 * measureOpacity);
@@ -1118,7 +1271,6 @@
         updateLegend();
       }
 
-      // Layer manager event listeners
       toggleLocationsCb.addEventListener("change", () => {
         locationsVisible = toggleLocationsCb.checked;
         applyLayerStyles();
@@ -1157,7 +1309,6 @@
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
-      // Generate a GeoJSON circle polygon (miles) around [lng, lat]
       function makeCirclePolygon(center, miles, steps = 64) {
         const [lng, lat] = center;
         const coords = [];
@@ -1263,9 +1414,7 @@
       radiusMilesInput.addEventListener("input", () => {
         const val = parseFloat(radiusMilesInput.value);
         measureRadiusMiles = Number.isFinite(val) && val > 0 ? val : 0;
-        if (radiusCenter) {
-          updateMeasureLayers();
-        }
+        if (radiusCenter) updateMeasureLayers();
       });
 
       measureClearBtn.addEventListener("click", () => {
@@ -1324,7 +1473,6 @@
         const maxY = Math.max(boxDragStart.y, endY);
 
         setBoxSelectMode(false);
-
         if (maxX - minX < 8 || maxY - minY < 8) return;
 
         const sw = map.unproject([minX, maxY]);
@@ -1382,20 +1530,16 @@
           const d = distanceMiles(userLocation, coords).toFixed(1);
           lines.push(`<strong>Distance:</strong> ${d} mi away`);
         }
-        if (p.phone) {
-          lines.push(`<strong>Phone:</strong> ${escapeHtml(p.phone)}`);
-        }
+        if (p.phone) lines.push(`<strong>Phone:</strong> ${escapeHtml(p.phone)}`);
         if (p.website) {
           const safeUrl = escapeHtml(p.website);
           lines.push(`<strong>Web:</strong> <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`);
         }
-        if (p.status) {
-          lines.push(`<strong>Status:</strong> ${escapeHtml(p.status)}`);
-        }
+        if (p.status) lines.push(`<strong>Status:</strong> ${escapeHtml(p.status)}`);
         return lines.join("<br>");
       }
 
-      // 3.3 Safely rebuild locations source & layers when toggling clustering
+      // 3.3 Safely rebuild locations source & layers
       function rebuildLocationSourceAndLayers() {
         const fc = { type: "FeatureCollection", features: currentFiltered };
 
@@ -1496,7 +1640,6 @@
       }
 
       function addDataLayers() {
-        // 2.2 Measure & Radius layers
         if (!map.getSource("measure-data")) {
           map.addSource("measure-data", {
             type: "geojson",
@@ -1572,27 +1715,6 @@
         });
       });
 
-      function updateDownloadLinks(selectedState) {
-        if (selectedState === "ALL") {
-          if (statesRegistry.length === 1) {
-            const code = statesRegistry[0].code.toLowerCase();
-            dlGeojson.href = `../data/states/${code}.geojson`;
-            dlKml.href = `../data/kml/${code}.kml`;
-            dlGeojson.style.display = "inline";
-            dlKml.style.display = "inline";
-          } else {
-            dlGeojson.style.display = "none";
-            dlKml.style.display = "none";
-          }
-        } else {
-          const code = selectedState.toLowerCase();
-          dlGeojson.href = `../data/states/${code}.geojson`;
-          dlKml.href = `../data/kml/${code}.kml`;
-          dlGeojson.style.display = "inline";
-          dlKml.style.display = "inline";
-        }
-      }
-
       function populateCounties(selectedState) {
         countySelect.innerHTML = '<option value="ALL">All Counties</option>';
         if (selectedState === "ALL") {
@@ -1615,6 +1737,25 @@
           countySelect.appendChild(opt);
         });
         countySelect.disabled = counties.length === 0;
+      }
+
+      function populateStatuses() {
+        statusSelect.innerHTML = '<option value="ALL">All Statuses</option>';
+        const statuses = Array.from(
+          new Set(
+            allFeatures
+              .map((f) => f.properties.status)
+              .filter(Boolean)
+          )
+        ).sort((a, b) => String(a).localeCompare(String(b)));
+
+        statuses.forEach((st) => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          statusSelect.appendChild(opt);
+        });
+        statusSelect.disabled = statuses.length === 0;
       }
 
       function highlightSidebarItem(id, scrollIntoView) {
@@ -1649,12 +1790,14 @@
       function applyFilters(fitMapBounds) {
         const selectedState = stateSelect.value;
         const selectedCounty = countySelect.value;
+        const selectedStatus = statusSelect.value;
         const query = searchInput.value.trim().toLowerCase();
 
         currentFiltered = allFeatures.filter((f) => {
           const p = f.properties;
           if (selectedState !== "ALL" && p.state !== selectedState) return false;
           if (selectedCounty !== "ALL" && p.county !== selectedCounty) return false;
+          if (selectedStatus !== "ALL" && p.status !== selectedStatus) return false;
           if (query) {
             const haystack = [p.name, p.address, p.city, p.zip, p.county, p.ID]
               .filter(Boolean)
@@ -1676,7 +1819,6 @@
           return true;
         });
 
-        // Sort by proximity if 1.2 Geolocate has been triggered; otherwise alphabetical
         if (userLocation) {
           currentFiltered.sort(
             (a, b) =>
@@ -1696,7 +1838,6 @@
           });
         }
 
-        // 2.4 Spatial chip visibility
         if (spatialBounds) {
           spatialChipText.textContent = `Area filter: ${currentFiltered.length} inside box`;
           spatialChip.classList.add("visible");
@@ -1704,7 +1845,6 @@
           spatialChip.classList.remove("visible");
         }
 
-        // Rebuild Sidebar Directory
         directoryList.innerHTML = "";
         if (currentFiltered.length === 0) {
           const li = document.createElement("li");
@@ -1745,25 +1885,25 @@
 
       // Event Listeners
       stateSelect.addEventListener("change", () => {
-        const val = stateSelect.value;
-        populateCounties(val);
-        updateDownloadLinks(val);
+        populateCounties(stateSelect.value);
         applyFilters(true);
       });
 
-      countySelect.addEventListener("change", () => {
-        applyFilters(true);
-      });
-
-      searchInput.addEventListener("input", () => {
-        applyFilters(false);
-      });
+      countySelect.addEventListener("change", () => applyFilters(true));
+      statusSelect.addEventListener("change", () => applyFilters(false));
+      searchInput.addEventListener("input", () => applyFilters(false));
 
       resetBtn.addEventListener("click", () => {
         stateSelect.value = "ALL";
         populateCounties("ALL");
-        updateDownloadLinks("ALL");
+        statusSelect.value = "ALL";
         searchInput.value = "";
+        geocodeInput.value = "";
+        geocodeStatus.textContent = "";
+        if (geocodeMarker) {
+          geocodeMarker.remove();
+          geocodeMarker = null;
+        }
         activeFeatureId = null;
         userLocation = null;
         spatialBounds = null;
@@ -1799,6 +1939,8 @@
           const collections = await Promise.all(geoPromises);
           allFeatures = collections.flatMap((fc) => fc.features || []);
 
+          populateStatuses();
+
           // 1.5 Restore filters from URL if present
           if (initialStateParam !== "ALL" && Array.from(stateSelect.options).some((o) => o.value === initialStateParam)) {
             stateSelect.value = initialStateParam;
@@ -1807,11 +1949,11 @@
               countySelect.value = initialCountyParam;
             }
           }
-          if (initialQueryParam) {
-            searchInput.value = initialQueryParam;
+          if (initialStatusParam !== "ALL" && Array.from(statusSelect.options).some((o) => o.value === initialStatusParam)) {
+            statusSelect.value = initialStatusParam;
           }
+          if (initialQueryParam) searchInput.value = initialQueryParam;
 
-          updateDownloadLinks(stateSelect.value);
           applyFilters(!hasUrlCamera);
           syncEnabled = true;
           syncUrlState();
