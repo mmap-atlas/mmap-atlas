@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Hawaii (HI)</name>
+    <Placemark>
+      <name>Muslim Association of Hawaii</name>
+      <description>ID: hi-001 | 1935 Aleo Pl, Honolulu, HI 96822 | County: Honolulu</description>
+      <Point>
+        <coordinates>-157.82417,21.29667,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
