@@ -841,7 +841,7 @@
       };
 
       // USGS Public-Domain Aerial Imagery (Zero Esri, tile order {z}/{y}/{x})
-      const USGS_IMAGERY_ONLY =
+     const USGS_IMAGERY_ONLY =
         "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
       const USGS_IMAGERY_TOPO =
         "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}";
@@ -1007,17 +1007,16 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-     // USGS Aerial Layer Visibility Helper (non-destructive)
+    // USGS Aerial Layer Visibility Helper (non-destructive)
       function applyAerialVisibility() {
-        // Keep USGSImageryOnly visible underneath USGSImageryTopo so Positron never bleeds through
-        const showBaseAerial = aerialOn ? "visible" : "none";
-        const showTopoLabels = aerialOn && aerialLabelsOn ? "visible" : "none";
+        const showOnly = aerialOn && !aerialLabelsOn ? "visible" : "none";
+        const showTopo = aerialOn && aerialLabelsOn ? "visible" : "none";
 
         if (map.getLayer("usgs-aerial-only-layer")) {
-          map.setLayoutProperty("usgs-aerial-only-layer", "visibility", showBaseAerial);
+          map.setLayoutProperty("usgs-aerial-only-layer", "visibility", showOnly);
         }
         if (map.getLayer("usgs-aerial-topo-layer")) {
-          map.setLayoutProperty("usgs-aerial-topo-layer", "visibility", showTopoLabels);
+          map.setLayoutProperty("usgs-aerial-topo-layer", "visibility", showTopo);
         }
 
         toggleAerialBtn.classList.toggle("active", aerialOn);
@@ -1855,7 +1854,7 @@
             source: "usgs-aerial-only",
             layout: { visibility: "none" },
             minzoom: 0,
-            maxzoom: 18
+            maxzoom: 16
           });
         }
 
@@ -1872,7 +1871,7 @@
             source: "usgs-aerial-topo",
             layout: { visibility: "none" },
             minzoom: 0,
-            maxzoom: 18
+            maxzoom: 16
           });
         }
 
