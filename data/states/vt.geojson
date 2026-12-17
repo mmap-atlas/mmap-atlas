@@ -1,0 +1,130 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.17534,
+          44.50672
+        ]
+      },
+      "properties": {
+        "id": "vt-001",
+        "name": "Islamic Society of Vermont (ISVT)",
+        "address": "182 Hegeman Ave",
+        "city": "Colchester",
+        "state": "VT",
+        "zip": "05446",
+        "county": "Chittenden",
+        "lat": 44.50672,
+        "lon": -73.17534,
+        "phone": "802-655-3240",
+        "website": "https://isvt.org",
+        "status": "active",
+        "source": "Facility website; local directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.57539,
+          44.26006
+        ]
+      },
+      "properties": {
+        "id": "vt-002",
+        "name": "Central Vermont Muslim Community",
+        "address": "Main St",
+        "city": "Montpelier",
+        "state": "VT",
+        "zip": "05602",
+        "county": "Washington",
+        "lat": 44.26006,
+        "lon": -72.57539,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Local directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.55787,
+          42.85092
+        ]
+      },
+      "properties": {
+        "id": "vt-003",
+        "name": "Islamic Center of Brattleboro",
+        "address": "Main St",
+        "city": "Brattleboro",
+        "state": "VT",
+        "zip": "05301",
+        "county": "Windham",
+        "lat": 42.85092,
+        "lon": -72.55787,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Local directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.97261,
+          43.61062
+        ]
+      },
+      "properties": {
+        "id": "vt-004",
+        "name": "Rutland Area Muslim Community",
+        "address": "Merchants Row",
+        "city": "Rutland",
+        "state": "VT",
+        "zip": "05701",
+        "county": "Rutland",
+        "lat": 43.61062,
+        "lon": -72.97261,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Local directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.17605,
+          44.00856
+        ]
+      },
+      "properties": {
+        "id": "vt-005",
+        "name": "Middlebury College Muslim Student Association",
+        "address": "14 Old Chapel Rd",
+        "city": "Middlebury",
+        "state": "VT",
+        "zip": "05753",
+        "county": "Addison",
+        "lat": 44.00856,
+        "lon": -73.17605,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Campus chaplaincy listing"
+      }
+    }
+  ]
+}
