@@ -36,6 +36,13 @@
       "count": 3
     },
     {
+      "code": "NH",
+      "name": "New Hampshire",
+      "geojson": "data/states/nh.geojson",
+      "kml": "data/kml/nh.kml",
+      "count": 2
+    },
+    {
       "code": "ND",
       "name": "North Dakota",
       "geojson": "data/states/nd.geojson",

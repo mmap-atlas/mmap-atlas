@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — New Hampshire (NH)</name>
+    <Placemark>
+      <name>Islamic Society of Greater Nashua (ISGN)</name>
+      <description>ID: nh-001 | 66 Concord St, Nashua, NH 03064 | County: Hillsborough</description>
+      <Point>
+        <coordinates>-71.4675,42.76528,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IQRA Islamic Society of Greater Concord (IISGC)</name>
+      <description>ID: nh-002 | 181 North Main St, Concord, NH 03301 | County: Merrimack</description>
+      <Point>
+        <coordinates>-71.5375,43.20806,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
