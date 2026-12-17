@@ -13,6 +13,13 @@
       "geojson": "data/states/ri.geojson",
       "kml": "data/kml/ri.kml",
       "count": 9
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "geojson": "data/states/vt.geojson",
+      "kml": "data/kml/vt.kml",
+      "count": 5
     }
   ]
 }

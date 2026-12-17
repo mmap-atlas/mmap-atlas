@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Vermont (VT)</name>
+    <Placemark>
+      <name>Islamic Society of Vermont (ISVT)</name>
+      <description>ID: vt-001 | 182 Hegeman Ave, Colchester, VT 05446 | County: Chittenden</description>
+      <Point>
+        <coordinates>-73.17534,44.50672,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Central Vermont Muslim Community</name>
+      <description>ID: vt-002 | Main St, Montpelier, VT 05602 | County: Washington</description>
+      <Point>
+        <coordinates>-72.57539,44.26006,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Brattleboro</name>
+      <description>ID: vt-003 | Main St, Brattleboro, VT 05301 | County: Windham</description>
+      <Point>
+        <coordinates>-72.55787,42.85092,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rutland Area Muslim Community</name>
+      <description>ID: vt-004 | Merchants Row, Rutland, VT 05701 | County: Rutland</description>
+      <Point>
+        <coordinates>-72.97261,43.61062,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Middlebury College Muslim Student Association</name>
+      <description>ID: vt-005 | 14 Old Chapel Rd, Middlebury, VT 05753 | County: Addison</description>
+      <Point>
+        <coordinates>-73.17605,44.00856,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
