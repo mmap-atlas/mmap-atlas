@@ -29,6 +29,13 @@
       "count": 9
     },
     {
+      "code": "SD",
+      "name": "South Dakota",
+      "geojson": "data/states/sd.geojson",
+      "kml": "data/kml/sd.kml",
+      "count": 4
+    },
+    {
       "code": "VT",
       "name": "Vermont",
       "geojson": "data/states/vt.geojson",
