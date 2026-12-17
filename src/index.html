@@ -1079,7 +1079,7 @@
 
       // 1.1 Reset View / Home Button
       class HomeControl {
-        onAdd() {
+      onAdd() {
           this._container = document.createElement("div");
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
@@ -1089,6 +1089,13 @@
           btn.setAttribute("aria-label", "Reset view");
           btn.innerHTML = ICONS.home;
           btn.addEventListener("click", () => {
+            if (activePopup) {
+              activePopup.remove();
+              activePopup = null;
+            }
+            activeFeatureId = null;
+            document.querySelectorAll(".dir-item.active").forEach((el) => el.classList.remove("active"));
+
             const target = currentFiltered.length > 0 ? currentFiltered : allFeatures;
             if (target.length > 0) {
               const bounds = new maplibregl.LngLatBounds();
