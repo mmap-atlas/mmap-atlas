@@ -8,6 +8,13 @@
       "count": 2
     },
     {
+      "code": "DE",
+      "name": "Delaware",
+      "geojson": "data/states/de.geojson",
+      "kml": "data/kml/de.kml",
+      "count": 6
+    },
+    {
       "code": "MD",
       "name": "Maryland",
       "geojson": "data/states/md.geojson",

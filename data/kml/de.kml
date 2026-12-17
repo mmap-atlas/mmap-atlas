@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Delaware (DE)</name>
+    <Placemark>
+      <name>Islamic Society of Delaware</name>
+      <description>ID: de-001 | 28 Salem Church Rd, Newark, DE 19713 | County: New Castle</description>
+      <Point>
+        <coordinates>-75.7025,39.67194,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glasgow Mosque &amp; Education Center</name>
+      <description>ID: de-002 | 2555 Glasgow Ave, Newark, DE 19702 | County: New Castle</description>
+      <Point>
+        <coordinates>-75.71333,39.62278,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Isa Ibn-e-Maryam Mosque</name>
+      <description>ID: de-003 | 706 S Old Baltimore Pike, Newark, DE 19702 | County: New Castle</description>
+      <Point>
+        <coordinates>-75.66722,39.66028,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid Ar Razzaaq</name>
+      <description>ID: de-004 | 2800 N Market St, Wilmington, DE 19802 | County: New Castle</description>
+      <Point>
+        <coordinates>-75.5334,39.7553,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid Al-Kauthar</name>
+      <description>ID: de-005 | 2102 Northeast Blvd, Wilmington, DE 19802 | County: New Castle</description>
+      <Point>
+        <coordinates>-75.52472,39.75139,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Central Delaware</name>
+      <description>ID: de-006 | 777 S Little Creek Rd, Dover, DE 19901 | County: Kent</description>
+      <Point>
+        <coordinates>-75.50556,39.15667,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,155 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7025,
+          39.67194
+        ]
+      },
+      "properties": {
+        "id": "de-001",
+        "name": "Islamic Society of Delaware",
+        "address": "28 Salem Church Rd",
+        "city": "Newark",
+        "state": "DE",
+        "zip": "19713",
+        "county": "New Castle",
+        "lat": 39.67194,
+        "lon": -75.7025,
+        "phone": "302-733-0373",
+        "website": "https://isdonline.org/",
+        "status": "active",
+        "source": "Facility website (isdonline.org); public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.71333,
+          39.62278
+        ]
+      },
+      "properties": {
+        "id": "de-002",
+        "name": "Glasgow Mosque & Education Center",
+        "address": "2555 Glasgow Ave",
+        "city": "Newark",
+        "state": "DE",
+        "zip": "19702",
+        "county": "New Castle",
+        "lat": 39.62278,
+        "lon": -75.71333,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.66722,
+          39.66028
+        ]
+      },
+      "properties": {
+        "id": "de-003",
+        "name": "Isa Ibn-e-Maryam Mosque",
+        "address": "706 S Old Baltimore Pike",
+        "city": "Newark",
+        "state": "DE",
+        "zip": "19702",
+        "county": "New Castle",
+        "lat": 39.66028,
+        "lon": -75.66722,
+        "phone": "302-786-5202",
+        "website": "https://masjidisa.org/",
+        "status": "active",
+        "source": "Facility website (masjidisa.org); Muslim Listings; GTA Masjids / OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.5334,
+          39.7553
+        ]
+      },
+      "properties": {
+        "id": "de-004",
+        "name": "Masjid Ar Razzaaq",
+        "address": "2800 N Market St",
+        "city": "Wilmington",
+        "state": "DE",
+        "zip": "19802",
+        "county": "New Castle",
+        "lat": 39.7553,
+        "lon": -75.5334,
+        "phone": "302-762-2440",
+        "website": "",
+        "status": "active",
+        "source": "Grounded Muslims Serve; Google Maps / edan listing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.52472,
+          39.75139
+        ]
+      },
+      "properties": {
+        "id": "de-005",
+        "name": "Masjid Al-Kauthar",
+        "address": "2102 Northeast Blvd",
+        "city": "Wilmington",
+        "state": "DE",
+        "zip": "19802",
+        "county": "New Castle",
+        "lat": 39.75139,
+        "lon": -75.52472,
+        "phone": "",
+        "website": "https://masjidalkauthar.com/",
+        "status": "active",
+        "source": "Facility website (masjidalkauthar.com)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.50556,
+          39.15667
+        ]
+      },
+      "properties": {
+        "id": "de-006",
+        "name": "Islamic Society of Central Delaware",
+        "address": "777 S Little Creek Rd",
+        "city": "Dover",
+        "state": "DE",
+        "zip": "19901",
+        "county": "Kent",
+        "lat": 39.15667,
+        "lon": -75.50556,
+        "phone": "302-526-0609",
+        "website": "https://www.isocde.org/",
+        "status": "active",
+        "source": "Facility website (isocde.org); GTA Masjids / OpenStreetMap; Moonode"
+      }
+    }
+  ]
+}
