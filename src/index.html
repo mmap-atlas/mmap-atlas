@@ -718,18 +718,17 @@
         <div id="map"></div>
         <div id="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
-        <!-- 3.1 Basemap Switcher + Non-Destructive USGS Aerial Toggle -->
+<!-- 3.1 Basemap Switcher + Non-Destructive USGS Aerial Toggle -->
         <div class="top-right-controls">
           <div class="style-switcher" id="style-switcher">
             <button type="button" data-style="positron" class="active">Positron</button>
             <button type="button" data-style="bright">Bright</button>
             <button type="button" data-style="liberty">Liberty</button>
             <button type="button" data-style="dark">Dark</button>
+            <button type="button" id="toggle-aerial-btn">Aerial</button>
           </div>
-          <div class="aerial-controls">
-            <button type="button" id="toggle-aerial-btn" class="aerial-btn">Aerial</button>
-            <button type="button" id="toggle-aerial-labels-btn" class="aerial-btn" style="display:none;">Labels: Off</button>
-          </div>
+          <button type="button" id="toggle-aerial-labels-btn" class="aerial-btn" style="display:none;">Labels: Off</button>
+        </div>
         </div>
 
         <!-- 3.2 & 3.3 Layer & Overlay Manager -->
@@ -880,7 +879,7 @@
       const exportGeojsonBtn = document.getElementById("export-geojson-btn");
       const exportKmlBtn = document.getElementById("export-kml-btn");
       const exportCsvBtn = document.getElementById("export-csv-btn");
-      const styleButtons = document.querySelectorAll("#style-switcher button");
+      const styleButtons = document.querySelectorAll("#style-switcher button[data-style]");
       const toggleAerialBtn = document.getElementById("toggle-aerial-btn");
       const toggleAerialLabelsBtn = document.getElementById("toggle-aerial-labels-btn");
       const shareToast = document.getElementById("share-toast");
@@ -1028,18 +1027,21 @@
         toggleAerialLabelsBtn.textContent = aerialLabelsOn ? "Labels: On" : "Labels: Off";
       }
 
-      toggleAerialBtn.addEventListener("click", () => {
+    toggleAerialBtn.addEventListener("click", () => {
         aerialOn = !aerialOn;
+        if (aerialOn) {
+          // Un-highlight all vector basemap buttons when Aerial is active
+          styleButtons.forEach((b) => b.classList.remove("active"));
+        } else {
+          // Re-highlight the active vector basemap when turning Aerial off
+          styleButtons.forEach((b) => {
+            b.classList.toggle("active", b.dataset.style === currentStyleKey);
+          });
+        }
         applyAerialVisibility();
         syncUrlState();
       });
-
-      toggleAerialLabelsBtn.addEventListener("click", () => {
-        aerialLabelsOn = !aerialLabelsOn;
-        applyAerialVisibility();
-        syncUrlState();
-      });
-
+      
       // Standard zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
 
@@ -1937,11 +1939,18 @@
         updateCoordReadout(null);
       });
 
-      styleButtons.forEach((btn) => {
+    styleButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.dataset.style;
+          if (!key) return; // Ignore the Aerial button inside #style-switcher
+
           currentStyleKey = key;
+          aerialOn = false;
+          aerialLabelsOn = false;
+
           styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyAerialVisibility();
+
           map.setStyle(STYLES[key], { diff: false });
           map.once("style.load", () => {
             addDataLayers();
