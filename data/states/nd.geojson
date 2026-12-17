@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.82417,
+          46.86861
+        ]
+      },
+      "properties": {
+        "id": "nd-001",
+        "name": "Islamic Society of Fargo Moorhead (ISFM)",
+        "address": "601 28th St S",
+        "city": "Fargo",
+        "state": "ND",
+        "zip": "58103",
+        "county": "Cass",
+        "lat": 46.86861,
+        "lon": -96.82417,
+        "phone": "701-540-2554",
+        "website": "https://www.islamnd.org/",
+        "status": "active",
+        "source": "Facility website (islamnd.org); GTA Masjids / OpenStreetMap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.05822,
+          47.90437
+        ]
+      },
+      "properties": {
+        "id": "nd-002",
+        "name": "Islamic Center of Grand Forks",
+        "address": "2122 17th Ave S",
+        "city": "Grand Forks",
+        "state": "ND",
+        "zip": "58201",
+        "county": "Grand Forks",
+        "lat": 47.90437,
+        "lon": -97.05822,
+        "phone": "",
+        "website": "https://icgf.us/",
+        "status": "active",
+        "source": "Facility website (icgf.us); GTA Masjids / OpenStreetMap; Moonode"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.79389,
+          46.79639
+        ]
+      },
+      "properties": {
+        "id": "nd-003",
+        "name": "Bismarck Muslim Community Center",
+        "address": "214 W Bowen Ave",
+        "city": "Bismarck",
+        "state": "ND",
+        "zip": "58504",
+        "county": "Burleigh",
+        "lat": 46.79639,
+        "lon": -100.79389,
+        "phone": "701-751-1945",
+        "website": "https://bismarckmuslimcommunity.com/",
+        "status": "active",
+        "source": "Facility website; IRS 501(c)(3) EIN 46-1292365 (GuideStar); Desi Guide"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.28167,
+          48.22556
+        ]
+      },
+      "properties": {
+        "id": "nd-004",
+        "name": "Islamic Society of Minot",
+        "address": "916 5th Ave SE",
+        "city": "Minot",
+        "state": "ND",
+        "zip": "58701",
+        "county": "Ward",
+        "lat": 48.22556,
+        "lon": -101.28167,
+        "phone": "720-989-8328",
+        "website": "",
+        "status": "active",
+        "source": "Awqaf America directory; Ummatey"
+      }
+    }
+  ]
+}

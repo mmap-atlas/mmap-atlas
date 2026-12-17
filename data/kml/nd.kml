@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — North Dakota (ND)</name>
+    <Placemark>
+      <name>Islamic Society of Fargo Moorhead (ISFM)</name>
+      <description>ID: nd-001 | 601 28th St S, Fargo, ND 58103 | County: Cass</description>
+      <Point>
+        <coordinates>-96.82417,46.86861,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Grand Forks</name>
+      <description>ID: nd-002 | 2122 17th Ave S, Grand Forks, ND 58201 | County: Grand Forks</description>
+      <Point>
+        <coordinates>-97.05822,47.90437,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bismarck Muslim Community Center</name>
+      <description>ID: nd-003 | 214 W Bowen Ave, Bismarck, ND 58504 | County: Burleigh</description>
+      <Point>
+        <coordinates>-100.79389,46.79639,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Minot</name>
+      <description>ID: nd-004 | 916 5th Ave SE, Minot, ND 58701 | County: Ward</description>
+      <Point>
+        <coordinates>-101.28167,48.22556,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
