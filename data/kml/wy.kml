@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Wyoming (WY)</name>
+    <Placemark>
+      <name>Islamic Center of Cheyenne</name>
+      <description>ID: wy-001 | 6005 Weaver Rd, Cheyenne, WY 82009 | County: Laramie</description>
+      <Point>
+        <coordinates>-104.80278,41.15861,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Southeast Wyoming Islamic Center</name>
+      <description>ID: wy-002 | 3005 Thomas Ave, Cheyenne, WY 82001 | County: Laramie</description>
+      <Point>
+        <coordinates>-104.81972,41.1475,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Laramie</name>
+      <description>ID: wy-003 | 618 E Garfield St, Laramie, WY 82070 | County: Albany</description>
+      <Point>
+        <coordinates>-105.58806,41.31028,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Queresha Masjid</name>
+      <description>ID: wy-004 | 1489 Country Club Rd, Gillette, WY 82718 | County: Campbell</description>
+      <Point>
+        <coordinates>-105.48944,44.27389,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
