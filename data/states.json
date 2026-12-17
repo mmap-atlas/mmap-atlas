@@ -15,6 +15,13 @@
       "count": 10
     },
     {
+      "code": "ND",
+      "name": "North Dakota",
+      "geojson": "data/states/nd.geojson",
+      "kml": "data/kml/nd.kml",
+      "count": 4
+    },
+    {
       "code": "RI",
       "name": "Rhode Island",
       "geojson": "data/states/ri.geojson",
