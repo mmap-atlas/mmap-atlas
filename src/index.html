@@ -10,8 +10,22 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <style>
+    :root {
+      --primary: #0055cc;
+      --primary-hover: #0041a3;
+      --surface: #ffffff;
+      --surface-alt: #f6f7f9;
+      --border: #c5cbd3;
+      --border-strong: #8d96a0;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --radius: 4px;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+      --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: system-ui, -apple-system, sans-serif; color: #111; }
+    html, body { height: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); }
 
     #app { display: flex; flex-direction: column; height: 100vh; }
 
@@ -23,30 +37,27 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 12px;
-      background: #f4f4f4;
-      border-bottom: 1px solid #ccc;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 16px; font-weight: 700; }
-    .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
-    .export-group { display: flex; align-items: center; gap: 4px; }
-    .export-btn {
-      padding: 3px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #0055cc;
-      background: #fff;
-      border: 1px solid #999;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    .export-btn:hover { background: #e8f0fe; }
+    header h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); }
+    .export-group { display: flex; align-items: center; gap: 5px; }
+    .export-btn,
     #toggle-sidebar-btn {
-      padding: 4px 8px;
-      font-size: 13px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       cursor: pointer;
-      border: 1px solid #999;
-      background: #fff;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
+    .export-btn { color: var(--primary); }
+    .export-btn:hover { background: #e8f0fe; border-color: var(--primary); }
+    #toggle-sidebar-btn:hover { background: #eceff3; }
 
     /* Main Workspace */
     .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
@@ -57,57 +68,81 @@
       max-width: 100%;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid #ccc;
-      background: #fff;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
       z-index: 10;
     }
     aside#sidebar.collapsed { display: none; }
 
     .controls {
-      padding: 10px;
-      border-bottom: 1px solid #ccc;
+      padding: 11px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background: #fafafa;
+      gap: 9px;
+      background: var(--surface-alt);
     }
-    .controls label { font-size: 11px; font-weight: 700; display: block; margin-bottom: 2px; color: #333; }
+    .controls label {
+      font-size: 11px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
     .controls select, .controls input {
       width: 100%;
-      padding: 5px 7px;
+      padding: 6px 8px;
       font-size: 13px;
-      border: 1px solid #999;
-      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
     }
+    .controls select:focus, .controls input:focus {
+      outline: 2px solid rgba(0, 85, 204, 0.25);
+      border-color: var(--primary);
+    }
+    .controls select:disabled { background: #eceff3; color: #6b7280; cursor: not-allowed; }
     .control-row { display: flex; gap: 8px; }
     .control-row > div { flex: 1; }
-    .geocoder-row { display: flex; gap: 4px; }
+    .geocoder-row { display: flex; gap: 5px; }
     .geocoder-row input { flex: 1; }
     #geocode-btn {
-      padding: 5px 9px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid #0055cc;
-      background: #0055cc;
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      background: var(--primary);
       color: #fff;
       cursor: pointer;
       white-space: nowrap;
     }
-    #geocode-btn:hover { background: #0041a3; }
-    #geocode-status { font-size: 11px; color: #555; min-height: 14px; }
+    #geocode-btn:hover { background: var(--primary-hover); }
+    #geocode-status { font-size: 11px; color: var(--text-muted); min-height: 14px; }
     .filter-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 2px;
     }
+    /* High-contrast Clear All button */
     #reset-btn {
-      padding: 3px 8px;
+      padding: 4px 10px;
       font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: #1f2937;
+      border: 1px solid #1f2937;
+      border-radius: var(--radius);
       cursor: pointer;
-      border: 1px solid #999;
-      background: #fff;
+      transition: background 0.12s ease;
     }
+    #reset-btn:hover { background: #111827; }
 
     /* Directory List */
     #directory-list {
@@ -117,16 +152,17 @@
     }
     .dir-item {
       padding: 10px 12px;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e7eb;
       cursor: pointer;
+      transition: background 0.1s ease;
     }
     .dir-item:hover { background: #f0f4f8; }
-    .dir-item.active { background: #dce8f7; border-left: 4px solid #0055cc; padding-left: 8px; }
-    .dir-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
-    .dir-addr { font-size: 12px; color: #333; }
-    .dir-meta { font-size: 11px; color: #555; margin-top: 3px; }
-    .dir-dist { color: #0055cc; font-weight: 600; }
-    .empty-msg { padding: 16px 12px; font-size: 13px; color: #555; }
+    .dir-item.active { background: #dce8f7; border-left: 4px solid var(--primary); padding-left: 8px; }
+    .dir-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; color: var(--text); }
+    .dir-addr { font-size: 12px; color: #374151; }
+    .dir-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .dir-dist { color: var(--primary); font-weight: 600; }
+    .empty-msg { padding: 16px 12px; font-size: 13px; color: var(--text-muted); }
 
     /* Map Canvas */
     #map-container { flex: 1; position: relative; min-width: 0; }
@@ -138,54 +174,80 @@
       top: 10px;
       right: 10px;
       z-index: 5;
-      background: #fff;
-      border: 1px solid #999;
-      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       display: flex;
       overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      box-shadow: var(--shadow);
     }
     .style-switcher button {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
       border: none;
-      border-right: 1px solid #ddd;
-      background: #fff;
+      border-right: 1px solid #d1d5db;
+      background: var(--surface);
       cursor: pointer;
-      font-weight: 500;
+      transition: background 0.12s ease, color 0.12s ease;
     }
     .style-switcher button:last-child { border-right: none; }
-    .style-switcher button.active { background: #0055cc; color: #fff; }
+    .style-switcher button:hover:not(.active) { background: #f3f4f6; }
+    .style-switcher button.active { background: var(--primary); color: #fff; }
 
-    /* Control stack buttons (1.1, 1.5, 2.2, 2.4, 3.2, 4.4) */
-    .maplibregl-ctrl-home,
-    .maplibregl-ctrl-share,
-    .maplibregl-ctrl-measure,
-    .maplibregl-ctrl-boxselect,
-    .maplibregl-ctrl-layers,
-    .maplibregl-ctrl-print {
+    /* Unified MapLibre Control Stack Styling */
+    .maplibregl-ctrl-top-left {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0 0 10px;
+    }
+    .maplibregl-ctrl-top-left .maplibregl-ctrl {
+      margin: 0 !important;
+      float: none !important;
+    }
+    .maplibregl-ctrl-group {
+      border-radius: var(--radius) !important;
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: var(--shadow) !important;
+      overflow: hidden;
+      background: var(--surface) !important;
+    }
+    .maplibregl-ctrl-group button {
+      width: 29px !important;
+      height: 29px !important;
+      display: flex !important;
       align-items: center;
       justify-content: center;
-      width: 29px;
-      height: 29px;
-      font-size: 15px;
-      line-height: 1;
-      cursor: pointer;
-      background: transparent;
-      border: 0;
-      color: #333;
+      color: #1f2937;
+      transition: background 0.12s ease, color 0.12s ease;
     }
-    .maplibregl-ctrl-home:hover,
-    .maplibregl-ctrl-share:hover,
-    .maplibregl-ctrl-measure:hover,
-    .maplibregl-ctrl-boxselect:hover,
-    .maplibregl-ctrl-layers:hover,
-    .maplibregl-ctrl-print:hover { background: #f2f2f2; }
-    .maplibregl-ctrl-share.copied { color: #0a7a2f; font-weight: 700; }
+    .maplibregl-ctrl-group button:hover { background: #f3f4f6 !important; }
+    .maplibregl-ctrl-group button + button { border-top: 1px solid #d1d5db !important; }
+
+    .maplibregl-ctrl-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .maplibregl-ctrl-share.copied { color: #0a7a2f !important; background: #e8f5e9 !important; }
     .maplibregl-ctrl-measure.active,
     .maplibregl-ctrl-boxselect.active,
-    .maplibregl-ctrl-layers.active { background: #0055cc; color: #fff; }
+    .maplibregl-ctrl-layers.active {
+      background: var(--primary) !important;
+      color: #fff !important;
+    }
+    .maplibregl-ctrl-measure.active:hover,
+    .maplibregl-ctrl-boxselect.active:hover,
+    .maplibregl-ctrl-layers.active:hover {
+      background: var(--primary-hover) !important;
+    }
 
     /* Share Toast */
     #share-toast {
@@ -195,10 +257,12 @@
       transform: translateX(-50%);
       z-index: 20;
       padding: 6px 12px;
-      border-radius: 4px;
-      background: rgba(17, 17, 17, 0.88);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 39, 0.92);
       color: #fff;
       font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -213,13 +277,13 @@
       z-index: 6;
       display: none;
       flex-direction: column;
-      gap: 7px;
-      min-width: 225px;
-      padding: 9px 10px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #999;
-      border-radius: 4px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      gap: 8px;
+      min-width: 230px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
       font-size: 12px;
     }
     #measure-panel.open { display: flex; }
@@ -231,53 +295,57 @@
     }
     .mp-tabs {
       display: flex;
-      border: 1px solid #999;
-      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       overflow: hidden;
     }
     .mp-tabs button {
       flex: 1;
-      padding: 4px 6px;
+      padding: 5px 6px;
       font-size: 11px;
       font-weight: 600;
       border: none;
-      border-right: 1px solid #ccc;
-      background: #fff;
+      border-right: 1px solid #d1d5db;
+      background: var(--surface);
+      color: var(--text);
       cursor: pointer;
     }
     .mp-tabs button:last-child { border-right: none; }
-    .mp-tabs button.active { background: #0055cc; color: #fff; }
+    .mp-tabs button.active { background: var(--primary); color: #fff; }
     #measure-panel input[type="number"] {
-      width: 70px;
-      padding: 3px 5px;
+      width: 72px;
+      padding: 4px 6px;
       font-size: 12px;
-      border: 1px solid #999;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
     }
     #measure-clear-btn {
       padding: 3px 8px;
       font-size: 11px;
-      border: 1px solid #999;
-      background: #fff;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
       cursor: pointer;
     }
-    #measure-clear-btn:hover { background: #f2f2f2; }
-    .mp-hint { color: #555; font-size: 11px; line-height: 1.3; }
+    #measure-clear-btn:hover { background: #f3f4f6; }
+    .mp-hint { color: var(--text-muted); font-size: 11px; line-height: 1.35; }
 
     /* 3.2 & 3.3 Layer & Overlay Manager Panel */
     #layers-panel {
       position: absolute;
-      top: 50px;
+      top: 10px;
       left: 50px;
       z-index: 7;
       display: none;
       flex-direction: column;
       gap: 8px;
-      width: 235px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #999;
-      border-radius: 4px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      width: 245px;
+      padding: 10px 11px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
       font-size: 12px;
     }
     #layers-panel.open { display: flex; }
@@ -285,15 +353,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 4px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 5px;
       font-weight: 700;
     }
-    .lp-item { display: flex; flex-direction: column; gap: 3px; }
+    #layers-close-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    #layers-close-btn:hover { color: var(--text); }
+    .lp-item { display: flex; flex-direction: column; gap: 4px; }
     .lp-item label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       font-weight: 500;
     }
@@ -301,36 +379,36 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-left: 18px;
+      padding-left: 20px;
       font-size: 11px;
-      color: #555;
+      color: var(--text-muted);
     }
-    .lp-slider-row input[type="range"] { flex: 1; }
-    .lp-divider { border: 0; border-top: 1px solid #e2e2e2; }
+    .lp-slider-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+    .lp-divider { border: 0; border-top: 1px solid #e2e5ea; }
 
     /* 3.4 Dynamic Legend */
     #map-legend {
       position: absolute;
       right: 10px;
-      bottom: 160px;
+      bottom: 162px;
       z-index: 4;
-      min-width: 145px;
-      max-width: 190px;
-      padding: 7px 9px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #bbb;
-      border-radius: 4px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      min-width: 150px;
+      max-width: 195px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       font-size: 11px;
-      color: #222;
+      color: var(--text);
     }
     #map-legend h4 {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: #444;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
     }
     .legend-row {
       display: flex;
@@ -343,9 +421,9 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #0055cc;
+      background: var(--primary);
       border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #999;
+      box-shadow: 0 0 0 1px #9ca3af;
       flex-shrink: 0;
     }
     .legend-swatch-pin {
@@ -355,7 +433,7 @@
       border-radius: 50%;
       background: #d93025;
       border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #999;
+      box-shadow: 0 0 0 1px #9ca3af;
       flex-shrink: 0;
     }
     .legend-swatch-line {
@@ -368,8 +446,8 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: rgba(0, 85, 204, 0.18);
-      border: 1.5px dashed #0055cc;
+      background: rgba(0, 85, 204, 0.16);
+      border: 1.5px dashed var(--primary);
       flex-shrink: 0;
     }
 
@@ -380,12 +458,12 @@
       bottom: 8px;
       z-index: 4;
       padding: 3px 8px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #bbb;
-      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
-      color: #222;
+      color: var(--text);
       pointer-events: none;
     }
 
@@ -393,7 +471,7 @@
     #select-box-overlay {
       position: absolute;
       z-index: 15;
-      border: 2px dashed #0055cc;
+      border: 2px dashed var(--primary);
       background: rgba(0, 85, 204, 0.14);
       pointer-events: none;
       display: none;
@@ -407,22 +485,24 @@
       display: none;
       align-items: center;
       gap: 8px;
-      padding: 5px 10px;
-      background: #0055cc;
+      padding: 5px 11px;
+      background: var(--primary);
       color: #fff;
       border-radius: 16px;
       font-size: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
     }
     #spatial-chip.visible { display: flex; }
     #spatial-chip button {
       border: none;
       background: rgba(255, 255, 255, 0.25);
       color: #fff;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 10px;
       cursor: pointer;
       font-size: 11px;
+      font-weight: 600;
     }
     #spatial-chip button:hover { background: rgba(255, 255, 255, 0.4); }
 
@@ -434,16 +514,15 @@
       z-index: 4;
       width: 170px;
       height: 120px;
-      border: 2px solid #fff;
-      border-radius: 4px;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       overflow: hidden;
       background: #e9ecef;
     }
     .minimap-wrapper.collapsed {
       width: 28px;
       height: 28px;
-      border-width: 1px;
     }
     #minimap { width: 100%; height: 100%; }
     #minimap-toggle {
@@ -453,16 +532,32 @@
       z-index: 6;
       width: 26px;
       height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: none;
-      border-left: 1px solid #ccc;
-      border-bottom: 1px solid #ccc;
-      background: rgba(255, 255, 255, 0.92);
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
       cursor: pointer;
-      font-size: 12px;
-      line-height: 1;
-      color: #333;
+      color: #1f2937;
+    }
+    #minimap-toggle svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     #minimap-toggle:hover { background: #fff; }
+    .minimap-wrapper.collapsed #minimap-toggle {
+      border-left: none;
+      border-bottom: none;
+      width: 26px;
+      height: 26px;
+    }
 
     /* Position MapLibre scale bar cleanly above coord readout */
     .maplibregl-ctrl-bottom-left {
@@ -583,7 +678,7 @@
 
           <div class="filter-actions">
             <span id="match-summary">0 locations</span>
-            <button id="reset-btn" type="button">Reset Filters</button>
+            <button id="reset-btn" type="button">Clear All</button>
           </div>
         </div>
 
@@ -606,7 +701,7 @@
         <div id="layers-panel" aria-label="Layer and overlay controls">
           <div class="lp-header">
             <span>Layers &amp; Overlays</span>
-            <button id="layers-close-btn" type="button" style="border:0;background:transparent;cursor:pointer;font-size:13px;" title="Close">&times;</button>
+            <button id="layers-close-btn" type="button" title="Close">&times;</button>
           </div>
           <div class="lp-item">
             <label><input type="checkbox" id="toggle-locations" checked /> Verified Locations</label>
@@ -672,7 +767,7 @@
 
         <!-- 1.4 Overview / Minimap -->
         <div class="minimap-wrapper" id="minimap-wrapper" aria-label="Overview map">
-          <button id="minimap-toggle" type="button" title="Toggle overview map" aria-expanded="true">↘</button>
+          <button id="minimap-toggle" type="button" title="Toggle overview map" aria-expanded="true"></button>
           <div id="minimap"></div>
         </div>
       </div>
@@ -683,6 +778,19 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const isEmbed = params.get("embed") === "1";
+
+      // Unified crisp 16x16 inline SVG icons (stroke-aligned)
+      const ICONS = {
+        home: `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>`,
+        share: `<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+        check: `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+        measure: `<svg viewBox="0 0 24 24"><path d="M21.3 15.3 8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2-2"/><path d="m10.5 13.5 2-2"/><path d="m13.5 16.5 2-2"/></svg>`,
+        boxSelect: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="4 3"/></svg>`,
+        layers: `<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        print: `<svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+        collapseMinimap: `<svg viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+        expandMinimap: `<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`
+      };
 
       // 3.1 Basemap styles (all free OpenFreeMap vector styles, zero API keys)
       const STYLES = {
@@ -730,6 +838,9 @@
       const minimapWrapper = document.getElementById("minimap-wrapper");
       const minimapToggle = document.getElementById("minimap-toggle");
       const mapContainer = document.getElementById("map-container");
+
+      // Set initial minimap icon
+      minimapToggle.innerHTML = ICONS.collapseMinimap;
 
       // 2.2 Measure & Radius elements
       const measurePanel = document.getElementById("measure-panel");
@@ -808,7 +919,7 @@
         }, 2000);
       }
 
-      // Initialize Main MapLibre Map (preserveDrawingBuffer for crisp snapshot/print)
+      // Initialize Main MapLibre Map
       const map = new maplibregl.Map({
         container: "map",
         style: STYLES[currentStyleKey],
@@ -856,10 +967,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-home";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-home";
           btn.title = "Reset view to active state or all locations";
           btn.setAttribute("aria-label", "Reset view");
-          btn.innerHTML = "&#8962;";
+          btn.innerHTML = ICONS.home;
           btn.addEventListener("click", () => {
             const target = currentFiltered.length > 0 ? currentFiltered : allFeatures;
             if (target.length > 0) {
@@ -903,10 +1014,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-share";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-share";
           btn.title = "Copy shareable link to this view";
           btn.setAttribute("aria-label", "Share or bookmark current view");
-          btn.innerHTML = "&#128279;";
+          btn.innerHTML = ICONS.share;
           btn.addEventListener("click", async () => {
             const url = buildShareUrl();
             window.history.replaceState(null, "", url);
@@ -914,11 +1025,11 @@
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(url);
                 btn.classList.add("copied");
-                btn.innerHTML = "&#10003;";
+                btn.innerHTML = ICONS.check;
                 showToast("Link copied to clipboard");
                 setTimeout(() => {
                   btn.classList.remove("copied");
-                  btn.innerHTML = "&#128279;";
+                  btn.innerHTML = ICONS.share;
                 }, 1500);
               } else {
                 window.prompt("Copy this link to share or bookmark:", url);
@@ -942,10 +1053,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-measure";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-measure";
           btn.title = "Measure straight-line distance or radius";
           btn.setAttribute("aria-label", "Measure distance or radius");
-          btn.innerHTML = "&#128207;";
+          btn.innerHTML = ICONS.measure;
           measureBtnEl = btn;
           btn.addEventListener("click", () => {
             if (boxSelectMode) setBoxSelectMode(false);
@@ -966,10 +1077,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-boxselect";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-boxselect";
           btn.title = "Draw a box to filter points inside area";
           btn.setAttribute("aria-label", "Spatial box filter");
-          btn.innerHTML = "&#9634;";
+          btn.innerHTML = ICONS.boxSelect;
           boxSelectBtnEl = btn;
           btn.addEventListener("click", () => {
             if (measureMode) setMeasureMode(false);
@@ -990,10 +1101,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-layers";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-layers";
           btn.title = "Layers, overlays & clustering";
           btn.setAttribute("aria-label", "Toggle layers panel");
-          btn.innerHTML = "&#9776;";
+          btn.innerHTML = ICONS.layers;
           layersBtnEl = btn;
           btn.addEventListener("click", () => {
             const open = layersPanel.classList.toggle("open");
@@ -1018,10 +1129,10 @@
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "maplibregl-ctrl-print";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-print";
           btn.title = "Print map or save as PDF snapshot";
           btn.setAttribute("aria-label", "Print map view");
-          btn.innerHTML = "&#128424;";
+          btn.innerHTML = ICONS.print;
           btn.addEventListener("click", () => {
             window.print();
           });
@@ -1072,7 +1183,7 @@
         }
       });
 
-      // 4.3 Client-Side Data Export Helpers (currently filtered points)
+      // 4.3 Client-Side Data Export Helpers
       function triggerDownload(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
@@ -1197,7 +1308,7 @@
 
       minimapToggle.addEventListener("click", () => {
         const collapsed = minimapWrapper.classList.toggle("collapsed");
-        minimapToggle.textContent = collapsed ? "↖" : "↘";
+        minimapToggle.innerHTML = collapsed ? ICONS.expandMinimap : ICONS.collapseMinimap;
         minimapToggle.setAttribute("aria-expanded", String(!collapsed));
         if (!collapsed) {
           setTimeout(() => {
@@ -1223,7 +1334,7 @@
           rows.push(`<div class="legend-row"><span class="legend-swatch-radius"></span><span>Radius (${measureRadiusMiles} mi)</span></div>`);
         }
         if (rows.length === 0) {
-          rows.push(`<div style="color:#666;">No active layers</div>`);
+          rows.push(`<div style="color:#6b7280;">No active layers</div>`);
         }
         legendBody.innerHTML = rows.join("");
       }
