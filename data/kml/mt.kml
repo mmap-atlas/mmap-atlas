@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Montana (MT)</name>
+    <Placemark>
+      <name>Islamic Center of Bozeman</name>
+      <description>ID: mt-001 | 301 N 15th Ave, Bozeman, MT 59715 | County: Gallatin</description>
+      <Point>
+        <coordinates>-111.05722,45.68194,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>The Islamic Center of Billings</name>
+      <description>ID: mt-002 | 2015 Lewis Ave, Billings, MT 59103 | County: Yellowstone</description>
+      <Point>
+        <coordinates>-108.50069,45.78329,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Missoula</name>
+      <description>ID: mt-003 | 522 S 3rd St W, Missoula, MT 59801 | County: Missoula</description>
+      <Point>
+        <coordinates>-114.00056,46.86694,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

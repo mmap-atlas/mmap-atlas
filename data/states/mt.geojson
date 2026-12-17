@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.05722,
+          45.68194
+        ]
+      },
+      "properties": {
+        "id": "mt-001",
+        "name": "Islamic Center of Bozeman",
+        "address": "301 N 15th Ave",
+        "city": "Bozeman",
+        "state": "MT",
+        "zip": "59715",
+        "county": "Gallatin",
+        "lat": 45.68194,
+        "lon": -111.05722,
+        "phone": "",
+        "website": "https://www.montanamuslims.org/",
+        "status": "active",
+        "source": "Facility website (montanamuslims.org); IRS 501(c)(3) EIN 20-3020086"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -108.50069,
+          45.78329
+        ]
+      },
+      "properties": {
+        "id": "mt-002",
+        "name": "The Islamic Center of Billings",
+        "address": "2015 Lewis Ave",
+        "city": "Billings",
+        "state": "MT",
+        "zip": "59103",
+        "county": "Yellowstone",
+        "lat": 45.78329,
+        "lon": -108.50069,
+        "phone": "406-690-9231",
+        "website": "https://www.billingsislamiccenter.org/",
+        "status": "active",
+        "source": "Facility website (billingsislamiccenter.org); IslamicValley; IqraSense"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.00056,
+          46.86694
+        ]
+      },
+      "properties": {
+        "id": "mt-003",
+        "name": "Islamic Center of Missoula",
+        "address": "522 S 3rd St W",
+        "city": "Missoula",
+        "state": "MT",
+        "zip": "59801",
+        "county": "Missoula",
+        "lat": 46.86694,
+        "lon": -114.00056,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Public directory"
+      }
+    }
+  ]
+}
