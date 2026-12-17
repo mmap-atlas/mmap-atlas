@@ -29,6 +29,13 @@
       "count": 1
     },
     {
+      "code": "ID",
+      "name": "Idaho",
+      "geojson": "data/states/id.geojson",
+      "kml": "data/kml/id.kml",
+      "count": 1
+    },
+    {
       "code": "MD",
       "name": "Maryland",
       "geojson": "data/states/md.geojson",

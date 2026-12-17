@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.2575,
+          43.63194
+        ]
+      },
+      "properties": {
+        "id": "id-001",
+        "name": "Islamic Center of Boise",
+        "address": "3077 N Christine St",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83704",
+        "county": "Ada",
+        "lat": 43.63194,
+        "lon": -116.2575,
+        "phone": "208-429-1866",
+        "website": "https://boisemuslims.org/",
+        "status": "active",
+        "source": "Facility website (boisemuslims.org); IRS / immigrantmap.us"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Idaho (ID)</name>
+    <Placemark>
+      <name>Islamic Center of Boise</name>
+      <description>ID: id-001 | 3077 N Christine St, Boise, ID 83704 | County: Ada</description>
+      <Point>
+        <coordinates>-116.2575,43.63194,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
