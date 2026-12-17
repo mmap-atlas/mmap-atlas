@@ -159,4 +159,796 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      padding
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: rgba(17, 17, 17, 0.88);
+      color: #fff;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #share-toast.visible { opacity: 1; }
+
+    /* 1.4 Overview / Minimap */
+    .minimap-wrapper {
+      position: absolute;
+      right: 10px;
+      bottom: 30px;
+      z-index: 4;
+      width: 170px;
+      height: 120px;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      background: #e9ecef;
+    }
+    .minimap-wrapper.collapsed {
+      width: 28px;
+      height: 28px;
+      border-width: 1px;
+    }
+    #minimap { width: 100%; height: 100%; }
+    #minimap-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 6;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-left: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+      background: rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      color: #333;
+    }
+    #minimap-toggle:hover { background: #fff; }
+
+    /* Responsive & Embed Mode */
+    @media (max-width: 720px) {
+      aside#sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 85%;
+        max-width: 340px;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+      }
+      .minimap-wrapper { width: 130px; height: 95px; bottom: 26px; }
+    }
+    body.embed-mode header h1 { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="toggle-sidebar-btn" type="button" aria-expanded="true">Hide List</button>
+        <h1>MMAP Atlas — Public GIS Directory</h1>
+      </div>
+      <div class="header-meta">
+        <span id="status-count">Loading...</span>
+        <a id="dl-geojson" href="../data/states/ri.geojson" download>Download GeoJSON</a>
+        <a id="dl-kml" href="../data/kml/ri.kml" download>Download KML</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="sidebar">
+        <div class="controls">
+          <div class="control-row">
+            <div>
+              <label for="state-select">State</label>
+              <select id="state-select">
+                <option value="ALL">All States</option>
+              </select>
+            </div>
+            <div>
+              <label for="county-select">County</label>
+              <select id="county-select" disabled>
+                <option value="ALL">All Counties</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="search-input">Search</label>
+            <input id="search-input" type="search" placeholder="Name, address, city, ZIP, or ID..." />
+          </div>
+
+          <div class="filter-actions">
+            <span id="match-summary">0 locations</span>
+            <button id="reset-btn" type="button">Reset Filters</button>
+          </div>
+        </div>
+
+        <ul id="directory-list"></ul>
+      </aside>
+
+      <div id="map-container">
+        <div id="map"></div>
+        <div id="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+        <div class="style-switcher" id="style-switcher">
+          <button type="button" data-style="positron" class="active">Positron</button>
+          <button type="button" data-style="bright">Bright</button>
+          <button type="button" data-style="liberty">Liberty</button>
+        </div>
+
+        <!-- 1.4 Overview / Minimap -->
+        <div class="minimap-wrapper" id="minimap-wrapper" aria-label="Overview map">
+          <button id="minimap-toggle" type="button" title="Toggle overview map" aria-expanded="true">↘</button>
+          <div id="minimap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.get("embed") === "1";
+
+      const STYLES = {
+        positron: "https://tiles.openfreemap.org/styles/positron",
+        bright: "https://tiles.openfreemap.org/styles/bright",
+        liberty: "https://tiles.openfreemap.org/styles/liberty"
+      };
+
+      // 1.5 Read initial view/filter state from URL
+      const initialStyle = STYLES[params.get("style")] ? params.get("style") : "positron";
+      const initialStateParam = (params.get("state") || "ALL").toUpperCase();
+      const initialCountyParam = params.get("county") || "ALL";
+      const initialQueryParam = params.get("q") || "";
+      const parsedLat = parseFloat(params.get("lat"));
+      const parsedLng = parseFloat(params.get("lng"));
+      const parsedZoom = parseFloat(params.get("z"));
+      const hasUrlCamera =
+        Number.isFinite(parsedLat) &&
+        Number.isFinite(parsedLng) &&
+        Number.isFinite(parsedZoom);
+
+      let currentStyleKey = initialStyle;
+      let syncEnabled = false; // enabled after initial load completes
+
+      const sidebar = document.getElementById("sidebar");
+      const toggleBtn = document.getElementById("toggle-sidebar-btn");
+      const stateSelect = document.getElementById("state-select");
+      const countySelect = document.getElementById("county-select");
+      const searchInput = document.getElementById("search-input");
+      const resetBtn = document.getElementById("reset-btn");
+      const directoryList = document.getElementById("directory-list");
+      const statusCount = document.getElementById("status-count");
+      const matchSummary = document.getElementById("match-summary");
+      const dlGeojson = document.getElementById("dl-geojson");
+      const dlKml = document.getElementById("dl-kml");
+      const styleButtons = document.querySelectorAll("#style-switcher button");
+      const shareToast = document.getElementById("share-toast");
+      const minimapWrapper = document.getElementById("minimap-wrapper");
+      const minimapToggle = document.getElementById("minimap-toggle");
+
+      // Sync active style button with URL
+      styleButtons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.style === currentStyleKey);
+      });
+
+      // Application State
+      let statesRegistry = [];
+      let allFeatures = [];
+      let currentFiltered = [];
+      let activeFeatureId = null;
+      let activePopup = null;
+      let userLocation = null; // [lon, lat] when 1.2 Geolocate is used
+      let toastTimer = null;
+
+      function showToast(msg) {
+        shareToast.textContent = msg;
+        shareToast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          shareToast.classList.remove("visible");
+        }, 2000);
+      }
+
+      // Initialize Main MapLibre Map
+      const map = new maplibregl.Map({
+        container: "map",
+        style: STYLES[currentStyleKey],
+        center: hasUrlCamera ? [parsedLng, parsedLat] : [-98.5795, 39.8283],
+        zoom: hasUrlCamera ? parsedZoom : 4
+      });
+
+      // 1.5 Build & sync shareable URL with current map camera, basemap, and filters
+      function buildShareUrl() {
+        const next = new URLSearchParams();
+        if (isEmbed) next.set("embed", "1");
+        if (currentStyleKey !== "positron") next.set("style", currentStyleKey);
+        if (stateSelect.value && stateSelect.value !== "ALL") next.set("state", stateSelect.value);
+        if (countySelect.value && countySelect.value !== "ALL") next.set("county", countySelect.value);
+        const q = searchInput.value.trim();
+        if (q) next.set("q", q);
+
+        const c = map.getCenter();
+        next.set("lat", c.lat.toFixed(5));
+        next.set("lng", c.lng.toFixed(5));
+        next.set("z", map.getZoom().toFixed(2));
+
+        const qs = next.toString();
+        return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
+      }
+
+      function syncUrlState() {
+        if (!syncEnabled) return;
+        const shareUrl = buildShareUrl();
+        window.history.replaceState(null, "", shareUrl);
+      }
+
+      // Standard zoom & compass controls
+      map.addControl(new maplibregl.NavigationControl(), "top-left");
+
+      // 1.1 Reset View / Home Button (snaps back to active state or full national bounds)
+      class HomeControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-home";
+          btn.title = "Reset view to active state or all locations";
+          btn.setAttribute("aria-label", "Reset view");
+          btn.innerHTML = "&#8962;";
+          btn.addEventListener("click", () => {
+            const target = currentFiltered.length > 0 ? currentFiltered : allFeatures;
+            if (target.length > 0) {
+              const bounds = new maplibregl.LngLatBounds();
+              target.forEach((f) => bounds.extend(f.geometry.coordinates));
+              map.fitBounds(bounds, { padding: 40, maxZoom: 13 });
+            } else {
+              map.flyTo({ center: [-98.5795, 39.8283], zoom: 4 });
+            }
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() {
+          this._container.parentNode.removeChild(this._container);
+        }
+      }
+      map.addControl(new HomeControl(), "top-left");
+
+      // 1.2 Geolocate ("Near Me") — centers map & sorts list by proximity
+      const geolocateControl = new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: false,
+        showUserHeading: true
+      });
+      map.addControl(geolocateControl, "top-left");
+
+      geolocateControl.on("geolocate", (e) => {
+        userLocation = [e.coords.longitude, e.coords.latitude];
+        applyFilters(false);
+      });
+
+      // 1.3 Fullscreen Toggle
+      map.addControl(
+        new maplibregl.FullscreenControl({ container: document.getElementById("map-container") }),
+        "top-left"
+      );
+
+      // 1.5 Bookmark / Share View Button
+      class ShareControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-share";
+          btn.title = "Copy shareable link to this view";
+          btn.setAttribute("aria-label", "Share or bookmark current view");
+          btn.innerHTML = "&#128279;";
+
+          btn.addEventListener("click", async () => {
+            const url = buildShareUrl();
+            window.history.replaceState(null, "", url);
+
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(url);
+                btn.classList.add("copied");
+                btn.innerHTML = "&#10003;";
+                showToast("Link copied to clipboard");
+                setTimeout(() => {
+                  btn.classList.remove("copied");
+                  btn.innerHTML = "&#128279;";
+                }, 1500);
+              } else {
+                window.prompt("Copy this link to share or bookmark:", url);
+              }
+            } catch (err) {
+              window.prompt("Copy this link to share or bookmark:", url);
+            }
+          });
+
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() {
+          this._container.parentNode.removeChild(this._container);
+        }
+      }
+      map.addControl(new ShareControl(), "top-left");
+
+      // 1.4 Overview / Minimap
+      const minimap = new maplibregl.Map({
+        container: "minimap",
+        style: STYLES.positron,
+        center: [-98.5795, 39.8283],
+        zoom: 1,
+        interactive: false,
+        attributionControl: false
+      });
+
+      function updateMinimapRect() {
+        const b = map.getBounds();
+        const rect = {
+          type: "Feature",
+          geometry: {
+            type: "Polygon",
+            coordinates: [[
+              [b.getWest(), b.getNorth()],
+              [b.getEast(), b.getNorth()],
+              [b.getEast(), b.getSouth()],
+              [b.getWest(), b.getSouth()],
+              [b.getWest(), b.getNorth()]
+            ]]
+          }
+        };
+        if (minimap.getSource("viewport-rect")) {
+          minimap.getSource("viewport-rect").setData(rect);
+        }
+        minimap.setCenter(map.getCenter());
+        minimap.setZoom(Math.max(0.5, map.getZoom() - 4));
+      }
+
+      minimap.on("load", () => {
+        minimap.addSource("viewport-rect", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] }
+        });
+        minimap.addLayer({
+          id: "viewport-rect-fill",
+          type: "fill",
+          source: "viewport-rect",
+          paint: { "fill-color": "#0055cc", "fill-opacity": 0.15 }
+        });
+        minimap.addLayer({
+          id: "viewport-rect-outline",
+          type: "line",
+          source: "viewport-rect",
+          paint: { "line-color": "#0055cc", "line-width": 1.5 }
+        });
+        updateMinimapRect();
+      });
+
+      map.on("move", updateMinimapRect);
+      map.on("zoom", updateMinimapRect);
+      map.on("moveend", syncUrlState);
+
+      minimapToggle.addEventListener("click", () => {
+        const collapsed = minimapWrapper.classList.toggle("collapsed");
+        minimapToggle.textContent = collapsed ? "↖" : "↘";
+        minimapToggle.setAttribute("aria-expanded", String(!collapsed));
+        if (!collapsed) {
+          setTimeout(() => {
+            minimap.resize();
+            updateMinimapRect();
+          }, 50);
+        }
+      });
+
+      // Haversine distance in miles (for 1.2 Near Me sorting)
+      function distanceMiles(coordA, coordB) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const [lon1, lat1] = coordA;
+        const [lon2, lat2] = coordB;
+        const R = 3958.8;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // Embed / Narrow-screen initial state
+      function setSidebarCollapsed(collapsed) {
+        sidebar.classList.toggle("collapsed", collapsed);
+        toggleBtn.textContent = collapsed ? "Show List" : "Hide List";
+        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+        setTimeout(() => {
+          map.resize();
+          minimap.resize();
+        }, 50);
+      }
+
+      if (isEmbed) {
+        document.body.classList.add("embed-mode");
+        setSidebarCollapsed(true);
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        setSidebarCollapsed(!sidebar.classList.contains("collapsed"));
+      });
+
+      function escapeHtml(val) {
+        if (val === null || val === undefined) return "";
+        return String(val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildPopupHtml(p, coords) {
+        const lines = [
+          `<strong>${escapeHtml(p.name)}</strong>`,
+          `${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}`,
+          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(p.ID)}`
+        ];
+        if (userLocation && coords) {
+          const d = distanceMiles(userLocation, coords).toFixed(1);
+          lines.push(`<strong>Distance:</strong> ${d} mi away`);
+        }
+        if (p.phone) {
+          lines.push(`<strong>Phone:</strong> ${escapeHtml(p.phone)}`);
+        }
+        if (p.website) {
+          const safeUrl = escapeHtml(p.website);
+          lines.push(`<strong>Web:</strong> <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`);
+        }
+        if (p.status) {
+          lines.push(`<strong>Status:</strong> ${escapeHtml(p.status)}`);
+        }
+        return lines.join("<br>");
+      }
+
+      function addDataLayers() {
+        const fc = { type: "FeatureCollection", features: currentFiltered };
+
+        if (map.getSource("locations")) {
+          map.getSource("locations").setData(fc);
+          return;
+        }
+
+        map.addSource("locations", {
+          type: "geojson",
+          data: fc,
+          cluster: true,
+          clusterMaxZoom: 14,
+          clusterRadius: 45
+        });
+
+        map.addLayer({
+          id: "clusters",
+          type: "circle",
+          source: "locations",
+          filter: ["has", "point_count"],
+          paint: {
+            "circle-color": "#0055cc",
+            "circle-radius": ["step", ["get", "point_count"], 16, 10, 21, 50, 26],
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff"
+          }
+        });
+
+        map.addLayer({
+          id: "cluster-count",
+          type: "symbol",
+          source: "locations",
+          filter: ["has", "point_count"],
+          layout: {
+            "text-field": "{point_count_abbreviated}",
+            "text-font": ["Noto Sans Regular"],
+            "text-size": 12
+          },
+          paint: { "text-color": "#ffffff" }
+        });
+
+        map.addLayer({
+          id: "unclustered-point",
+          type: "circle",
+          source: "locations",
+          filter: ["!", ["has", "point_count"]],
+          paint: {
+            "circle-color": "#d93025",
+            "circle-radius": 6,
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff"
+          }
+        });
+
+        map.on("click", "clusters", (e) => {
+          const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
+          const clusterId = features[0].properties.cluster_id;
+          map.getSource("locations").getClusterExpansionZoom(clusterId, (err, zoom) => {
+            if (err) return;
+            map.easeTo({ center: features[0].geometry.coordinates, zoom });
+          });
+        });
+
+        map.on("click", "unclustered-point", (e) => {
+          const feature = e.features[0];
+          const coords = feature.geometry.coordinates.slice();
+          const p = feature.properties;
+          highlightSidebarItem(p.ID, true);
+          if (activePopup) activePopup.remove();
+          activePopup = new maplibregl.Popup()
+            .setLngLat(coords)
+            .setHTML(buildPopupHtml(p, coords))
+            .addTo(map);
+        });
+
+        ["clusters", "unclustered-point"].forEach((layer) => {
+          map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
+          map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
+        });
+      }
+
+      map.on("load", () => {
+        addDataLayers();
+      });
+
+      styleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.style;
+          currentStyleKey = key;
+          styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          map.setStyle(STYLES[key], { diff: false });
+          map.once("style.load", () => {
+            addDataLayers();
+            syncUrlState();
+          });
+        });
+      });
+
+      function updateDownloadLinks(selectedState) {
+        if (selectedState === "ALL") {
+          if (statesRegistry.length === 1) {
+            const code = statesRegistry[0].code.toLowerCase();
+            dlGeojson.href = `../data/states/${code}.geojson`;
+            dlKml.href = `../data/kml/${code}.kml`;
+            dlGeojson.style.display = "inline";
+            dlKml.style.display = "inline";
+          } else {
+            dlGeojson.style.display = "none";
+            dlKml.style.display = "none";
+          }
+        } else {
+          const code = selectedState.toLowerCase();
+          dlGeojson.href = `../data/states/${code}.geojson`;
+          dlKml.href = `../data/kml/${code}.kml`;
+          dlGeojson.style.display = "inline";
+          dlKml.style.display = "inline";
+        }
+      }
+
+      function populateCounties(selectedState) {
+        countySelect.innerHTML = '<option value="ALL">All Counties</option>';
+        if (selectedState === "ALL") {
+          countySelect.value = "ALL";
+          countySelect.disabled = true;
+          return;
+        }
+        const counties = Array.from(
+          new Set(
+            allFeatures
+              .filter((f) => f.properties.state === selectedState && f.properties.county)
+              .map((f) => f.properties.county)
+          )
+        ).sort((a, b) => a.localeCompare(b));
+
+        counties.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          countySelect.appendChild(opt);
+        });
+        countySelect.disabled = counties.length === 0;
+      }
+
+      function highlightSidebarItem(id, scrollIntoView) {
+        activeFeatureId = id;
+        const items = directoryList.querySelectorAll(".dir-item");
+        items.forEach((el) => {
+          const match = el.dataset.id === id;
+          el.classList.toggle("active", match);
+          if (match && scrollIntoView) {
+            el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+        });
+      }
+
+      function focusFeature(feature) {
+        const coords = feature.geometry.coordinates;
+        const [lon, lat] = coords;
+        highlightSidebarItem(feature.properties.ID, false);
+        map.flyTo({ center: [lon, lat], zoom: 14 });
+
+        if (activePopup) activePopup.remove();
+        activePopup = new maplibregl.Popup()
+          .setLngLat([lon, lat])
+          .setHTML(buildPopupHtml(feature.properties, coords))
+          .addTo(map);
+
+        if (window.innerWidth <= 720) {
+          setSidebarCollapsed(true);
+        }
+      }
+
+      function applyFilters(fitMapBounds) {
+        const selectedState = stateSelect.value;
+        const selectedCounty = countySelect.value;
+        const query = searchInput.value.trim().toLowerCase();
+
+        currentFiltered = allFeatures.filter((f) => {
+          const p = f.properties;
+          if (selectedState !== "ALL" && p.state !== selectedState) return false;
+          if (selectedCounty !== "ALL" && p.county !== selectedCounty) return false;
+          if (query) {
+            const haystack = [p.name, p.address, p.city, p.zip, p.county, p.ID]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        // Sort by proximity if 1.2 Geolocate has been triggered; otherwise alphabetical
+        if (userLocation) {
+          currentFiltered.sort(
+            (a, b) =>
+              distanceMiles(userLocation, a.geometry.coordinates) -
+              distanceMiles(userLocation, b.geometry.coordinates)
+          );
+        } else {
+          currentFiltered.sort((a, b) =>
+            (a.properties.name || "").localeCompare(b.properties.name || "")
+          );
+        }
+
+        if (map.getSource("locations")) {
+          map.getSource("locations").setData({
+            type: "FeatureCollection",
+            features: currentFiltered
+          });
+        }
+
+        // Rebuild Sidebar Directory
+        directoryList.innerHTML = "";
+        if (currentFiltered.length === 0) {
+          const li = document.createElement("li");
+          li.className = "empty-msg";
+          li.textContent = "No matching locations.";
+          directoryList.appendChild(li);
+        } else {
+          currentFiltered.forEach((f) => {
+            const p = f.properties;
+            const li = document.createElement("li");
+            li.className = "dir-item" + (p.ID === activeFeatureId ? " active" : "");
+            li.dataset.id = p.ID;
+            const distTag = userLocation
+              ? ` &middot; <span class="dir-dist">${distanceMiles(userLocation, f.geometry.coordinates).toFixed(1)} mi</span>`
+              : "";
+            li.innerHTML = `
+              <div class="dir-name">${escapeHtml(p.name)}</div>
+              <div class="dir-addr">${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}</div>
+              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(p.ID)}${distTag}</div>
+            `;
+            li.addEventListener("click", () => focusFeature(f));
+            directoryList.appendChild(li);
+          });
+        }
+
+        const total = allFeatures.length;
+        statusCount.textContent = `${total} verified location${total === 1 ? "" : "s"}`;
+        matchSummary.textContent = `${currentFiltered.length} of ${total} shown${userLocation ? " (sorted by distance)" : ""}`;
+
+        if (fitMapBounds && currentFiltered.length > 0) {
+          const bounds = new maplibregl.LngLatBounds();
+          currentFiltered.forEach((f) => bounds.extend(f.geometry.coordinates));
+          map.fitBounds(bounds, { padding: 40, maxZoom: 13 });
+        }
+
+        syncUrlState();
+      }
+
+      // Event Listeners
+      stateSelect.addEventListener("change", () => {
+        const val = stateSelect.value;
+        populateCounties(val);
+        updateDownloadLinks(val);
+        applyFilters(true);
+      });
+
+      countySelect.addEventListener("change", () => {
+        applyFilters(true);
+      });
+
+      searchInput.addEventListener("input", () => {
+        applyFilters(false);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        stateSelect.value = "ALL";
+        populateCounties("ALL");
+        updateDownloadLinks("ALL");
+        searchInput.value = "";
+        activeFeatureId = null;
+        userLocation = null;
+        applyFilters(true);
+      });
+
+      // Load Registry & State GeoJSON Files
+      async function init() {
+        try {
+          const regRes = await fetch("../data/states.json");
+          if (!regRes.ok) throw new Error("Failed to load data/states.json");
+          const regData = await regRes.json();
+          statesRegistry = Array.isArray(regData) ? regData : (regData.states || []);
+
+          statesRegistry
+            .slice()
+            .sort((a, b) => (a.name || a.code).localeCompare(b.name || b.code))
+            .forEach((st) => {
+              const opt = document.createElement("option");
+              opt.value = st.code.toUpperCase();
+              opt.textContent = `${st.name} (${st.code.toUpperCase()})`;
+              stateSelect.appendChild(opt);
+            });
+
+          const geoPromises = statesRegistry.map((st) => {
+            const path = st.geojson ? `../${st.geojson.replace(/^\.?\//, "")}` : `../data/states/${st.code.toLowerCase()}.geojson`;
+            return fetch(path).then((r) => {
+              if (!r.ok) throw new Error(`Failed to load ${path}`);
+              return r.json();
+            });
+          });
+
+          const collections = await Promise.all(geoPromises);
+          allFeatures = collections.flatMap((fc) => fc.features || []);
+
+          // 1.5 Restore filters from URL if present
+          if (initialStateParam !== "ALL" && Array.from(stateSelect.options).some((o) => o.value === initialStateParam)) {
+            stateSelect.value = initialStateParam;
+            populateCounties(initialStateParam);
+            if (initialCountyParam !== "ALL" && Array.from(countySelect.options).some((o) => o.value === initialCountyParam)) {
+              countySelect.value = initialCountyParam;
+            }
+          }
+          if (initialQueryParam) {
+            searchInput.value = initialQueryParam;
+          }
+
+          updateDownloadLinks(stateSelect.value);
+          // Only fit bounds on load if the URL did not already specify a camera position
+          applyFilters(!hasUrlCamera);
+          syncEnabled = true;
+          syncUrlState();
+        } catch (err) {
+          console.error(err);
+          statusCount.textContent = "Error loading directory data";
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
