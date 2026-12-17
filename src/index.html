@@ -133,9 +133,11 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button.active { background: #0055cc; color: #fff; }
 
-    /* 1.1 Home & 1.5 Share button icons */
+    /* Control stack buttons (1.1, 1.5, 2.2, 2.4) */
     .maplibregl-ctrl-home,
-    .maplibregl-ctrl-share {
+    .maplibregl-ctrl-share,
+    .maplibregl-ctrl-measure,
+    .maplibregl-ctrl-boxselect {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -149,8 +151,12 @@
       color: #333;
     }
     .maplibregl-ctrl-home:hover,
-    .maplibregl-ctrl-share:hover { background: #f2f2f2; }
+    .maplibregl-ctrl-share:hover,
+    .maplibregl-ctrl-measure:hover,
+    .maplibregl-ctrl-boxselect:hover { background: #f2f2f2; }
     .maplibregl-ctrl-share.copied { color: #0a7a2f; font-weight: 700; }
+    .maplibregl-ctrl-measure.active,
+    .maplibregl-ctrl-boxselect.active { background: #0055cc; color: #fff; }
 
     /* Share Toast */
     #share-toast {
@@ -169,6 +175,99 @@
       transition: opacity 0.2s ease;
     }
     #share-toast.visible { opacity: 1; }
+
+    /* 2.2 Measure & Radius Panel */
+    #measure-panel {
+      position: absolute;
+      top: 50px;
+      right: 10px;
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 210px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #999;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      font-size: 12px;
+    }
+    #measure-panel.open { display: flex; }
+    #measure-panel .mp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #measure-panel input[type="number"] {
+      width: 64px;
+      padding: 3px 5px;
+      font-size: 12px;
+      border: 1px solid #999;
+    }
+    #measure-panel button {
+      padding: 3px 8px;
+      font-size: 11px;
+      border: 1px solid #999;
+      background: #fff;
+      cursor: pointer;
+    }
+    #measure-panel button:hover { background: #f2f2f2; }
+    .mp-hint { color: #555; font-size: 11px; }
+
+    /* 2.3 Coordinate & Zoom Readout */
+    #coord-readout {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 4;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #222;
+      pointer-events: none;
+    }
+
+    /* 2.4 Spatial Selection Overlay & Active Chip */
+    #select-box-overlay {
+      position: absolute;
+      z-index: 15;
+      border: 2px dashed #0055cc;
+      background: rgba(0, 85, 204, 0.14);
+      pointer-events: none;
+      display: none;
+    }
+    #spatial-chip {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      background: #0055cc;
+      color: #fff;
+      border-radius: 16px;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    #spatial-chip.visible { display: flex; }
+    #spatial-chip button {
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    #spatial-chip button:hover { background: rgba(255, 255, 255, 0.4); }
 
     /* 1.4 Overview / Minimap */
     .minimap-wrapper {
@@ -208,6 +307,14 @@
     }
     #minimap-toggle:hover { background: #fff; }
 
+    /* Position MapLibre scale bar cleanly above coord readout */
+    .maplibregl-ctrl-bottom-left {
+      bottom: 30px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     /* Responsive & Embed Mode */
     @media (max-width: 720px) {
       aside#sidebar {
@@ -220,6 +327,7 @@
         box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
       }
       .minimap-wrapper { width: 130px; height: 95px; bottom: 26px; }
+      #coord-readout { font-size: 10px; }
     }
     body.embed-mode header h1 { font-size: 14px; }
   </style>
@@ -280,6 +388,31 @@
           <button type="button" data-style="liberty">Liberty</button>
         </div>
 
+        <!-- 2.2 Distance / Radius Ruler Panel -->
+        <div id="measure-panel" aria-live="polite">
+          <div class="mp-row">
+            <strong>Measure &amp; Radius</strong>
+            <button id="measure-clear-btn" type="button">Clear</button>
+          </div>
+          <div id="measure-output">Distance: 0.00 mi (0.00 km)</div>
+          <div class="mp-row">
+            <label for="radius-miles-input">Radius (mi)</label>
+            <input id="radius-miles-input" type="number" min="0" step="1" value="0" />
+            <button id="radius-apply-btn" type="button">Ring</button>
+          </div>
+          <div class="mp-hint">Click points on map. First point anchors radius ring.</div>
+        </div>
+
+        <!-- 2.4 Spatial Selection Overlay & Active Chip -->
+        <div id="select-box-overlay"></div>
+        <div id="spatial-chip">
+          <span id="spatial-chip-text">Filtered by area</span>
+          <button id="spatial-clear-btn" type="button">Clear Area</button>
+        </div>
+
+        <!-- 2.3 Coordinate & Zoom Readout -->
+        <div id="coord-readout">Lat: — , Lng: — | Zoom: —</div>
+
         <!-- 1.4 Overview / Minimap -->
         <div class="minimap-wrapper" id="minimap-wrapper" aria-label="Overview map">
           <button id="minimap-toggle" type="button" title="Toggle overview map" aria-expanded="true">↘</button>
@@ -314,7 +447,7 @@
         Number.isFinite(parsedZoom);
 
       let currentStyleKey = initialStyle;
-      let syncEnabled = false; // enabled after initial load completes
+      let syncEnabled = false;
 
       const sidebar = document.getElementById("sidebar");
       const toggleBtn = document.getElementById("toggle-sidebar-btn");
@@ -331,8 +464,24 @@
       const shareToast = document.getElementById("share-toast");
       const minimapWrapper = document.getElementById("minimap-wrapper");
       const minimapToggle = document.getElementById("minimap-toggle");
+      const mapContainer = document.getElementById("map-container");
 
-      // Sync active style button with URL
+      // 2.2 Measure elements
+      const measurePanel = document.getElementById("measure-panel");
+      const measureOutput = document.getElementById("measure-output");
+      const measureClearBtn = document.getElementById("measure-clear-btn");
+      const radiusMilesInput = document.getElementById("radius-miles-input");
+      const radiusApplyBtn = document.getElementById("radius-apply-btn");
+
+      // 2.3 Coordinate & Zoom readout
+      const coordReadout = document.getElementById("coord-readout");
+
+      // 2.4 Spatial Selection elements
+      const selectBoxOverlay = document.getElementById("select-box-overlay");
+      const spatialChip = document.getElementById("spatial-chip");
+      const spatialChipText = document.getElementById("spatial-chip-text");
+      const spatialClearBtn = document.getElementById("spatial-clear-btn");
+
       styleButtons.forEach((b) => {
         b.classList.toggle("active", b.dataset.style === currentStyleKey);
       });
@@ -345,6 +494,16 @@
       let activePopup = null;
       let userLocation = null; // [lon, lat] when 1.2 Geolocate is used
       let toastTimer = null;
+
+      // 2.2 Measure state
+      let measureMode = false;
+      let measurePoints = []; // array of [lng, lat]
+      let measureRadiusMiles = 0;
+
+      // 2.4 Spatial Selection state
+      let boxSelectMode = false;
+      let boxDragStart = null; // { x, y }
+      let spatialBounds = null; // { minLng, maxLng, minLat, maxLat }
 
       function showToast(msg) {
         shareToast.textContent = msg;
@@ -363,7 +522,7 @@
         zoom: hasUrlCamera ? parsedZoom : 4
       });
 
-      // 1.5 Build & sync shareable URL with current map camera, basemap, and filters
+      // 1.5 Build & sync shareable URL
       function buildShareUrl() {
         const next = new URLSearchParams();
         if (isEmbed) next.set("embed", "1");
@@ -384,14 +543,17 @@
 
       function syncUrlState() {
         if (!syncEnabled) return;
-        const shareUrl = buildShareUrl();
-        window.history.replaceState(null, "", shareUrl);
+        window.history.replaceState(null, "", buildShareUrl());
       }
 
       // Standard zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
 
-      // 1.1 Reset View / Home Button (snaps back to active state or full national bounds)
+      // 2.1 Scale Bar (Dynamic imperial + metric)
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "imperial" }), "bottom-left");
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+
+      // 1.1 Reset View / Home Button
       class HomeControl {
         onAdd() {
           this._container = document.createElement("div");
@@ -421,7 +583,7 @@
       }
       map.addControl(new HomeControl(), "top-left");
 
-      // 1.2 Geolocate ("Near Me") — centers map & sorts list by proximity
+      // 1.2 Geolocate ("Near Me")
       const geolocateControl = new maplibregl.GeolocateControl({
         positionOptions: { enableHighAccuracy: true },
         trackUserLocation: false,
@@ -436,7 +598,7 @@
 
       // 1.3 Fullscreen Toggle
       map.addControl(
-        new maplibregl.FullscreenControl({ container: document.getElementById("map-container") }),
+        new maplibregl.FullscreenControl({ container: mapContainer }),
         "top-left"
       );
 
@@ -482,6 +644,58 @@
         }
       }
       map.addControl(new ShareControl(), "top-left");
+
+      // 2.2 Measure & Radius Toggle Button
+      let measureBtnEl = null;
+      class MeasureControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-measure";
+          btn.title = "Measure straight-line distance or radius";
+          btn.setAttribute("aria-label", "Measure distance or radius");
+          btn.innerHTML = "&#128207;";
+          measureBtnEl = btn;
+          btn.addEventListener("click", () => {
+            if (boxSelectMode) setBoxSelectMode(false);
+            setMeasureMode(!measureMode);
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() {
+          this._container.parentNode.removeChild(this._container);
+        }
+      }
+      map.addControl(new MeasureControl(), "top-left");
+
+      // 2.4 Spatial Box Select Toggle Button
+      let boxSelectBtnEl = null;
+      class BoxSelectControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-boxselect";
+          btn.title = "Draw a box to filter points inside area";
+          btn.setAttribute("aria-label", "Spatial box filter");
+          btn.innerHTML = "&#9634;";
+          boxSelectBtnEl = btn;
+          btn.addEventListener("click", () => {
+            if (measureMode) setMeasureMode(false);
+            setBoxSelectMode(!boxSelectMode);
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() {
+          this._container.parentNode.removeChild(this._container);
+        }
+      }
+      map.addControl(new BoxSelectControl(), "top-left");
 
       // 1.4 Overview / Minimap
       const minimap = new maplibregl.Map({
@@ -536,419 +750,13 @@
       });
 
       map.on("move", updateMinimapRect);
-      map.on("zoom", updateMinimapRect);
+      map.on("zoom", () => {
+        updateMinimapRect();
+        updateCoordReadout(lastMouseLngLat);
+      });
       map.on("moveend", syncUrlState);
 
-      minimapToggle.addEventListener("click", () => {
-        const collapsed = minimapWrapper.classList.toggle("collapsed");
-        minimapToggle.textContent = collapsed ? "↖" : "↘";
-        minimapToggle.setAttribute("aria-expanded", String(!collapsed));
-        if (!collapsed) {
-          setTimeout(() => {
-            minimap.resize();
-            updateMinimapRect();
-          }, 50);
-        }
-      });
-
-      // Haversine distance in miles (for 1.2 Near Me sorting)
-      function distanceMiles(coordA, coordB) {
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const [lon1, lat1] = coordA;
-        const [lon2, lat2] = coordB;
-        const R = 3958.8;
-        const dLat = toRad(lat2 - lat1);
-        const dLon = toRad(lon2 - lon1);
-        const a =
-          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-          Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
-
-      // Embed / Narrow-screen initial state
-      function setSidebarCollapsed(collapsed) {
-        sidebar.classList.toggle("collapsed", collapsed);
-        toggleBtn.textContent = collapsed ? "Show List" : "Hide List";
-        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
-        setTimeout(() => {
-          map.resize();
-          minimap.resize();
-        }, 50);
-      }
-
-      if (isEmbed) {
-        document.body.classList.add("embed-mode");
-        setSidebarCollapsed(true);
-      }
-
-      toggleBtn.addEventListener("click", () => {
-        setSidebarCollapsed(!sidebar.classList.contains("collapsed"));
-      });
-
-      function escapeHtml(val) {
-        if (val === null || val === undefined) return "";
-        return String(val)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function buildPopupHtml(p, coords) {
-        const lines = [
-          `<strong>${escapeHtml(p.name)}</strong>`,
-          `${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}`,
-          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(p.ID)}`
-        ];
-        if (userLocation && coords) {
-          const d = distanceMiles(userLocation, coords).toFixed(1);
-          lines.push(`<strong>Distance:</strong> ${d} mi away`);
-        }
-        if (p.phone) {
-          lines.push(`<strong>Phone:</strong> ${escapeHtml(p.phone)}`);
-        }
-        if (p.website) {
-          const safeUrl = escapeHtml(p.website);
-          lines.push(`<strong>Web:</strong> <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`);
-        }
-        if (p.status) {
-          lines.push(`<strong>Status:</strong> ${escapeHtml(p.status)}`);
-        }
-        return lines.join("<br>");
-      }
-
-      function addDataLayers() {
-        const fc = { type: "FeatureCollection", features: currentFiltered };
-
-        if (map.getSource("locations")) {
-          map.getSource("locations").setData(fc);
-          return;
-        }
-
-        map.addSource("locations", {
-          type: "geojson",
-          data: fc,
-          cluster: true,
-          clusterMaxZoom: 14,
-          clusterRadius: 45
-        });
-
-        map.addLayer({
-          id: "clusters",
-          type: "circle",
-          source: "locations",
-          filter: ["has", "point_count"],
-          paint: {
-            "circle-color": "#0055cc",
-            "circle-radius": ["step", ["get", "point_count"], 16, 10, 21, 50, 26],
-            "circle-stroke-width": 2,
-            "circle-stroke-color": "#ffffff"
-          }
-        });
-
-        map.addLayer({
-          id: "cluster-count",
-          type: "symbol",
-          source: "locations",
-          filter: ["has", "point_count"],
-          layout: {
-            "text-field": "{point_count_abbreviated}",
-            "text-font": ["Noto Sans Regular"],
-            "text-size": 12
-          },
-          paint: { "text-color": "#ffffff" }
-        });
-
-        map.addLayer({
-          id: "unclustered-point",
-          type: "circle",
-          source: "locations",
-          filter: ["!", ["has", "point_count"]],
-          paint: {
-            "circle-color": "#d93025",
-            "circle-radius": 6,
-            "circle-stroke-width": 2,
-            "circle-stroke-color": "#ffffff"
-          }
-        });
-
-        map.on("click", "clusters", (e) => {
-          const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
-          const clusterId = features[0].properties.cluster_id;
-          map.getSource("locations").getClusterExpansionZoom(clusterId, (err, zoom) => {
-            if (err) return;
-            map.easeTo({ center: features[0].geometry.coordinates, zoom });
-          });
-        });
-
-        map.on("click", "unclustered-point", (e) => {
-          const feature = e.features[0];
-          const coords = feature.geometry.coordinates.slice();
-          const p = feature.properties;
-          highlightSidebarItem(p.ID, true);
-          if (activePopup) activePopup.remove();
-          activePopup = new maplibregl.Popup()
-            .setLngLat(coords)
-            .setHTML(buildPopupHtml(p, coords))
-            .addTo(map);
-        });
-
-        ["clusters", "unclustered-point"].forEach((layer) => {
-          map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
-          map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
-        });
-      }
-
-      map.on("load", () => {
-        addDataLayers();
-      });
-
-      styleButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.style;
-          currentStyleKey = key;
-          styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
-          map.setStyle(STYLES[key], { diff: false });
-          map.once("style.load", () => {
-            addDataLayers();
-            syncUrlState();
-          });
-        });
-      });
-
-      function updateDownloadLinks(selectedState) {
-        if (selectedState === "ALL") {
-          if (statesRegistry.length === 1) {
-            const code = statesRegistry[0].code.toLowerCase();
-            dlGeojson.href = `../data/states/${code}.geojson`;
-            dlKml.href = `../data/kml/${code}.kml`;
-            dlGeojson.style.display = "inline";
-            dlKml.style.display = "inline";
-          } else {
-            dlGeojson.style.display = "none";
-            dlKml.style.display = "none";
-          }
-        } else {
-          const code = selectedState.toLowerCase();
-          dlGeojson.href = `../data/states/${code}.geojson`;
-          dlKml.href = `../data/kml/${code}.kml`;
-          dlGeojson.style.display = "inline";
-          dlKml.style.display = "inline";
-        }
-      }
-
-      function populateCounties(selectedState) {
-        countySelect.innerHTML = '<option value="ALL">All Counties</option>';
-        if (selectedState === "ALL") {
-          countySelect.value = "ALL";
-          countySelect.disabled = true;
-          return;
-        }
-        const counties = Array.from(
-          new Set(
-            allFeatures
-              .filter((f) => f.properties.state === selectedState && f.properties.county)
-              .map((f) => f.properties.county)
-          )
-        ).sort((a, b) => a.localeCompare(b));
-
-        counties.forEach((c) => {
-          const opt = document.createElement("option");
-          opt.value = c;
-          opt.textContent = c;
-          countySelect.appendChild(opt);
-        });
-        countySelect.disabled = counties.length === 0;
-      }
-
-      function highlightSidebarItem(id, scrollIntoView) {
-        activeFeatureId = id;
-        const items = directoryList.querySelectorAll(".dir-item");
-        items.forEach((el) => {
-          const match = el.dataset.id === id;
-          el.classList.toggle("active", match);
-          if (match && scrollIntoView) {
-            el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-          }
-        });
-      }
-
-      function focusFeature(feature) {
-        const coords = feature.geometry.coordinates;
-        const [lon, lat] = coords;
-        highlightSidebarItem(feature.properties.ID, false);
-        map.flyTo({ center: [lon, lat], zoom: 14 });
-
-        if (activePopup) activePopup.remove();
-        activePopup = new maplibregl.Popup()
-          .setLngLat([lon, lat])
-          .setHTML(buildPopupHtml(feature.properties, coords))
-          .addTo(map);
-
-        if (window.innerWidth <= 720) {
-          setSidebarCollapsed(true);
-        }
-      }
-
-      function applyFilters(fitMapBounds) {
-        const selectedState = stateSelect.value;
-        const selectedCounty = countySelect.value;
-        const query = searchInput.value.trim().toLowerCase();
-
-        currentFiltered = allFeatures.filter((f) => {
-          const p = f.properties;
-          if (selectedState !== "ALL" && p.state !== selectedState) return false;
-          if (selectedCounty !== "ALL" && p.county !== selectedCounty) return false;
-          if (query) {
-            const haystack = [p.name, p.address, p.city, p.zip, p.county, p.ID]
-              .filter(Boolean)
-              .join(" ")
-              .toLowerCase();
-            if (!haystack.includes(query)) return false;
-          }
-          return true;
-        });
-
-        // Sort by proximity if 1.2 Geolocate has been triggered; otherwise alphabetical
-        if (userLocation) {
-          currentFiltered.sort(
-            (a, b) =>
-              distanceMiles(userLocation, a.geometry.coordinates) -
-              distanceMiles(userLocation, b.geometry.coordinates)
-          );
-        } else {
-          currentFiltered.sort((a, b) =>
-            (a.properties.name || "").localeCompare(b.properties.name || "")
-          );
-        }
-
-        if (map.getSource("locations")) {
-          map.getSource("locations").setData({
-            type: "FeatureCollection",
-            features: currentFiltered
-          });
-        }
-
-        // Rebuild Sidebar Directory
-        directoryList.innerHTML = "";
-        if (currentFiltered.length === 0) {
-          const li = document.createElement("li");
-          li.className = "empty-msg";
-          li.textContent = "No matching locations.";
-          directoryList.appendChild(li);
-        } else {
-          currentFiltered.forEach((f) => {
-            const p = f.properties;
-            const li = document.createElement("li");
-            li.className = "dir-item" + (p.ID === activeFeatureId ? " active" : "");
-            li.dataset.id = p.ID;
-            const distTag = userLocation
-              ? ` &middot; <span class="dir-dist">${distanceMiles(userLocation, f.geometry.coordinates).toFixed(1)} mi</span>`
-              : "";
-            li.innerHTML = `
-              <div class="dir-name">${escapeHtml(p.name)}</div>
-              <div class="dir-addr">${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}</div>
-              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(p.ID)}${distTag}</div>
-            `;
-            li.addEventListener("click", () => focusFeature(f));
-            directoryList.appendChild(li);
-          });
-        }
-
-        const total = allFeatures.length;
-        statusCount.textContent = `${total} verified location${total === 1 ? "" : "s"}`;
-        matchSummary.textContent = `${currentFiltered.length} of ${total} shown${userLocation ? " (sorted by distance)" : ""}`;
-
-        if (fitMapBounds && currentFiltered.length > 0) {
-          const bounds = new maplibregl.LngLatBounds();
-          currentFiltered.forEach((f) => bounds.extend(f.geometry.coordinates));
-          map.fitBounds(bounds, { padding: 40, maxZoom: 13 });
-        }
-
-        syncUrlState();
-      }
-
-      // Event Listeners
-      stateSelect.addEventListener("change", () => {
-        const val = stateSelect.value;
-        populateCounties(val);
-        updateDownloadLinks(val);
-        applyFilters(true);
-      });
-
-      countySelect.addEventListener("change", () => {
-        applyFilters(true);
-      });
-
-      searchInput.addEventListener("input", () => {
-        applyFilters(false);
-      });
-
-      resetBtn.addEventListener("click", () => {
-        stateSelect.value = "ALL";
-        populateCounties("ALL");
-        updateDownloadLinks("ALL");
-        searchInput.value = "";
-        activeFeatureId = null;
-        userLocation = null;
-        applyFilters(true);
-      });
-
-      // Load Registry & State GeoJSON Files
-      async function init() {
-        try {
-          const regRes = await fetch("../data/states.json");
-          if (!regRes.ok) throw new Error("Failed to load data/states.json");
-          const regData = await regRes.json();
-          statesRegistry = Array.isArray(regData) ? regData : (regData.states || []);
-
-          statesRegistry
-            .slice()
-            .sort((a, b) => (a.name || a.code).localeCompare(b.name || b.code))
-            .forEach((st) => {
-              const opt = document.createElement("option");
-              opt.value = st.code.toUpperCase();
-              opt.textContent = `${st.name} (${st.code.toUpperCase()})`;
-              stateSelect.appendChild(opt);
-            });
-
-          const geoPromises = statesRegistry.map((st) => {
-            const path = st.geojson ? `../${st.geojson.replace(/^\.?\//, "")}` : `../data/states/${st.code.toLowerCase()}.geojson`;
-            return fetch(path).then((r) => {
-              if (!r.ok) throw new Error(`Failed to load ${path}`);
-              return r.json();
-            });
-          });
-
-          const collections = await Promise.all(geoPromises);
-          allFeatures = collections.flatMap((fc) => fc.features || []);
-
-          // 1.5 Restore filters from URL if present
-          if (initialStateParam !== "ALL" && Array.from(stateSelect.options).some((o) => o.value === initialStateParam)) {
-            stateSelect.value = initialStateParam;
-            populateCounties(initialStateParam);
-            if (initialCountyParam !== "ALL" && Array.from(countySelect.options).some((o) => o.value === initialCountyParam)) {
-              countySelect.value = initialCountyParam;
-            }
-          }
-          if (initialQueryParam) {
-            searchInput.value = initialQueryParam;
-          }
-
-          updateDownloadLinks(stateSelect.value);
-          // Only fit bounds on load if the URL did not already specify a camera position
-          applyFilters(!hasUrlCamera);
-          syncEnabled = true;
-          syncUrlState();
-        } catch (err) {
-          console.error(err);
-          statusCount.textContent = "Error loading directory data";
-        }
-      }
-
-      init();
-    })();
-  </script>
-</body>
-</html>
+      // 2.3 Live Coordinate & Zoom Readout
+      let lastMouseLngLat = null;
+      function updateCoordReadout(lngLat) {
+        const z = map.getZoom().toFixed(2);
