@@ -175,8 +175,8 @@
       right: 10px;
       z-index: 5;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      flex-direction: row;
+      align-items: center;
       gap: 6px;
     }
     .style-switcher {
@@ -301,7 +301,7 @@
     /* 2.2 Measure & Radius Panel */
     #measure-panel {
       position: absolute;
-      top: 84px;
+      top: 50px;
       right: 10px;
       z-index: 6;
       display: none;
@@ -727,8 +727,8 @@
             <button type="button" data-style="dark">Dark</button>
           </div>
           <div class="aerial-controls">
+            <button type="button" id="toggle-aerial-btn" class="aerial-btn">Aerial</button>
             <button type="button" id="toggle-aerial-labels-btn" class="aerial-btn" style="display:none;">Labels: Off</button>
-            <button type="button" id="toggle-aerial-btn" class="aerial-btn">Aerial View</button>
           </div>
         </div>
 
@@ -1008,18 +1008,21 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-      // USGS Aerial Layer Visibility Helper (non-destructive)
+     // USGS Aerial Layer Visibility Helper (non-destructive)
       function applyAerialVisibility() {
-        const showOnly = aerialOn && !aerialLabelsOn ? "visible" : "none";
-        const showTopo = aerialOn && aerialLabelsOn ? "visible" : "none";
+        // Keep USGSImageryOnly visible underneath USGSImageryTopo so Positron never bleeds through
+        const showBaseAerial = aerialOn ? "visible" : "none";
+        const showTopoLabels = aerialOn && aerialLabelsOn ? "visible" : "none";
+
         if (map.getLayer("usgs-aerial-only-layer")) {
-          map.setLayoutProperty("usgs-aerial-only-layer", "visibility", showOnly);
+          map.setLayoutProperty("usgs-aerial-only-layer", "visibility", showBaseAerial);
         }
         if (map.getLayer("usgs-aerial-topo-layer")) {
-          map.setLayoutProperty("usgs-aerial-topo-layer", "visibility", showTopo);
+          map.setLayoutProperty("usgs-aerial-topo-layer", "visibility", showTopoLabels);
         }
+
         toggleAerialBtn.classList.toggle("active", aerialOn);
-        toggleAerialBtn.textContent = aerialOn ? "Street View" : "Aerial View";
+        toggleAerialBtn.textContent = aerialOn ? "Aerial: On" : "Aerial";
         toggleAerialLabelsBtn.style.display = aerialOn ? "inline-block" : "none";
         toggleAerialLabelsBtn.classList.toggle("active", aerialLabelsOn);
         toggleAerialLabelsBtn.textContent = aerialLabelsOn ? "Labels: On" : "Labels: Off";
@@ -1850,7 +1853,7 @@
             source: "usgs-aerial-only",
             layout: { visibility: "none" },
             minzoom: 0,
-            maxzoom: 16
+            maxzoom: 18
           });
         }
 
@@ -1867,7 +1870,7 @@
             source: "usgs-aerial-topo",
             layout: { visibility: "none" },
             minzoom: 0,
-            maxzoom: 16
+            maxzoom: 18
           });
         }
 
