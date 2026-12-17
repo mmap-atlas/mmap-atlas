@@ -238,15 +238,17 @@
       stroke-linejoin: round;
     }
     .maplibregl-ctrl-share.copied { color: #0a7a2f !important; background: #e8f5e9 !important; }
-    .maplibregl-ctrl-measure.active,
+  .maplibregl-ctrl-measure.active,
     .maplibregl-ctrl-boxselect.active,
-    .maplibregl-ctrl-layers.active {
+    .maplibregl-ctrl-layers.active,
+    .maplibregl-ctrl-contextzoom.active {
       background: var(--primary) !important;
       color: #fff !important;
     }
     .maplibregl-ctrl-measure.active:hover,
     .maplibregl-ctrl-boxselect.active:hover,
-    .maplibregl-ctrl-layers.active:hover {
+    .maplibregl-ctrl-layers.active:hover,
+    .maplibregl-ctrl-contextzoom.active:hover {
       background: var(--primary-hover) !important;
     }
 
@@ -964,36 +966,53 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-      // Magnifying Glass Zoom In / Zoom Out Control
-      class ZoomControl {
+   // Standard + / - zoom & compass controls
+      map.addControl(new maplibregl.NavigationControl(), "top-left");
+
+      // Context Zoom (magnifying glass tool: click to toggle, then click map to zoom in)
+      let contextZoomMode = false;
+      let contextZoomBtnEl = null;
+
+      function setContextZoomMode(active) {
+        contextZoomMode = active;
+        if (contextZoomBtnEl) contextZoomBtnEl.classList.toggle("active", active);
+        map.getCanvas().style.cursor = active ? "zoom-in" : "";
+        if (active) {
+          showToast("Click anywhere on the map to zoom in (click icon again to exit)");
+        }
+      }
+
+      class ContextZoomControl {
         onAdd() {
           this._container = document.createElement("div");
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
-
-          const inBtn = document.createElement("button");
-          inBtn.type = "button";
-          inBtn.className = "maplibregl-ctrl-icon-btn";
-          inBtn.title = "Zoom in";
-          inBtn.setAttribute("aria-label", "Zoom in");
-          inBtn.innerHTML = ICONS.zoomIn;
-          inBtn.addEventListener("click", () => map.zoomIn());
-
-          const outBtn = document.createElement("button");
-          outBtn.type = "button";
-          outBtn.className = "maplibregl-ctrl-icon-btn";
-          outBtn.title = "Zoom out";
-          outBtn.setAttribute("aria-label", "Zoom out");
-          outBtn.innerHTML = ICONS.zoomOut;
-          outBtn.addEventListener("click", () => map.zoomOut());
-
-          this._container.appendChild(inBtn);
-          this._container.appendChild(outBtn);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-icon-btn maplibregl-ctrl-contextzoom";
+          btn.title = "Context zoom (click map to zoom in)";
+          btn.setAttribute("aria-label", "Context zoom tool");
+          btn.innerHTML = ICONS.zoomIn;
+          contextZoomBtnEl = btn;
+          btn.addEventListener("click", () => {
+            if (measureMode) setMeasureMode(false);
+if (boxSelectMode) setBoxSelectMode(false);
+            if (contextZoomMode) setContextZoomMode(false);
+            setContextZoomMode(!contextZoomMode);
+          });
+          this._container.appendChild(btn);
           return this._container;
         }
         onRemove() { this._container.parentNode.removeChild(this._container); }
       }
-      map.addControl(new ZoomControl(), "top-left");
+      map.addControl(new ContextZoomControl(), "top-left");
 
+      map.on("click", (e) => {
+        if (!contextZoomMode) return;
+        map.flyTo({
+          center: [e.lngLat.lng, e.lngLat.lat],
+          zoom: Math.min(map.getZoom() + 2, 18)
+        });
+      });
       // Back / Forward View History Control
       const viewHistory = [];
       let historyIndex = -1;
@@ -1208,6 +1227,7 @@
           boxSelectBtnEl = btn;
           btn.addEventListener("click", () => {
             if (measureMode) setMeasureMode(false);
+            if (contextZoomMode) setContextZoomMode(false);
             setBoxSelectMode(!boxSelectMode);
           });
           this._container.appendChild(btn);
@@ -1851,8 +1871,8 @@
         if (layerEventsBound) return;
         layerEventsBound = true;
 
-        map.on("click", "clusters", (e) => {
-          if (measureMode || boxSelectMode || !clusteringEnabled) return;
+     map.on("click", "clusters", (e) => {
+          if (measureMode || boxSelectMode || contextZoomMode || !clusteringEnabled) return;
           const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
           if (!features.length) return;
           const clusterId = features[0].properties.cluster_id;
@@ -1863,7 +1883,7 @@
         });
 
         map.on("click", "unclustered-point", (e) => {
-          if (measureMode || boxSelectMode) return;
+          if (measureMode || boxSelectMode || contextZoomMode) return;
           const feature = e.features[0];
           const coords = feature.geometry.coordinates.slice();
           const p = feature.properties;
