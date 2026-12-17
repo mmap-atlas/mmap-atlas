@@ -168,12 +168,18 @@
     #map-container { flex: 1; position: relative; min-width: 0; }
     #map { width: 100%; height: 100%; }
 
-    /* 3.1 Basemap Switcher */
-    .style-switcher {
+    /* Top-right Basemap & USGS Aerial Controls */
+    .top-right-controls {
       position: absolute;
       top: 10px;
       right: 10px;
       z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .style-switcher {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
@@ -195,6 +201,29 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button:hover:not(.active) { background: #f3f4f6; }
     .style-switcher button.active { background: var(--primary); color: #fff; }
+
+    .aerial-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .aerial-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .aerial-btn:hover:not(.active) { background: #f3f4f6; }
+    .aerial-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
     /* Unified MapLibre Control Stack Styling */
     .maplibregl-ctrl-top-left {
@@ -272,7 +301,7 @@
     /* 2.2 Measure & Radius Panel */
     #measure-panel {
       position: absolute;
-      top: 50px;
+      top: 84px;
       right: 10px;
       z-index: 6;
       display: none;
@@ -589,7 +618,7 @@
       #toggle-sidebar-btn,
       .export-group,
       aside#sidebar,
-      .style-switcher,
+      .top-right-controls,
       #layers-panel,
       #measure-panel,
       #spatial-chip,
@@ -689,12 +718,18 @@
         <div id="map"></div>
         <div id="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
-        <!-- 3.1 Basemap Switcher -->
-        <div class="style-switcher" id="style-switcher">
-          <button type="button" data-style="positron" class="active">Positron</button>
-          <button type="button" data-style="bright">Bright</button>
-          <button type="button" data-style="liberty">Liberty</button>
-          <button type="button" data-style="dark">Dark</button>
+        <!-- 3.1 Basemap Switcher + Non-Destructive USGS Aerial Toggle -->
+        <div class="top-right-controls">
+          <div class="style-switcher" id="style-switcher">
+            <button type="button" data-style="positron" class="active">Positron</button>
+            <button type="button" data-style="bright">Bright</button>
+            <button type="button" data-style="liberty">Liberty</button>
+            <button type="button" data-style="dark">Dark</button>
+          </div>
+          <div class="aerial-controls">
+            <button type="button" id="toggle-aerial-labels-btn" class="aerial-btn" style="display:none;">Labels: Off</button>
+            <button type="button" id="toggle-aerial-btn" class="aerial-btn">Aerial View</button>
+          </div>
         </div>
 
         <!-- 3.2 & 3.3 Layer & Overlay Manager -->
@@ -779,6 +814,12 @@
       const params = new URLSearchParams(window.location.search);
       const isEmbed = params.get("embed") === "1";
 
+      // Normalize feature ID across lowercase `id` (schema) and legacy `ID`
+      function getFeatureId(p) {
+        if (!p) return "";
+        return p.id || p.ID || "";
+      }
+
       // Unified crisp 16x16 inline SVG icons (stroke-aligned)
       const ICONS = {
         home: `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>`,
@@ -799,6 +840,12 @@
         liberty: "https://tiles.openfreemap.org/styles/liberty",
         dark: "https://tiles.openfreemap.org/styles/dark"
       };
+
+      // USGS Public-Domain Aerial Imagery (Zero Esri, tile order {z}/{y}/{x})
+      const USGS_IMAGERY_ONLY =
+        "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
+      const USGS_IMAGERY_TOPO =
+        "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}";
 
       // 1.5 Read initial view/filter state from URL
       const initialStyle = STYLES[params.get("style")] ? params.get("style") : "positron";
@@ -834,6 +881,8 @@
       const exportKmlBtn = document.getElementById("export-kml-btn");
       const exportCsvBtn = document.getElementById("export-csv-btn");
       const styleButtons = document.querySelectorAll("#style-switcher button");
+      const toggleAerialBtn = document.getElementById("toggle-aerial-btn");
+      const toggleAerialLabelsBtn = document.getElementById("toggle-aerial-labels-btn");
       const shareToast = document.getElementById("share-toast");
       const minimapWrapper = document.getElementById("minimap-wrapper");
       const minimapToggle = document.getElementById("minimap-toggle");
@@ -891,6 +940,10 @@
       let toastTimer = null;
       let lastMouseLngLat = null;
 
+      // USGS Aerial State
+      let aerialOn = params.get("aerial") === "1";
+      let aerialLabelsOn = params.get("alabels") === "1";
+
       // 2.2 Measure & Radius state
       let measureMode = false;
       let measureSubMode = "distance";
@@ -933,6 +986,8 @@
         const next = new URLSearchParams();
         if (isEmbed) next.set("embed", "1");
         if (currentStyleKey !== "positron") next.set("style", currentStyleKey);
+        if (aerialOn) next.set("aerial", "1");
+        if (aerialOn && aerialLabelsOn) next.set("alabels", "1");
         if (stateSelect.value && stateSelect.value !== "ALL") next.set("state", stateSelect.value);
         if (countySelect.value && countySelect.value !== "ALL") next.set("county", countySelect.value);
         if (statusSelect.value && statusSelect.value !== "ALL") next.set("status", statusSelect.value);
@@ -952,6 +1007,35 @@
         if (!syncEnabled) return;
         window.history.replaceState(null, "", buildShareUrl());
       }
+
+      // USGS Aerial Layer Visibility Helper (non-destructive)
+      function applyAerialVisibility() {
+        const showOnly = aerialOn && !aerialLabelsOn ? "visible" : "none";
+        const showTopo = aerialOn && aerialLabelsOn ? "visible" : "none";
+        if (map.getLayer("usgs-aerial-only-layer")) {
+          map.setLayoutProperty("usgs-aerial-only-layer", "visibility", showOnly);
+        }
+        if (map.getLayer("usgs-aerial-topo-layer")) {
+          map.setLayoutProperty("usgs-aerial-topo-layer", "visibility", showTopo);
+        }
+        toggleAerialBtn.classList.toggle("active", aerialOn);
+        toggleAerialBtn.textContent = aerialOn ? "Street View" : "Aerial View";
+        toggleAerialLabelsBtn.style.display = aerialOn ? "inline-block" : "none";
+        toggleAerialLabelsBtn.classList.toggle("active", aerialLabelsOn);
+        toggleAerialLabelsBtn.textContent = aerialLabelsOn ? "Labels: On" : "Labels: Off";
+      }
+
+      toggleAerialBtn.addEventListener("click", () => {
+        aerialOn = !aerialOn;
+        applyAerialVisibility();
+        syncUrlState();
+      });
+
+      toggleAerialLabelsBtn.addEventListener("click", () => {
+        aerialLabelsOn = !aerialLabelsOn;
+        applyAerialVisibility();
+        syncUrlState();
+      });
 
       // Standard zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
@@ -1211,7 +1295,7 @@
         const placemarks = currentFiltered.map((f) => {
           const p = f.properties || {};
           const [lon, lat] = f.geometry.coordinates;
-          const desc = `${p.address || ""}, ${p.city || ""}, ${p.state || ""} ${p.zip || ""} | County: ${p.county || ""} | ID: ${p.ID || ""}`;
+          const desc = `${p.address || ""}, ${p.city || ""}, ${p.state || ""} ${p.zip || ""} | County: ${p.county || ""} | ID: ${getFeatureId(p)}`;
           return `    <Placemark><name>${esc(p.name)}</name><description>${esc(desc)}</description><Point><coordinates>${lon},${lat},0</coordinates></Point></Placemark>`;
         }).join("\n");
         const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>MMAP Atlas Export</name>\n${placemarks}\n  </Document>\n</kml>`;
@@ -1219,14 +1303,14 @@
       });
 
       exportCsvBtn.addEventListener("click", () => {
-        const cols = ["ID", "name", "address", "city", "state", "zip", "county", "status", "phone", "website", "lat", "lng"];
+        const cols = ["id", "name", "address", "city", "state", "zip", "county", "status", "phone", "website", "lat", "lng"];
         const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const rows = [cols.join(",")];
         currentFiltered.forEach((f) => {
           const p = f.properties || {};
           const [lng, lat] = f.geometry.coordinates;
           rows.push([
-            q(p.ID), q(p.name), q(p.address), q(p.city), q(p.state), q(p.zip),
+            q(getFeatureId(p)), q(p.name), q(p.address), q(p.city), q(p.state), q(p.zip),
             q(p.county), q(p.status), q(p.phone), q(p.website), lat, lng
           ].join(","));
         });
@@ -1632,10 +1716,11 @@
       }
 
       function buildPopupHtml(p, coords) {
+        const fid = getFeatureId(p);
         const lines = [
           `<strong>${escapeHtml(p.name)}</strong>`,
           `${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}`,
-          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(p.ID)}`
+          `<strong>County:</strong> ${escapeHtml(p.county)} | <strong>ID:</strong> ${escapeHtml(fid)}`
         ];
         if (userLocation && coords) {
           const d = distanceMiles(userLocation, coords).toFixed(1);
@@ -1732,7 +1817,7 @@
           const feature = e.features[0];
           const coords = feature.geometry.coordinates.slice();
           const p = feature.properties;
-          highlightSidebarItem(p.ID, true);
+          highlightSidebarItem(getFeatureId(p), true);
           if (activePopup) activePopup.remove();
           activePopup = new maplibregl.Popup()
             .setLngLat(coords)
@@ -1751,6 +1836,41 @@
       }
 
       function addDataLayers() {
+        // Add USGS public-domain aerial raster sources & layers below data overlays
+        if (!map.getSource("usgs-aerial-only")) {
+          map.addSource("usgs-aerial-only", {
+            type: "raster",
+            tiles: [USGS_IMAGERY_ONLY],
+            tileSize: 256,
+            attribution: "Imagery courtesy of the U.S. Geological Survey"
+          });
+          map.addLayer({
+            id: "usgs-aerial-only-layer",
+            type: "raster",
+            source: "usgs-aerial-only",
+            layout: { visibility: "none" },
+            minzoom: 0,
+            maxzoom: 16
+          });
+        }
+
+        if (!map.getSource("usgs-aerial-topo")) {
+          map.addSource("usgs-aerial-topo", {
+            type: "raster",
+            tiles: [USGS_IMAGERY_TOPO],
+            tileSize: 256,
+            attribution: "Imagery &amp; reference labels courtesy of the U.S. Geological Survey"
+          });
+          map.addLayer({
+            id: "usgs-aerial-topo-layer",
+            type: "raster",
+            source: "usgs-aerial-topo",
+            layout: { visibility: "none" },
+            minzoom: 0,
+            maxzoom: 16
+          });
+        }
+
         if (!map.getSource("measure-data")) {
           map.addSource("measure-data", {
             type: "geojson",
@@ -1805,6 +1925,7 @@
         }
 
         rebuildLocationSourceAndLayers();
+        applyAerialVisibility();
         bindLayerInteractions();
       }
 
@@ -1884,7 +2005,7 @@
       function focusFeature(feature) {
         const coords = feature.geometry.coordinates;
         const [lon, lat] = coords;
-        highlightSidebarItem(feature.properties.ID, false);
+        highlightSidebarItem(getFeatureId(feature.properties), false);
         map.flyTo({ center: [lon, lat], zoom: 14 });
 
         if (activePopup) activePopup.remove();
@@ -1910,7 +2031,7 @@
           if (selectedCounty !== "ALL" && p.county !== selectedCounty) return false;
           if (selectedStatus !== "ALL" && p.status !== selectedStatus) return false;
           if (query) {
-            const haystack = [p.name, p.address, p.city, p.zip, p.county, p.ID]
+            const haystack = [p.name, p.address, p.city, p.zip, p.county, getFeatureId(p)]
               .filter(Boolean)
               .join(" ")
               .toLowerCase();
@@ -1965,16 +2086,17 @@
         } else {
           currentFiltered.forEach((f) => {
             const p = f.properties;
+            const fid = getFeatureId(p);
             const li = document.createElement("li");
-            li.className = "dir-item" + (p.ID === activeFeatureId ? " active" : "");
-            li.dataset.id = p.ID;
+            li.className = "dir-item" + (fid === activeFeatureId ? " active" : "");
+            li.dataset.id = fid;
             const distTag = userLocation
               ? ` &middot; <span class="dir-dist">${distanceMiles(userLocation, f.geometry.coordinates).toFixed(1)} mi</span>`
               : "";
             li.innerHTML = `
               <div class="dir-name">${escapeHtml(p.name)}</div>
               <div class="dir-addr">${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip)}</div>
-              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(p.ID)}${distTag}</div>
+              <div class="dir-meta">${escapeHtml(p.county)} County &middot; ${escapeHtml(fid)}${distTag}</div>
             `;
             li.addEventListener("click", () => focusFeature(f));
             directoryList.appendChild(li);
