@@ -20,6 +20,13 @@
       "geojson": "data/states/vt.geojson",
       "kml": "data/kml/vt.kml",
       "count": 5
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "geojson": "data/states/wy.geojson",
+      "kml": "data/kml/wy.kml",
+      "count": 4
     }
   ]
 }

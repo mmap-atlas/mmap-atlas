@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.80278,
+          41.15861
+        ]
+      },
+      "properties": {
+        "id": "wy-001",
+        "name": "Islamic Center of Cheyenne",
+        "address": "6005 Weaver Rd",
+        "city": "Cheyenne",
+        "state": "WY",
+        "zip": "82009",
+        "county": "Laramie",
+        "lat": 41.15861,
+        "lon": -104.80278,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS nonprofit filing; public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.81972,
+          41.1475
+        ]
+      },
+      "properties": {
+        "id": "wy-002",
+        "name": "Southeast Wyoming Islamic Center",
+        "address": "3005 Thomas Ave",
+        "city": "Cheyenne",
+        "state": "WY",
+        "zip": "82001",
+        "county": "Laramie",
+        "lat": 41.1475,
+        "lon": -104.81972,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.58806,
+          41.31028
+        ]
+      },
+      "properties": {
+        "id": "wy-003",
+        "name": "Islamic Center of Laramie",
+        "address": "618 E Garfield St",
+        "city": "Laramie",
+        "state": "WY",
+        "zip": "82070",
+        "county": "Albany",
+        "lat": 41.31028,
+        "lon": -105.58806,
+        "phone": "",
+        "website": "https://www.iclaramie.com",
+        "status": "active",
+        "source": "Facility website; IRS nonprofit filing; public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.48944,
+          44.27389
+        ]
+      },
+      "properties": {
+        "id": "wy-004",
+        "name": "Queresha Masjid",
+        "address": "1489 Country Club Rd",
+        "city": "Gillette",
+        "state": "WY",
+        "zip": "82718",
+        "county": "Campbell",
+        "lat": 44.27389,
+        "lon": -105.48944,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Public directory; OpenStreetMap"
+      }
+    }
+  ]
+}
