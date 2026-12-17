@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.70389,
+          38.36806
+        ]
+      },
+      "properties": {
+        "id": "wv-001",
+        "name": "Islamic Association of West Virginia",
+        "address": "1 Valley Dr",
+        "city": "South Charleston",
+        "state": "WV",
+        "zip": "25303",
+        "county": "Kanawha",
+        "lat": 38.36806,
+        "lon": -81.70389,
+        "phone": "",
+        "website": "https://www.iawv.net/",
+        "status": "active",
+        "source": "Facility website (iawv.net); IRS eo_wv.csv; mosquedirectoryusa.com"
+      }
+    }
+  ]
+}
