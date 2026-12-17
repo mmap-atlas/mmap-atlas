@@ -108,7 +108,7 @@
     #map-container { flex: 1; position: relative; min-width: 0; }
     #map { width: 100%; height: 100%; }
 
-    /* Basemap Switcher */
+    /* 3.1 Basemap Switcher */
     .style-switcher {
       position: absolute;
       top: 10px;
@@ -133,11 +133,12 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button.active { background: #0055cc; color: #fff; }
 
-    /* Control stack buttons (1.1, 1.5, 2.2, 2.4) */
+    /* Control stack buttons (1.1, 1.5, 2.2, 2.4, 3.2) */
     .maplibregl-ctrl-home,
     .maplibregl-ctrl-share,
     .maplibregl-ctrl-measure,
-    .maplibregl-ctrl-boxselect {
+    .maplibregl-ctrl-boxselect,
+    .maplibregl-ctrl-layers {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,10 +154,12 @@
     .maplibregl-ctrl-home:hover,
     .maplibregl-ctrl-share:hover,
     .maplibregl-ctrl-measure:hover,
-    .maplibregl-ctrl-boxselect:hover { background: #f2f2f2; }
+    .maplibregl-ctrl-boxselect:hover,
+    .maplibregl-ctrl-layers:hover { background: #f2f2f2; }
     .maplibregl-ctrl-share.copied { color: #0a7a2f; font-weight: 700; }
     .maplibregl-ctrl-measure.active,
-    .maplibregl-ctrl-boxselect.active { background: #0055cc; color: #fff; }
+    .maplibregl-ctrl-boxselect.active,
+    .maplibregl-ctrl-layers.active { background: #0055cc; color: #fff; }
 
     /* Share Toast */
     #share-toast {
@@ -233,6 +236,120 @@
     }
     #measure-clear-btn:hover { background: #f2f2f2; }
     .mp-hint { color: #555; font-size: 11px; line-height: 1.3; }
+
+    /* 3.2 & 3.3 Layer & Overlay Manager Panel */
+    #layers-panel {
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      z-index: 7;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: 235px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #999;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      font-size: 12px;
+    }
+    #layers-panel.open { display: flex; }
+    .lp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 4px;
+      font-weight: 700;
+    }
+    .lp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lp-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .lp-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 18px;
+      font-size: 11px;
+      color: #555;
+    }
+    .lp-slider-row input[type="range"] { flex: 1; }
+    .lp-divider { border: 0; border-top: 1px solid #e2e2e2; }
+
+    /* 3.4 Dynamic Legend */
+    #map-legend {
+      position: absolute;
+      right: 10px;
+      bottom: 160px;
+      z-index: 4;
+      min-width: 145px;
+      max-width: 190px;
+      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      font-size: 11px;
+      color: #222;
+    }
+    #map-legend h4 {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #444;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .legend-row:last-child { margin-bottom: 0; }
+    .legend-swatch-cluster {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0055cc;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #999;
+      flex-shrink: 0;
+    }
+    .legend-swatch-pin {
+      width: 10px;
+      height: 10px;
+      margin: 0 2px;
+      border-radius: 50%;
+      background: #d93025;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #999;
+      flex-shrink: 0;
+    }
+    .legend-swatch-line {
+      width: 14px;
+      height: 0;
+      border-top: 2.5px dashed #d93025;
+      flex-shrink: 0;
+    }
+    .legend-swatch-radius {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(0, 85, 204, 0.18);
+      border: 1.5px dashed #0055cc;
+      flex-shrink: 0;
+    }
 
     /* 2.3 Coordinate & Zoom Readout */
     #coord-readout {
@@ -345,6 +462,7 @@
         box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
       }
       .minimap-wrapper { width: 130px; height: 95px; bottom: 26px; }
+      #map-legend { bottom: 130px; right: 10px; }
       #coord-readout { font-size: 10px; }
     }
     body.embed-mode header h1 { font-size: 14px; }
@@ -400,10 +518,40 @@
         <div id="map"></div>
         <div id="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
+        <!-- 3.1 Basemap Switcher -->
         <div class="style-switcher" id="style-switcher">
           <button type="button" data-style="positron" class="active">Positron</button>
           <button type="button" data-style="bright">Bright</button>
           <button type="button" data-style="liberty">Liberty</button>
+          <button type="button" data-style="dark">Dark</button>
+        </div>
+
+        <!-- 3.2 & 3.3 Layer & Overlay Manager -->
+        <div id="layers-panel" aria-label="Layer and overlay controls">
+          <div class="lp-header">
+            <span>Layers &amp; Overlays</span>
+            <button id="layers-close-btn" type="button" style="border:0;background:transparent;cursor:pointer;font-size:13px;" title="Close">&times;</button>
+          </div>
+          <div class="lp-item">
+            <label><input type="checkbox" id="toggle-locations" checked /> Verified Locations</label>
+            <div class="lp-slider-row">
+              <span>Opacity</span>
+              <input type="range" id="opacity-locations" min="0" max="1" step="0.05" value="1" />
+              <span id="opacity-locations-val">100%</span>
+            </div>
+          </div>
+          <div class="lp-item">
+            <label><input type="checkbox" id="toggle-measure" checked /> Measure / Radius Overlay</label>
+            <div class="lp-slider-row">
+              <span>Opacity</span>
+              <input type="range" id="opacity-measure" min="0" max="1" step="0.05" value="1" />
+              <span id="opacity-measure-val">100%</span>
+            </div>
+          </div>
+          <hr class="lp-divider" />
+          <div class="lp-item">
+            <label><input type="checkbox" id="toggle-clustering" checked /> Group Markers into Clusters</label>
+          </div>
         </div>
 
         <!-- 2.2 Distance / Radius Ruler Panel -->
@@ -437,6 +585,12 @@
           <button id="spatial-clear-btn" type="button">Clear Area</button>
         </div>
 
+        <!-- 3.4 Dynamic Legend -->
+        <div id="map-legend" aria-label="Map legend">
+          <h4>Legend</h4>
+          <div id="legend-body"></div>
+        </div>
+
         <!-- 2.3 Coordinate & Zoom Readout -->
         <div id="coord-readout">Lat: — , Lng: — | Zoom: —</div>
 
@@ -454,10 +608,38 @@
       const params = new URLSearchParams(window.location.search);
       const isEmbed = params.get("embed") === "1";
 
+      // 3.1 Basemap styles (all free, zero API keys)
+      const DARK_RASTER_STYLE = {
+        version: 8,
+        glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+        sources: {
+          "carto-dark": {
+            type: "raster",
+            tiles: [
+              "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+              "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+              "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"
+            ],
+            tileSize: 256,
+            attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+          }
+        },
+        layers: [
+          {
+            id: "carto-dark-layer",
+            type: "raster",
+            source: "carto-dark",
+            minzoom: 0,
+            maxzoom: 20
+          }
+        ]
+      };
+
       const STYLES = {
         positron: "https://tiles.openfreemap.org/styles/positron",
         bright: "https://tiles.openfreemap.org/styles/bright",
-        liberty: "https://tiles.openfreemap.org/styles/liberty"
+        liberty: "https://tiles.openfreemap.org/styles/liberty",
+        dark: DARK_RASTER_STYLE
       };
 
       // 1.5 Read initial view/filter state from URL
@@ -504,6 +686,20 @@
       const measureClearBtn = document.getElementById("measure-clear-btn");
       const radiusMilesInput = document.getElementById("radius-miles-input");
 
+      // 3.2 & 3.3 Layer manager elements
+      const layersPanel = document.getElementById("layers-panel");
+      const layersCloseBtn = document.getElementById("layers-close-btn");
+      const toggleLocationsCb = document.getElementById("toggle-locations");
+      const opacityLocationsSlider = document.getElementById("opacity-locations");
+      const opacityLocationsVal = document.getElementById("opacity-locations-val");
+      const toggleMeasureCb = document.getElementById("toggle-measure");
+      const opacityMeasureSlider = document.getElementById("opacity-measure");
+      const opacityMeasureVal = document.getElementById("opacity-measure-val");
+      const toggleClusteringCb = document.getElementById("toggle-clustering");
+
+      // 3.4 Legend element
+      const legendBody = document.getElementById("legend-body");
+
       // 2.3 Coordinate & Zoom readout
       const coordReadout = document.getElementById("coord-readout");
 
@@ -527,17 +723,24 @@
       let toastTimer = null;
       let lastMouseLngLat = null;
 
-      // 2.2 Measure & Radius state (independent)
+      // 2.2 Measure & Radius state
       let measureMode = false;
       let measureSubMode = "distance"; // "distance" | "radius"
-      let measurePoints = []; // array of [lng, lat] for Distance mode
-      let radiusCenter = null; // [lng, lat] for Radius mode
+      let measurePoints = [];
+      let radiusCenter = null;
       let measureRadiusMiles = 10;
 
       // 2.4 Spatial Selection state
       let boxSelectMode = false;
-      let boxDragStart = null; // { x, y }
-      let spatialBounds = null; // { minLng, maxLng, minLat, maxLat }
+      let boxDragStart = null;
+      let spatialBounds = null;
+
+      // 3.2 & 3.3 Layer visibility, opacity & clustering state
+      let locationsVisible = true;
+      let locationsOpacity = 1;
+      let measureVisible = true;
+      let measureOpacity = 1;
+      let clusteringEnabled = true;
 
       function showToast(msg) {
         shareToast.textContent = msg;
@@ -731,6 +934,37 @@
       }
       map.addControl(new BoxSelectControl(), "top-left");
 
+      // 3.2 Layer & Overlay Manager Toggle Button
+      let layersBtnEl = null;
+      class LayersControl {
+        onAdd() {
+          this._container = document.createElement("div");
+          this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "maplibregl-ctrl-layers";
+          btn.title = "Layers, overlays & clustering";
+          btn.setAttribute("aria-label", "Toggle layers panel");
+          btn.innerHTML = "&#9776;";
+          layersBtnEl = btn;
+          btn.addEventListener("click", () => {
+            const open = layersPanel.classList.toggle("open");
+            btn.classList.toggle("active", open);
+          });
+          this._container.appendChild(btn);
+          return this._container;
+        }
+        onRemove() {
+          this._container.parentNode.removeChild(this._container);
+        }
+      }
+      map.addControl(new LayersControl(), "top-left");
+
+      layersCloseBtn.addEventListener("click", () => {
+        layersPanel.classList.remove("open");
+        if (layersBtnEl) layersBtnEl.classList.remove("active");
+      });
+
       // 1.4 Overview / Minimap
       const minimap = new maplibregl.Map({
         container: "minimap",
@@ -816,6 +1050,98 @@
         }
       });
 
+      // 3.4 Dynamic Legend
+      function updateLegend() {
+        const rows = [];
+        if (locationsVisible) {
+          if (clusteringEnabled) {
+            rows.push(`<div class="legend-row"><span class="legend-swatch-cluster"></span><span>Grouped Locations</span></div>`);
+          }
+          rows.push(`<div class="legend-row"><span class="legend-swatch-pin"></span><span>Verified Location</span></div>`);
+        }
+        if (measureVisible && measurePoints.length >= 2) {
+          rows.push(`<div class="legend-row"><span class="legend-swatch-line"></span><span>Distance Line</span></div>`);
+        }
+        if (measureVisible && radiusCenter && measureRadiusMiles > 0) {
+          rows.push(`<div class="legend-row"><span class="legend-swatch-radius"></span><span>Radius (${measureRadiusMiles} mi)</span></div>`);
+        }
+        if (rows.length === 0) {
+          rows.push(`<div style="color:#666;">No active layers</div>`);
+        }
+        legendBody.innerHTML = rows.join("");
+      }
+
+      // 3.2 Apply visibility & opacity to existing layers
+      function applyLayerStyles() {
+        const locVis = locationsVisible ? "visible" : "none";
+        ["clusters", "cluster-count", "unclustered-point"].forEach((id) => {
+          if (map.getLayer(id)) {
+            map.setLayoutProperty(id, "visibility", locVis);
+          }
+        });
+        if (map.getLayer("clusters")) {
+          map.setPaintProperty("clusters", "circle-opacity", locationsOpacity);
+          map.setPaintProperty("clusters", "circle-stroke-opacity", locationsOpacity);
+        }
+        if (map.getLayer("cluster-count")) {
+          map.setPaintProperty("cluster-count", "text-opacity", locationsOpacity);
+        }
+        if (map.getLayer("unclustered-point")) {
+          map.setPaintProperty("unclustered-point", "circle-opacity", locationsOpacity);
+          map.setPaintProperty("unclustered-point", "circle-stroke-opacity", locationsOpacity);
+        }
+
+        const measVis = measureVisible ? "visible" : "none";
+        ["measure-circle-fill", "measure-circle-outline", "measure-radius-center", "measure-line", "measure-points"].forEach((id) => {
+          if (map.getLayer(id)) {
+            map.setLayoutProperty(id, "visibility", measVis);
+          }
+        });
+        if (map.getLayer("measure-circle-fill")) {
+          map.setPaintProperty("measure-circle-fill", "fill-opacity", 0.14 * measureOpacity);
+        }
+        if (map.getLayer("measure-circle-outline")) {
+          map.setPaintProperty("measure-circle-outline", "line-opacity", measureOpacity);
+        }
+        if (map.getLayer("measure-radius-center")) {
+          map.setPaintProperty("measure-radius-center", "circle-opacity", measureOpacity);
+          map.setPaintProperty("measure-radius-center", "circle-stroke-opacity", measureOpacity);
+        }
+        if (map.getLayer("measure-line")) {
+          map.setPaintProperty("measure-line", "line-opacity", measureOpacity);
+        }
+        if (map.getLayer("measure-points")) {
+          map.setPaintProperty("measure-points", "circle-opacity", measureOpacity);
+          map.setPaintProperty("measure-points", "circle-stroke-opacity", measureOpacity);
+        }
+
+        updateLegend();
+      }
+
+      // Layer manager event listeners
+      toggleLocationsCb.addEventListener("change", () => {
+        locationsVisible = toggleLocationsCb.checked;
+        applyLayerStyles();
+      });
+      opacityLocationsSlider.addEventListener("input", () => {
+        locationsOpacity = parseFloat(opacityLocationsSlider.value);
+        opacityLocationsVal.textContent = `${Math.round(locationsOpacity * 100)}%`;
+        applyLayerStyles();
+      });
+      toggleMeasureCb.addEventListener("change", () => {
+        measureVisible = toggleMeasureCb.checked;
+        applyLayerStyles();
+      });
+      opacityMeasureSlider.addEventListener("input", () => {
+        measureOpacity = parseFloat(opacityMeasureSlider.value);
+        opacityMeasureVal.textContent = `${Math.round(measureOpacity * 100)}%`;
+        applyLayerStyles();
+      });
+      toggleClusteringCb.addEventListener("change", () => {
+        clusteringEnabled = toggleClusteringCb.checked;
+        rebuildLocationSourceAndLayers();
+      });
+
       // Haversine distance in miles
       function distanceMiles(coordA, coordB) {
         const toRad = (deg) => (deg * Math.PI) / 180;
@@ -850,7 +1176,7 @@
         };
       }
 
-      // 2.2 Measure & Radius helpers (independent Distance vs Radius tabs)
+      // 2.2 Measure & Radius helpers
       function setMeasureMode(active) {
         measureMode = active;
         if (measureBtnEl) measureBtnEl.classList.toggle("active", active);
@@ -918,6 +1244,7 @@
         const src = map.getSource("measure-data");
         if (src) src.setData({ type: "FeatureCollection", features });
         updateMeasureOutput();
+        updateLegend();
       }
 
       map.on("click", (e) => {
@@ -1068,6 +1395,106 @@
         return lines.join("<br>");
       }
 
+      // 3.3 Safely rebuild locations source & layers when toggling clustering
+      function rebuildLocationSourceAndLayers() {
+        const fc = { type: "FeatureCollection", features: currentFiltered };
+
+        ["clusters", "cluster-count", "unclustered-point"].forEach((id) => {
+          if (map.getLayer(id)) map.removeLayer(id);
+        });
+        if (map.getSource("locations")) map.removeSource("locations");
+
+        map.addSource("locations", {
+          type: "geojson",
+          data: fc,
+          cluster: clusteringEnabled,
+          clusterMaxZoom: 14,
+          clusterRadius: 45
+        });
+
+        if (clusteringEnabled) {
+          map.addLayer({
+            id: "clusters",
+            type: "circle",
+            source: "locations",
+            filter: ["has", "point_count"],
+            paint: {
+              "circle-color": "#0055cc",
+              "circle-radius": ["step", ["get", "point_count"], 16, 10, 21, 50, 26],
+              "circle-stroke-width": 2,
+              "circle-stroke-color": "#ffffff"
+            }
+          });
+
+          map.addLayer({
+            id: "cluster-count",
+            type: "symbol",
+            source: "locations",
+            filter: ["has", "point_count"],
+            layout: {
+              "text-field": "{point_count_abbreviated}",
+              "text-font": ["Noto Sans Regular"],
+              "text-size": 12
+            },
+            paint: { "text-color": "#ffffff" }
+          });
+        }
+
+        map.addLayer({
+          id: "unclustered-point",
+          type: "circle",
+          source: "locations",
+          filter: clusteringEnabled ? ["!", ["has", "point_count"]] : ["all"],
+          paint: {
+            "circle-color": "#d93025",
+            "circle-radius": 6,
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff"
+          }
+        });
+
+        applyLayerStyles();
+      }
+
+      let layerEventsBound = false;
+      function bindLayerInteractions() {
+        if (layerEventsBound) return;
+        layerEventsBound = true;
+
+        map.on("click", "clusters", (e) => {
+          if (measureMode || boxSelectMode || !clusteringEnabled) return;
+          const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
+          if (!features.length) return;
+          const clusterId = features[0].properties.cluster_id;
+          map.getSource("locations").getClusterExpansionZoom(clusterId, (err, zoom) => {
+            if (err) return;
+            map.easeTo({ center: features[0].geometry.coordinates, zoom });
+          });
+        });
+
+        map.on("click", "unclustered-point", (e) => {
+          if (measureMode || boxSelectMode) return;
+          const feature = e.features[0];
+          const coords = feature.geometry.coordinates.slice();
+          const p = feature.properties;
+          highlightSidebarItem(p.ID, true);
+          if (activePopup) activePopup.remove();
+          activePopup = new maplibregl.Popup()
+            .setLngLat(coords)
+            .setHTML(buildPopupHtml(p, coords))
+            .addTo(map);
+        });
+
+        ["clusters", "unclustered-point"].forEach((layer) => {
+          map.on("mouseenter", layer, () => {
+            if (!measureMode && !boxSelectMode) map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", layer, () => {
+            if (!measureMode && !boxSelectMode) map.getCanvas().style.cursor = "";
+          });
+        });
+      }
+
       function addDataLayers() {
         // 2.2 Measure & Radius layers
         if (!map.getSource("measure-data")) {
@@ -1123,91 +1550,8 @@
           updateMeasureLayers();
         }
 
-        const fc = { type: "FeatureCollection", features: currentFiltered };
-
-        if (map.getSource("locations")) {
-          map.getSource("locations").setData(fc);
-          return;
-        }
-
-        map.addSource("locations", {
-          type: "geojson",
-          data: fc,
-          cluster: true,
-          clusterMaxZoom: 14,
-          clusterRadius: 45
-        });
-
-        map.addLayer({
-          id: "clusters",
-          type: "circle",
-          source: "locations",
-          filter: ["has", "point_count"],
-          paint: {
-            "circle-color": "#0055cc",
-            "circle-radius": ["step", ["get", "point_count"], 16, 10, 21, 50, 26],
-            "circle-stroke-width": 2,
-            "circle-stroke-color": "#ffffff"
-          }
-        });
-
-        map.addLayer({
-          id: "cluster-count",
-          type: "symbol",
-          source: "locations",
-          filter: ["has", "point_count"],
-          layout: {
-            "text-field": "{point_count_abbreviated}",
-            "text-font": ["Noto Sans Regular"],
-            "text-size": 12
-          },
-          paint: { "text-color": "#ffffff" }
-        });
-
-        map.addLayer({
-          id: "unclustered-point",
-          type: "circle",
-          source: "locations",
-          filter: ["!", ["has", "point_count"]],
-          paint: {
-            "circle-color": "#d93025",
-            "circle-radius": 6,
-            "circle-stroke-width": 2,
-            "circle-stroke-color": "#ffffff"
-          }
-        });
-
-        map.on("click", "clusters", (e) => {
-          if (measureMode || boxSelectMode) return;
-          const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
-          const clusterId = features[0].properties.cluster_id;
-          map.getSource("locations").getClusterExpansionZoom(clusterId, (err, zoom) => {
-            if (err) return;
-            map.easeTo({ center: features[0].geometry.coordinates, zoom });
-          });
-        });
-
-        map.on("click", "unclustered-point", (e) => {
-          if (measureMode || boxSelectMode) return;
-          const feature = e.features[0];
-          const coords = feature.geometry.coordinates.slice();
-          const p = feature.properties;
-          highlightSidebarItem(p.ID, true);
-          if (activePopup) activePopup.remove();
-          activePopup = new maplibregl.Popup()
-            .setLngLat(coords)
-            .setHTML(buildPopupHtml(p, coords))
-            .addTo(map);
-        });
-
-        ["clusters", "unclustered-point"].forEach((layer) => {
-          map.on("mouseenter", layer, () => {
-            if (!measureMode && !boxSelectMode) map.getCanvas().style.cursor = "pointer";
-          });
-          map.on("mouseleave", layer, () => {
-            if (!measureMode && !boxSelectMode) map.getCanvas().style.cursor = "";
-          });
-        });
+        rebuildLocationSourceAndLayers();
+        bindLayerInteractions();
       }
 
       map.on("load", () => {
