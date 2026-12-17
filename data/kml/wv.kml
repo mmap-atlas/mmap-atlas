@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — West Virginia (WV)</name>
+    <Placemark>
+      <name>Islamic Association of West Virginia</name>
+      <description>ID: wv-001 | 1 Valley Dr, South Charleston, WV 25303 | County: Kanawha</description>
+      <Point>
+        <coordinates>-81.70389,38.36806,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

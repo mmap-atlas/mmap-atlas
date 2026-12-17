@@ -57,6 +57,13 @@
       "count": 5
     },
     {
+      "code": "WV",
+      "name": "West Virginia",
+      "geojson": "data/states/wv.geojson",
+      "kml": "data/kml/wv.kml",
+      "count": 1
+    },
+    {
       "code": "WY",
       "name": "Wyoming",
       "geojson": "data/states/wy.geojson",
