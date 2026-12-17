@@ -14,11 +14,18 @@
       "kml": "data/kml/de.kml",
       "count": 6
     },
-    {
+   {
       "code": "HI",
       "name": "Hawaii",
       "geojson": "data/states/hi.geojson",
       "kml": "data/kml/hi.kml",
+      "count": 1
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "geojson": "data/states/me.geojson",
+      "kml": "data/kml/me.kml",
       "count": 1
     },
     {
@@ -34,6 +41,13 @@
       "geojson": "data/states/mt.geojson",
       "kml": "data/kml/mt.kml",
       "count": 3
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "geojson": "data/states/nh.geojson",
+      "kml": "data/kml/nh.kml",
+      "count": 2
     },
     {
       "code": "ND",
@@ -62,6 +76,13 @@
       "geojson": "data/states/vt.geojson",
       "kml": "data/kml/vt.kml",
       "count": 5
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "geojson": "data/states/wv.geojson",
+      "kml": "data/kml/wv.kml",
+      "count": 1
     },
     {
       "code": "WY",

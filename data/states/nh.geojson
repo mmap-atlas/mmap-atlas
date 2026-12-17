@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.4675,
+          42.76528
+        ]
+      },
+      "properties": {
+        "id": "nh-001",
+        "name": "Islamic Society of Greater Nashua (ISGN)",
+        "address": "66 Concord St",
+        "city": "Nashua",
+        "state": "NH",
+        "zip": "03064",
+        "county": "Hillsborough",
+        "lat": 42.76528,
+        "lon": -71.4675,
+        "phone": "603-786-7586",
+        "website": "https://www.isgn.org/",
+        "status": "active",
+        "source": "Facility website (isgn.org); local directories"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.5375,
+          43.20806
+        ]
+      },
+      "properties": {
+        "id": "nh-002",
+        "name": "IQRA Islamic Society of Greater Concord (IISGC)",
+        "address": "181 North Main St",
+        "city": "Concord",
+        "state": "NH",
+        "zip": "03301",
+        "county": "Merrimack",
+        "lat": 43.20806,
+        "lon": -71.5375,
+        "phone": "603-715-9281",
+        "website": "https://www.iisgc.org/",
+        "status": "active",
+        "source": "Facility website (iisgc.org)"
+      }
+    }
+  ]
+}
