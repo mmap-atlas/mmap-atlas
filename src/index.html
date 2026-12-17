@@ -318,18 +318,18 @@
           }
         });
 
-        map.addLayer({
-          id: "cluster-count",
-          type: "symbol",
-          source: "locations",
-          filter: ["has", "point_count"],
-          layout: {
-            "text-field": "{point_count_abbreviated}",
-            "text-font": ["Noto Sans Regular", "Open Sans Regular"],
-            "text-size": 12
-          },
-          paint: { "text-color": "#ffffff" }
-        });
+      map.addLayer({
+       id: "cluster-count",
+       type: "symbol",
+       source: "locations",
+       filter: ["has", "point_count"],
+       layout: {
+         "text-field": "{point_count_abbreviated}",
+         "text-font": ["Noto Sans Regular"],
+         "text-size": 12
+       },
+       paint: { "text-color": "#ffffff" }
+     });
 
         map.addLayer({
           id: "unclustered-point",
@@ -371,20 +371,20 @@
         });
       }
 
-      map.on("style.load", () => {
-        addDataLayers();
-      });
+map.on("load", () => {
+     addDataLayers();
+   });
 
-      styleButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.style;
-          styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
-          map.setStyle(STYLES[key], { diff: false });
-          map.once("styledata", () => {
-            addDataLayers();
-          });
-        });
-      });
+   styleButtons.forEach((btn) => {
+     btn.addEventListener("click", () => {
+       const key = btn.dataset.style;
+       styleButtons.forEach((b) => b.classList.toggle("active", b === btn));
+       map.setStyle(STYLES[key], { diff: false });
+       map.once("style.load", () => {
+         addDataLayers();
+       });
+     });
+   });
 
       function updateDownloadLinks(selectedState) {
         if (selectedState === "ALL") {
