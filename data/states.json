@@ -15,6 +15,13 @@
       "count": 6
     },
     {
+      "code": "ME",
+      "name": "Maine",
+      "geojson": "data/states/me.geojson",
+      "kml": "data/kml/me.kml",
+      "count": 1
+    },
+    {
       "code": "MD",
       "name": "Maryland",
       "geojson": "data/states/md.geojson",

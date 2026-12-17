@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.67194,
+          44.88306
+        ]
+      },
+      "properties": {
+        "id": "me-001",
+        "name": "Islamic Center of Maine",
+        "address": "151 Park St",
+        "city": "Orono",
+        "state": "ME",
+        "zip": "04473",
+        "county": "Penobscot",
+        "lat": 44.88306,
+        "lon": -68.67194,
+        "phone": "207-866-3410",
+        "website": "https://islamiccenterofmaine.org/",
+        "status": "active",
+        "source": "Facility website (islamiccenterofmaine.org); UMaine Calendar"
+      }
+    }
+  ]
+}
