@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Virginia (VA)</name>
+    <Placemark>
+      <name>Dar Al-Hijrah Islamic Center</name>
+      <description>ID: va-001 | 3159 Row St, Falls Church, VA 22044 | County: Fairfax</description>
+      <Point>
+        <coordinates>-77.14778,38.86778,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

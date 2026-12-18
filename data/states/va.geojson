@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.14778,
+          38.86778
+        ]
+      },
+      "properties": {
+        "id": "va-001",
+        "name": "Dar Al-Hijrah Islamic Center",
+        "address": "3159 Row St",
+        "city": "Falls Church",
+        "state": "VA",
+        "zip": "22044",
+        "county": "Fairfax",
+        "lat": 38.86778,
+        "lon": -77.14778,
+        "phone": "703-536-1030",
+        "website": "https://www.daralhijrah.net/",
+        "status": "active",
+        "source": "Facility website (daralhijrah.net); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
