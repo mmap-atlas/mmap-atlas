@@ -35,7 +35,7 @@
       "kml": "data/kml/id.kml",
       "count": 1
     },
-   {
+    {
       "code": "KS",
       "name": "Kansas",
       "geojson": "data/states/ks.geojson",
