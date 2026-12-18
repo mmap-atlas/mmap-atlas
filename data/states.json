@@ -239,6 +239,13 @@
       "count": 1
     },
     {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "geojson": "data/states/pa.geojson",
+      "kml": "data/kml/pa.kml",
+      "count": 1
+    },
+    {
       "code": "RI",
       "name": "Rhode Island",
       "geojson": "data/states/ri.geojson",
