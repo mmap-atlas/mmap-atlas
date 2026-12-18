@@ -6,14 +6,56 @@
       <name>Islamic Society of Greater Nashua (ISGN)</name>
       <description>ID: nh-001 | 66 Concord St, Nashua, NH 03064 | County: Hillsborough</description>
       <Point>
-        <coordinates>-71.4675,42.76528,0</coordinates>
+        <coordinates>-71.46756,42.76951,0</coordinates>
       </Point>
     </Placemark>
     <Placemark>
-      <name>IQRA Islamic Society of Greater Concord (IISGC)</name>
-      <description>ID: nh-002 | 181 North Main St, Concord, NH 03301 | County: Merrimack</description>
+      <name>Islamic Society of Greater Concord (IISGC)</name>
+      <description>ID: nh-002 | 181 N Main St, Concord, NH 03301 | County: Merrimack</description>
       <Point>
-        <coordinates>-71.5375,43.20806,0</coordinates>
+        <coordinates>-71.53757,43.21061,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of the Seacoast Area (ISSA)</name>
+      <description>ID: nh-003 | 42 Dover Point Rd, Dover, NH 03820 | County: Strafford</description>
+      <Point>
+        <coordinates>-70.85483,43.18898,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Upper Valley Muslim Society</name>
+      <description>ID: nh-004 | 125 Mascoma St, Lebanon, NH 03766 | County: Grafton</description>
+      <Point>
+        <coordinates>-72.25176,43.64229,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of New Hampshire (ISNH)</name>
+      <description>ID: nh-005 | 373 South Willow St Units D1-3, Manchester, NH 03103 | County: Hillsborough</description>
+      <Point>
+        <coordinates>-71.44891,42.96926,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Prayer</name>
+      <description>ID: nh-006 | 166 Lagrange Ave, Manchester, NH 03104 | County: Hillsborough</description>
+      <Point>
+        <coordinates>-71.44619,42.98967,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Association of Bosniaks of New Hampshire</name>
+      <description>ID: nh-007 | 125 Londonderry Tpke, Hooksett, NH 03106 | County: Merrimack</description>
+      <Point>
+        <coordinates>-71.43062,43.02453,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Windham Muslim Community Center</name>
+      <description>ID: nh-008 | 40 Mammoth Rd, Londonderry, NH 03053 | County: Rockingham</description>
+      <Point>
+        <coordinates>-71.46489,42.84537,0</coordinates>
       </Point>
     </Placemark>
   </Document>

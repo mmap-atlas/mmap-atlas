@@ -201,7 +201,7 @@
       "name": "New Hampshire",
       "geojson": "data/states/nh.geojson",
       "kml": "data/kml/nh.kml",
-      "count": 2
+      "count": 8
     },
     {
       "code": "NJ",

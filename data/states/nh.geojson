@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -71.4675,
-          42.76528
+          -71.46756,
+          42.76951
         ]
       },
       "properties": {
@@ -18,12 +18,12 @@
         "state": "NH",
         "zip": "03064",
         "county": "Hillsborough",
-        "lat": 42.76528,
-        "lon": -71.4675,
+        "lat": 42.76951,
+        "lon": -71.46756,
         "phone": "603-786-7586",
-        "website": "https://www.isgn.org/",
+        "website": "https://isgn.org",
         "status": "active",
-        "source": "Facility website (isgn.org); local directories"
+        "source": "IRS EIN 55-0852277; Cause IQ; ummahplaces.com"
       }
     },
     {
@@ -31,24 +31,174 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -71.5375,
-          43.20806
+          -71.53757,
+          43.21061
         ]
       },
       "properties": {
         "id": "nh-002",
-        "name": "IQRA Islamic Society of Greater Concord (IISGC)",
-        "address": "181 North Main St",
+        "name": "Islamic Society of Greater Concord (IISGC)",
+        "address": "181 N Main St",
         "city": "Concord",
         "state": "NH",
         "zip": "03301",
         "county": "Merrimack",
-        "lat": 43.20806,
-        "lon": -71.5375,
+        "lat": 43.21061,
+        "lon": -71.53757,
         "phone": "603-715-9281",
-        "website": "https://www.iisgc.org/",
+        "website": "https://iisgc.org",
         "status": "active",
-        "source": "Facility website (iisgc.org)"
+        "source": "IRS EIN 46-4250042; Cause IQ; Google Maps"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.85483,
+          43.18898
+        ]
+      },
+      "properties": {
+        "id": "nh-003",
+        "name": "Islamic Society of the Seacoast Area (ISSA)",
+        "address": "42 Dover Point Rd",
+        "city": "Dover",
+        "state": "NH",
+        "zip": "03820",
+        "county": "Strafford",
+        "lat": 43.18898,
+        "lon": -70.85483,
+        "phone": "603-559-1000",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 88-1360492; Cause IQ; Yellow Pages"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.25176,
+          43.64229
+        ]
+      },
+      "properties": {
+        "id": "nh-004",
+        "name": "Upper Valley Muslim Society",
+        "address": "125 Mascoma St",
+        "city": "Lebanon",
+        "state": "NH",
+        "zip": "03766",
+        "county": "Grafton",
+        "lat": 43.64229,
+        "lon": -72.25176,
+        "phone": "603-786-7586",
+        "website": "https://www.uvms.org",
+        "status": "active",
+        "source": "IRS EIN 46-4037960; Cause IQ; ummahplaces.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.44891,
+          42.96926
+        ]
+      },
+      "properties": {
+        "id": "nh-005",
+        "name": "Islamic Society of New Hampshire (ISNH)",
+        "address": "373 South Willow St Units D1-3",
+        "city": "Manchester",
+        "state": "NH",
+        "zip": "03103",
+        "county": "Hillsborough",
+        "lat": 42.96926,
+        "lon": -71.44891,
+        "phone": "",
+        "website": "https://isnh.us",
+        "status": "active",
+        "source": "Official site (isnh.us); Google Maps; Wanderlog"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.44619,
+          42.98967
+        ]
+      },
+      "properties": {
+        "id": "nh-006",
+        "name": "Islamic Center of Prayer",
+        "address": "166 Lagrange Ave",
+        "city": "Manchester",
+        "state": "NH",
+        "zip": "03104",
+        "county": "Hillsborough",
+        "lat": 42.98967,
+        "lon": -71.44619,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Google Maps"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.43062,
+          43.02453
+        ]
+      },
+      "properties": {
+        "id": "nh-007",
+        "name": "Association of Bosniaks of New Hampshire",
+        "address": "125 Londonderry Tpke",
+        "city": "Hooksett",
+        "state": "NH",
+        "zip": "03106",
+        "county": "Merrimack",
+        "lat": 43.02453,
+        "lon": -71.43062,
+        "phone": "603-606-2568",
+        "website": "",
+        "status": "active",
+        "source": "Google Maps"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.46489,
+          42.84537
+        ]
+      },
+      "properties": {
+        "id": "nh-008",
+        "name": "Windham Muslim Community Center",
+        "address": "40 Mammoth Rd",
+        "city": "Londonderry",
+        "state": "NH",
+        "zip": "03053",
+        "county": "Rockingham",
+        "lat": 42.84537,
+        "lon": -71.46489,
+        "phone": "603-234-1070",
+        "website": "",
+        "status": "active",
+        "source": "Google Maps"
       }
     }
   ]
