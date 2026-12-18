@@ -15,6 +15,13 @@
       "count": 2
     },
     {
+      "code": "AZ",
+      "name": "Arizona",
+      "geojson": "data/states/az.geojson",
+      "kml": "data/kml/az.kml",
+      "count": 1
+    },
+    {
       "code": "AR",
       "name": "Arkansas",
       "geojson": "data/states/ar.geojson",
