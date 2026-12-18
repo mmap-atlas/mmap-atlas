@@ -6,7 +6,56 @@
       <name>Islamic Society of Wichita</name>
       <description>ID: ks-001 | 6655 E 34th St N, Wichita, KS 67226 | County: Sedgwick</description>
       <Point>
-        <coordinates>-97.26028,37.74389,0</coordinates>
+        <coordinates>-97.26083,37.74472,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Johnson County (ICJC)</name>
+      <description>ID: ks-002 | 9001 W 151st St, Overland Park, KS 66221 | County: Johnson</description>
+      <Point>
+        <coordinates>-94.68972,38.85417,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Kansas (ICK)</name>
+      <description>ID: ks-003 | 14750 W 143rd St, Olathe, KS 66062 | County: Johnson</description>
+      <Point>
+        <coordinates>-94.75639,38.86944,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Shawnee Mission Islamic Education Center (Masjid Maryam)</name>
+      <description>ID: ks-004 | 4849 England St, Merriam, KS 66203 | County: Johnson</description>
+      <Point>
+        <coordinates>-94.69694,39.04139,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Kansas City Islamic Center (KCIC)</name>
+      <description>ID: ks-005 | 923 S Bethany St, Kansas City, KS 66105 | County: Wyandotte</description>
+      <Point>
+        <coordinates>-94.63472,39.08694,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Lawrence (ICL)</name>
+      <description>ID: ks-006 | 1917 Naismith Dr, Lawrence, KS 66046 | County: Douglas</description>
+      <Point>
+        <coordinates>-95.24306,38.94861,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid of Hays</name>
+      <description>ID: ks-007 | 1409 Pine St, Hays, KS 67601 | County: Ellis</description>
+      <Point>
+        <coordinates>-99.32778,38.87111,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Emporia</name>
+      <description>ID: ks-008 | 1125 Mechanic St, Emporia, KS 66801 | County: Lyon</description>
+      <Point>
+        <coordinates>-96.18361,38.41361,0</coordinates>
       </Point>
     </Placemark>
   </Document>

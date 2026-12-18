@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -97.26028,
-          37.74389
+          -97.26083,
+          37.74472
         ]
       },
       "properties": {
@@ -18,12 +18,187 @@
         "state": "KS",
         "zip": "67226",
         "county": "Sedgwick",
-        "lat": 37.74389,
-        "lon": -97.26028,
+        "lat": 37.74472,
+        "lon": -97.26083,
         "phone": "316-682-5479",
         "website": "https://myisw.org/",
         "status": "active",
-        "source": "Facility website (myisw.org); OpenStreetMap; public directory"
+        "source": "Facility website (myisw.org); IRS EIN 74-2810495; Cause IQ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.68972,
+          38.85417
+        ]
+      },
+      "properties": {
+        "id": "ks-002",
+        "name": "Islamic Center of Johnson County (ICJC)",
+        "address": "9001 W 151st St",
+        "city": "Overland Park",
+        "state": "KS",
+        "zip": "66221",
+        "county": "Johnson",
+        "lat": 38.85417,
+        "lon": -94.68972,
+        "phone": "",
+        "website": "https://www.icjc.org/",
+        "status": "active",
+        "source": "Facility website (icjc.org); IRS EIN 56-2346638 (GuideStar)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.75639,
+          38.86944
+        ]
+      },
+      "properties": {
+        "id": "ks-003",
+        "name": "Islamic Center of Kansas (ICK)",
+        "address": "14750 W 143rd St",
+        "city": "Olathe",
+        "state": "KS",
+        "zip": "66062",
+        "county": "Johnson",
+        "lat": 38.86944,
+        "lon": -94.75639,
+        "phone": "913-390-5055",
+        "website": "https://ickansas.org/",
+        "status": "active",
+        "source": "Facility website (ickansas.org); hedayakansas.org; RocketReach"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.69694,
+          39.04139
+        ]
+      },
+      "properties": {
+        "id": "ks-004",
+        "name": "Shawnee Mission Islamic Education Center (Masjid Maryam)",
+        "address": "4849 England St",
+        "city": "Merriam",
+        "state": "KS",
+        "zip": "66203",
+        "county": "Johnson",
+        "lat": 39.04139,
+        "lon": -94.69694,
+        "phone": "913-303-0162",
+        "website": "https://smiec.org/",
+        "status": "active",
+        "source": "GTA Masjids / OpenStreetMap; Moonode; smiec.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.63472,
+          39.08694
+        ]
+      },
+      "properties": {
+        "id": "ks-005",
+        "name": "Kansas City Islamic Center (KCIC)",
+        "address": "923 S Bethany St",
+        "city": "Kansas City",
+        "state": "KS",
+        "zip": "66105",
+        "county": "Wyandotte",
+        "lat": 39.08694,
+        "lon": -94.63472,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Visit KC; amckc.org (American Muslim Coalition of KC)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.24306,
+          38.94861
+        ]
+      },
+      "properties": {
+        "id": "ks-006",
+        "name": "Islamic Center of Lawrence (ICL)",
+        "address": "1917 Naismith Dr",
+        "city": "Lawrence",
+        "state": "KS",
+        "zip": "66046",
+        "county": "Douglas",
+        "lat": 38.94861,
+        "lon": -95.24306,
+        "phone": "785-749-1638",
+        "website": "https://www.iclks.org/",
+        "status": "active",
+        "source": "GTA Masjids / OpenStreetMap; Muslim Guide"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.32778,
+          38.87111
+        ]
+      },
+      "properties": {
+        "id": "ks-007",
+        "name": "Masjid of Hays",
+        "address": "1409 Pine St",
+        "city": "Hays",
+        "state": "KS",
+        "zip": "67601",
+        "county": "Ellis",
+        "lat": 38.87111,
+        "lon": -99.32778,
+        "phone": "785-261-9812",
+        "website": "",
+        "status": "active",
+        "source": "The Masjid App; Hays CVB Business Directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.18361,
+          38.41361
+        ]
+      },
+      "properties": {
+        "id": "ks-008",
+        "name": "Islamic Center of Emporia",
+        "address": "1125 Mechanic St",
+        "city": "Emporia",
+        "state": "KS",
+        "zip": "66801",
+        "county": "Lyon",
+        "lat": 38.41361,
+        "lon": -96.18361,
+        "phone": "620-412-3433",
+        "website": "https://islamiccenteremporia.org/",
+        "status": "active",
+        "source": "Facility website (islamiccenteremporia.org); GTA Masjids / OpenStreetMap; Kawthar"
       }
     }
   ]
