@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -68.67194,
-          44.88306
+          -68.66898,
+          44.89201
         ]
       },
       "properties": {
@@ -18,12 +18,162 @@
         "state": "ME",
         "zip": "04473",
         "county": "Penobscot",
-        "lat": 44.88306,
-        "lon": -68.67194,
+        "lat": 44.89201,
+        "lon": -68.66898,
         "phone": "207-866-3410",
-        "website": "https://islamiccenterofmaine.org/",
+        "website": "https://islamiccenterofmaine.org",
         "status": "active",
-        "source": "Facility website (islamiccenterofmaine.org); UMaine Calendar"
+        "source": "IRS EIN 80-0368710; Cause IQ; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.25285,
+          43.66642
+        ]
+      },
+      "properties": {
+        "id": "me-002",
+        "name": "Maine Muslim Community Center",
+        "address": "118 Anderson St",
+        "city": "Portland",
+        "state": "ME",
+        "zip": "04101",
+        "county": "Cumberland",
+        "lat": 43.66642,
+        "lon": -70.25285,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 03-0574344; Cause IQ; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.26444,
+          43.65878
+        ]
+      },
+      "properties": {
+        "id": "me-003",
+        "name": "Islamic Society of Portland Maine (Masjid Al-Huda)",
+        "address": "73 Portland St",
+        "city": "Portland",
+        "state": "ME",
+        "zip": "04101",
+        "county": "Cumberland",
+        "lat": 43.65878,
+        "lon": -70.26444,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 01-0524894; Cause IQ; mosquesusa.com; ummahapp.io"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.28969,
+          43.69342
+        ]
+      },
+      "properties": {
+        "id": "me-004",
+        "name": "Portland Masjid and Islamic Center (Omar Bin Al Khattab Masjid)",
+        "address": "978 Washington Ave",
+        "city": "Portland",
+        "state": "ME",
+        "zip": "04103",
+        "county": "Cumberland",
+        "lat": 43.69342,
+        "lon": -70.28969,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 01-0544132; Cause IQ; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -69.77949,
+          44.31645
+        ]
+      },
+      "properties": {
+        "id": "me-005",
+        "name": "Islamic Society of Greater Augusta",
+        "address": "11 N Pearl St",
+        "city": "Augusta",
+        "state": "ME",
+        "zip": "04330",
+        "county": "Kennebec",
+        "lat": 44.31645,
+        "lon": -69.77949,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 30-0579592; Cause IQ; mosquedirectoryusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.21478,
+          44.09567
+        ]
+      },
+      "properties": {
+        "id": "me-006",
+        "name": "Lewiston/Auburn Islamic Center",
+        "address": "21 Lisbon St",
+        "city": "Lewiston",
+        "state": "ME",
+        "zip": "04240",
+        "county": "Androscoggin",
+        "lat": 44.09567,
+        "lon": -70.21478,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 32-0044687; Cause IQ; ummahapp.io"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.21167,
+          44.09472
+        ]
+      },
+      "properties": {
+        "id": "me-007",
+        "name": "Masjidu-Salaam",
+        "address": "256 Bartlett St",
+        "city": "Lewiston",
+        "state": "ME",
+        "zip": "04240",
+        "county": "Androscoggin",
+        "lat": 44.09472,
+        "lon": -70.21167,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "mosquesusa.com; public directory"
       }
     }
   ]

@@ -6,7 +6,49 @@
       <name>Islamic Center of Maine</name>
       <description>ID: me-001 | 151 Park St, Orono, ME 04473 | County: Penobscot</description>
       <Point>
-        <coordinates>-68.67194,44.88306,0</coordinates>
+        <coordinates>-68.66898,44.89201,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Maine Muslim Community Center</name>
+      <description>ID: me-002 | 118 Anderson St, Portland, ME 04101 | County: Cumberland</description>
+      <Point>
+        <coordinates>-70.25285,43.66642,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Portland Maine (Masjid Al-Huda)</name>
+      <description>ID: me-003 | 73 Portland St, Portland, ME 04101 | County: Cumberland</description>
+      <Point>
+        <coordinates>-70.26444,43.65878,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Portland Masjid and Islamic Center (Omar Bin Al Khattab Masjid)</name>
+      <description>ID: me-004 | 978 Washington Ave, Portland, ME 04103 | County: Cumberland</description>
+      <Point>
+        <coordinates>-70.28969,43.69342,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Greater Augusta</name>
+      <description>ID: me-005 | 11 N Pearl St, Augusta, ME 04330 | County: Kennebec</description>
+      <Point>
+        <coordinates>-69.77949,44.31645,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Lewiston/Auburn Islamic Center</name>
+      <description>ID: me-006 | 21 Lisbon St, Lewiston, ME 04240 | County: Androscoggin</description>
+      <Point>
+        <coordinates>-70.21478,44.09567,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjidu-Salaam</name>
+      <description>ID: me-007 | 256 Bartlett St, Lewiston, ME 04240 | County: Androscoggin</description>
+      <Point>
+        <coordinates>-70.21167,44.09472,0</coordinates>
       </Point>
     </Placemark>
   </Document>
