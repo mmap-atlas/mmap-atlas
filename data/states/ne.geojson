@@ -23,7 +23,257 @@
         "phone": "402-571-0720",
         "website": "https://www.icomaha.org/",
         "status": "active",
-        "source": "Facility website (icomaha.org); IRS 501(c)(3) noted on site"
+        "source": "Facility website (icomaha.org); Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.71861,
+          40.84056
+        ]
+      },
+      "properties": {
+        "id": "ne-002",
+        "name": "Islamic Foundation of Lincoln (IFOL)",
+        "address": "129 W Belmont Ave",
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68521",
+        "county": "Lancaster",
+        "lat": 40.84056,
+        "lon": -96.71861,
+        "phone": "402-475-0475",
+        "website": "https://www.ifol.org/",
+        "status": "active",
+        "source": "Facility website (ifol.org); IRS EIN 31-1125714; Cause IQ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.98472,
+          41.29417
+        ]
+      },
+      "properties": {
+        "id": "ne-003",
+        "name": "Masjid Al-Huda Islamic Center",
+        "address": "4735 NW Radial Hwy",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68104",
+        "county": "Douglas",
+        "lat": 41.29417,
+        "lon": -95.98472,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 46-0579002; Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.0825,
+          41.20639
+        ]
+      },
+      "properties": {
+        "id": "ne-004",
+        "name": "Afghan Islamic Community Center of Omaha (AICCO)",
+        "address": "5135 Marshall Dr",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68137",
+        "county": "Douglas",
+        "lat": 41.20639,
+        "lon": -96.0825,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Nebraska Muslim Services directory; public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.94889,
+          41.25861
+        ]
+      },
+      "properties": {
+        "id": "ne-005",
+        "name": "Shafie Islamic Center",
+        "address": "209 S 25th St",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68131",
+        "county": "Douglas",
+        "lat": 41.25861,
+        "lon": -95.94889,
+        "phone": "612-242-1708",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 80-0261526; Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.21222,
+          41.28889
+        ]
+      },
+      "properties": {
+        "id": "ne-006",
+        "name": "Al Taqwa Islamic Center (AIC)",
+        "address": "3427 N 190th St #4",
+        "city": "Elkhorn",
+        "state": "NE",
+        "zip": "68022",
+        "county": "Douglas",
+        "lat": 41.28889,
+        "lon": -96.21222,
+        "phone": "",
+        "website": "https://www.aicelkhorn.org/",
+        "status": "active",
+        "source": "Facility website (aicelkhorn.org); IRS EIN 88-0601570"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.21556,
+          41.19639
+        ]
+      },
+      "properties": {
+        "id": "ne-007",
+        "name": "Masjid An-Noor (Noor Academy)",
+        "address": "19175 Edna St",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68136",
+        "county": "Sarpy",
+        "lat": 41.19639,
+        "lon": -96.21556,
+        "phone": "531-999-1584",
+        "website": "https://www.nooracademyomaha.com/",
+        "status": "active",
+        "source": "Facility website (nooracademyomaha.com); Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.97361,
+          41.26944
+        ]
+      },
+      "properties": {
+        "id": "ne-008",
+        "name": "Midtown Islamic Center",
+        "address": "1006 NW Radial Hwy",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68132",
+        "county": "Douglas",
+        "lat": 41.26944,
+        "lon": -95.97361,
+        "phone": "402-320-1037",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 87-2340131; Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.09806,
+          41.25972
+        ]
+      },
+      "properties": {
+        "id": "ne-009",
+        "name": "Aboutaleb Mosque",
+        "address": "11722 W Dodge Rd",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68154",
+        "county": "Douglas",
+        "lat": 41.25972,
+        "lon": -96.09806,
+        "phone": "402-541-3333",
+        "website": "",
+        "status": "active",
+        "source": "Nebraska Muslim Services directory; public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.70528,
+          40.84833
+        ]
+      },
+      "properties": {
+        "id": "ne-010",
+        "name": "Sabah Foundation Masjid",
+        "address": "1145 Furnas Ave",
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68521",
+        "county": "Lancaster",
+        "lat": 40.84833,
+        "lon": -96.70528,
+        "phone": "402-439-0329",
+        "website": "",
+        "status": "active",
+        "source": "IRS EIN 26-4062997; Nebraska Muslim Services directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.01083,
+          41.29889
+        ]
+      },
+      "properties": {
+        "id": "ne-011",
+        "name": "Myanmar Islamic Center (MIC)",
+        "address": "4510 N 64th St",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68104",
+        "county": "Douglas",
+        "lat": 41.29889,
+        "lon": -96.01083,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Nebraska Muslim Services directory; public directory"
       }
     }
   ]
