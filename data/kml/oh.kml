@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Ohio (OH)</name>
+    <Placemark>
+      <name>Noor Islamic Cultural Center (NICC)</name>
+      <description>ID: oh-001 | 5001 Wilcox Rd, Dublin, OH 43016 | County: Franklin</description>
+      <Point>
+        <coordinates>-83.14694,40.06833,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
