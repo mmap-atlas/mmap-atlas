@@ -1,6 +1,13 @@
 {
   "states": [
     {
+      "code": "AL",
+      "name": "Alabama",
+      "geojson": "data/states/al.geojson",
+      "kml": "data/kml/al.kml",
+      "count": 1
+    },
+    {
       "code": "AK",
       "name": "Alaska",
       "geojson": "data/states/ak.geojson",
@@ -56,11 +63,17 @@
       "kml": "data/kml/ks.kml",
       "count": 1
     },
-    {
       "code": "KY",
       "name": "Kentucky",
       "geojson": "data/states/ky.geojson",
       "kml": "data/kml/ky.kml",
+      "count": 1
+},
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "geojson": "data/states/la.geojson",
+      "kml": "data/kml/la.kml",
       "count": 1
     },
     {
@@ -131,6 +144,13 @@
       "name": "Oklahoma",
       "geojson": "data/states/ok.geojson",
       "kml": "data/kml/ok.kml",
+      "count": 1
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "geojson": "data/states/or.geojson",
+      "kml": "data/kml/or.kml",
       "count": 1
     },
     {

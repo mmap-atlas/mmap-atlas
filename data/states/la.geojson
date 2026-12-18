@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.04426,
+          29.93251
+        ]
+      },
+      "properties": {
+        "id": "la-001",
+        "name": "Masjid Omar Ibn Al-Khattab (Islamic Center of New Orleans)",
+        "address": "2212 E Judge Perez Dr",
+        "city": "Meraux",
+        "state": "LA",
+        "zip": "70075",
+        "county": "St. Bernard",
+        "lat": 29.93251,
+        "lon": -90.04426,
+        "phone": "504-392-5114",
+        "website": "https://www.masjidomar.org/",
+        "status": "active",
+        "source": "Facility website (masjidomar.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

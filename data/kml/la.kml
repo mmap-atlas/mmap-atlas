@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Louisiana (LA)</name>
+    <Placemark>
+      <name>Masjid Omar Ibn Al-Khattab (Islamic Center of New Orleans)</name>
+      <description>ID: la-001 | 2212 E Judge Perez Dr, Meraux, LA 70075 | County: St. Bernard</description>
+      <Point>
+        <coordinates>-90.04426,29.93251,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

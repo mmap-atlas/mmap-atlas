@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.82112,
+          45.52452
+        ]
+      },
+      "properties": {
+        "id": "or-001",
+        "name": "Bilal Masjid (Muslim Community Center of Portland)",
+        "address": "4115 SW 160th Ave",
+        "city": "Beaverton",
+        "state": "OR",
+        "zip": "97007",
+        "county": "Washington",
+        "lat": 45.52452,
+        "lon": -122.82112,
+        "phone": "503-591-7233",
+        "website": "https://www.bilalmasjid.com/",
+        "status": "active",
+        "source": "Facility website (bilalmasjid.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

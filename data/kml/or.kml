@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Oregon (OR)</name>
+    <Placemark>
+      <name>Bilal Masjid (Muslim Community Center of Portland)</name>
+      <description>ID: or-001 | 4115 SW 160th Ave, Beaverton, OR 97007 | County: Washington</description>
+      <Point>
+        <coordinates>-122.82112,45.52452,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
