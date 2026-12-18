@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.71667,
+          36.06833
+        ]
+      },
+      "properties": {
+        "id": "tn-001",
+        "name": "Islamic Center of Nashville (ICN)",
+        "address": "2515 12th Ave S",
+        "city": "Nashville",
+        "state": "TN",
+        "zip": "37204",
+        "county": "Davidson",
+        "lat": 36.06833,
+        "lon": -86.71667,
+        "phone": "615-385-9317",
+        "website": "https://www.icnashville.org/",
+        "status": "active",
+        "source": "Facility website (icnashville.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

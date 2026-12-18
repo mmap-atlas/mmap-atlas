@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Washington (WA)</name>
+    <Placemark>
+      <name>Idris Mosque</name>
+      <description>ID: wa-001 | 1420 NE Northgate Way, Seattle, WA 98125 | County: King</description>
+      <Point>
+        <coordinates>-122.30694,47.73472,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

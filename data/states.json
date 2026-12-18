@@ -15,6 +15,13 @@
       "count": 2
     },
     {
+      "code": "AZ",
+      "name": "Arizona",
+      "geojson": "data/states/az.geojson",
+      "kml": "data/kml/az.kml",
+      "count": 1
+    },
+    {
       "code": "AR",
       "name": "Arkansas",
       "geojson": "data/states/ar.geojson",
@@ -104,6 +111,13 @@
       "geojson": "data/states/md.geojson",
       "kml": "data/kml/md.kml",
       "count": 10
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "geojson": "data/states/ma.geojson",
+      "kml": "data/kml/ma.kml",
+      "count": 1
     },
     {
       "code": "MN",
@@ -204,6 +218,13 @@
       "count": 4
     },
     {
+      "code": "TN",
+      "name": "Tennessee",
+      "geojson": "data/states/tn.geojson",
+      "kml": "data/kml/tn.kml",
+      "count": 1
+    },
+    {
       "code": "UT",
       "name": "Utah",
       "geojson": "data/states/ut.geojson",
@@ -217,11 +238,18 @@
       "kml": "data/kml/vt.kml",
       "count": 5
     },
-    {
+  {
       "code": "VA",
       "name": "Virginia",
       "geojson": "data/states/va.geojson",
       "kml": "data/kml/va.kml",
+      "count": 1
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "geojson": "data/states/wa.geojson",
+      "kml": "data/kml/wa.kml",
       "count": 1
     },
     {

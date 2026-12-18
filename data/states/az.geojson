@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -112.06778,
+          33.54194
+        ]
+      },
+      "properties": {
+        "id": "az-001",
+        "name": "Islamic Community Center of Phoenix (ICCP)",
+        "address": "7516 N Black Canyon Hwy",
+        "city": "Phoenix",
+        "state": "AZ",
+        "zip": "85051",
+        "county": "Maricopa",
+        "lat": 33.54194,
+        "lon": -112.06778,
+        "phone": "602-626-4227",
+        "website": "https://www.iccpaz.com/",
+        "status": "active",
+        "source": "Facility website (iccpaz.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

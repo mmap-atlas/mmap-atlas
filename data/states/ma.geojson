@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.09222,
+          42.32861
+        ]
+      },
+      "properties": {
+        "id": "ma-001",
+        "name": "Islamic Society of Boston Cultural Center (ISBCC)",
+        "address": "100 Malcolm X Blvd",
+        "city": "Roxbury",
+        "state": "MA",
+        "zip": "02120",
+        "county": "Suffolk",
+        "lat": 42.32861,
+        "lon": -71.09222,
+        "phone": "617-858-6114",
+        "website": "https://www.isbcc.org/",
+        "status": "active",
+        "source": "Facility website (isbcc.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
