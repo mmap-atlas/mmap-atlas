@@ -120,6 +120,13 @@
       "count": 1
     },
     {
+      "code": "MI",
+      "name": "Michigan",
+      "geojson": "data/states/mi.geojson",
+      "kml": "data/kml/mi.kml",
+      "count": 1
+    },
+    {
       "code": "MN",
       "name": "Minnesota",
       "geojson": "data/states/mn.geojson",
@@ -238,7 +245,7 @@
       "kml": "data/kml/vt.kml",
       "count": 5
     },
-  {
+    {
       "code": "VA",
       "name": "Virginia",
       "geojson": "data/states/va.geojson",
