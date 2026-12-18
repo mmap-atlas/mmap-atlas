@@ -26,7 +26,7 @@
       "name": "Arkansas",
       "geojson": "data/states/ar.geojson",
       "kml": "data/kml/ar.kml",
-      "count": 1
+      "count": 5
     },
     {
       "code": "CA",

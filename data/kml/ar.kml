@@ -9,5 +9,33 @@
         <coordinates>-92.34528,34.71861,0</coordinates>
       </Point>
     </Placemark>
+    <Placemark>
+      <name>Islamic Center of Northwest Arkansas (ICNWA)</name>
+      <description>ID: ar-002 | 1420 W Center St, Fayetteville, AR 72701 | County: Washington</description>
+      <Point>
+        <coordinates>-94.17944,36.06222,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bentonville Islamic Center (BIC)</name>
+      <description>ID: ar-003 | 1801 SW 2nd St, Bentonville, AR 72712 | County: Benton</description>
+      <Point>
+        <coordinates>-94.2225,36.37028,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muslim Center of Conway</name>
+      <description>ID: ar-004 | 1715 South Blvd, Conway, AR 72034 | County: Faulkner</description>
+      <Point>
+        <coordinates>-92.44472,35.07583,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Russellville (ICR)</name>
+      <description>ID: ar-005 | 2001 W Parkway Dr, Russellville, AR 72802 | County: Pope</description>
+      <Point>
+        <coordinates>-93.15361,35.29139,0</coordinates>
+      </Point>
+    </Placemark>
   </Document>
 </kml>

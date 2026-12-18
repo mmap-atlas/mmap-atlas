@@ -20,10 +20,110 @@
         "county": "Pulaski",
         "lat": 34.71861,
         "lon": -92.34528,
-        "phone": "501-501-7366",
-        "website": "https://theiclr.org/",
+        "phone": "501-565-4930",
+        "website": "https://www.theiclr.org/",
         "status": "active",
-        "source": "Facility website (theiclr.org); Awqaf America directory"
+        "source": "Facility website (theiclr.org); Awqaf America; Moonode"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.17944,
+          36.06222
+        ]
+      },
+      "properties": {
+        "id": "ar-002",
+        "name": "Islamic Center of Northwest Arkansas (ICNWA)",
+        "address": "1420 W Center St",
+        "city": "Fayetteville",
+        "state": "AR",
+        "zip": "72701",
+        "county": "Washington",
+        "lat": 36.06222,
+        "lon": -94.17944,
+        "phone": "479-442-4155",
+        "website": "http://icnwa.com/",
+        "status": "active",
+        "source": "Facility website (icnwa.com); Fayetteville Public Library directory; Wheree"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.2225,
+          36.37028
+        ]
+      },
+      "properties": {
+        "id": "ar-003",
+        "name": "Bentonville Islamic Center (BIC)",
+        "address": "1801 SW 2nd St",
+        "city": "Bentonville",
+        "state": "AR",
+        "zip": "72712",
+        "county": "Benton",
+        "lat": 36.37028,
+        "lon": -94.2225,
+        "phone": "479-385-6242",
+        "website": "https://bic-ar.org/",
+        "status": "active",
+        "source": "Facility website (bic-ar.org); HalalTrip / OpenStreetMap; Fayetteville Public Library directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.44472,
+          35.07583
+        ]
+      },
+      "properties": {
+        "id": "ar-004",
+        "name": "Muslim Center of Conway",
+        "address": "1715 South Blvd",
+        "city": "Conway",
+        "state": "AR",
+        "zip": "72034",
+        "county": "Faulkner",
+        "lat": 35.07583,
+        "lon": -92.44472,
+        "phone": "501-548-5815",
+        "website": "https://www.the-mcc.org/",
+        "status": "active",
+        "source": "Facility website (the-mcc.org); The Masjid App; Kawthar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.15361,
+          35.29139
+        ]
+      },
+      "properties": {
+        "id": "ar-005",
+        "name": "Islamic Center of Russellville (ICR)",
+        "address": "2001 W Parkway Dr",
+        "city": "Russellville",
+        "state": "AR",
+        "zip": "72802",
+        "county": "Pope",
+        "lat": 35.29139,
+        "lon": -93.15361,
+        "phone": "479-857-1241",
+        "website": "https://icrarkansas.org/",
+        "status": "active",
+        "source": "Facility website (icrarkansas.org); The Masjid App; Muslim Guide"
       }
     }
   ]
