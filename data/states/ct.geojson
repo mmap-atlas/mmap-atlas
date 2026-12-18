@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.68194,
+          41.84917
+        ]
+      },
+      "properties": {
+        "id": "ct-001",
+        "name": "Islamic Center of Connecticut",
+        "address": "140 White Rock Dr",
+        "city": "Windsor",
+        "state": "CT",
+        "zip": "06095",
+        "county": "Hartford",
+        "lat": 41.84917,
+        "lon": -72.68194,
+        "phone": "860-249-0112",
+        "website": "http://icct.org/",
+        "status": "active",
+        "source": "Facility website (icct.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

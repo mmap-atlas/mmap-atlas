@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Connecticut (CT)</name>
+    <Placemark>
+      <name>Islamic Center of Connecticut</name>
+      <description>ID: ct-001 | 140 White Rock Dr, Windsor, CT 06095 | County: Hartford</description>
+      <Point>
+        <coordinates>-72.68194,41.84917,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
