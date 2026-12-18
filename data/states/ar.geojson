@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.34528,
+          34.71861
+        ]
+      },
+      "properties": {
+        "id": "ar-001",
+        "name": "Islamic Center of Little Rock",
+        "address": "3224 Anna St",
+        "city": "Little Rock",
+        "state": "AR",
+        "zip": "72204",
+        "county": "Pulaski",
+        "lat": 34.71861,
+        "lon": -92.34528,
+        "phone": "501-501-7366",
+        "website": "https://theiclr.org/",
+        "status": "active",
+        "source": "Facility website (theiclr.org); Awqaf America directory"
+      }
+    }
+  ]
+}

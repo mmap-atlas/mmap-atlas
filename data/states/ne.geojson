@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.02583,
+          41.29167
+        ]
+      },
+      "properties": {
+        "id": "ne-001",
+        "name": "Islamic Center of Omaha",
+        "address": "3511 N 73rd St",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68134",
+        "county": "Douglas",
+        "lat": 41.29167,
+        "lon": -96.02583,
+        "phone": "402-571-0720",
+        "website": "https://www.icomaha.org/",
+        "status": "active",
+        "source": "Facility website (icomaha.org); IRS 501(c)(3) noted on site"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — New Mexico (NM)</name>
+    <Placemark>
+      <name>Islamic Center of New Mexico</name>
+      <description>ID: nm-001 | 1100 Yale Blvd SE, Albuquerque, NM 87106 | County: Bernalillo</description>
+      <Point>
+        <coordinates>-106.62139,35.07611,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

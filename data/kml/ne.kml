@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Nebraska (NE)</name>
+    <Placemark>
+      <name>Islamic Center of Omaha</name>
+      <description>ID: ne-001 | 3511 N 73rd St, Omaha, NE 68134 | County: Douglas</description>
+      <Point>
+        <coordinates>-96.02583,41.29167,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

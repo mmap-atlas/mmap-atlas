@@ -8,6 +8,13 @@
       "count": 2
     },
     {
+      "code": "AR",
+      "name": "Arkansas",
+      "geojson": "data/states/ar.geojson",
+      "kml": "data/kml/ar.kml",
+      "count": 1
+    },
+    {
       "code": "DE",
       "name": "Delaware",
       "geojson": "data/states/de.geojson",
@@ -28,7 +35,7 @@
       "kml": "data/kml/id.kml",
       "count": 1
     },
-    {
+   {
       "code": "KS",
       "name": "Kansas",
       "geojson": "data/states/ks.geojson",
@@ -50,6 +57,13 @@
       "count": 10
     },
     {
+      "code": "MS",
+      "name": "Mississippi",
+      "geojson": "data/states/ms.geojson",
+      "kml": "data/kml/ms.kml",
+      "count": 1
+    },
+    {
       "code": "MT",
       "name": "Montana",
       "geojson": "data/states/mt.geojson",
@@ -57,11 +71,25 @@
       "count": 3
     },
     {
+      "code": "NE",
+      "name": "Nebraska",
+      "geojson": "data/states/ne.geojson",
+      "kml": "data/kml/ne.kml",
+      "count": 1
+    },
+    {
       "code": "NH",
       "name": "New Hampshire",
       "geojson": "data/states/nh.geojson",
       "kml": "data/kml/nh.kml",
       "count": 2
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "geojson": "data/states/nm.geojson",
+      "kml": "data/kml/nm.kml",
+      "count": 1
     },
     {
       "code": "ND",
