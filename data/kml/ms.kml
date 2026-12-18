@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Mississippi (MS)</name>
+    <Placemark>
+      <name>Islamic Center of Mississippi</name>
+      <description>ID: ms-001 | 204 Herbert St, Starkville, MS 39759 | County: Oktibbeha</description>
+      <Point>
+        <coordinates>-88.81806,33.45028,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

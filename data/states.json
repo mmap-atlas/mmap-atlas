@@ -14,18 +14,11 @@
       "kml": "data/kml/de.kml",
       "count": 6
     },
-   {
+    {
       "code": "HI",
       "name": "Hawaii",
       "geojson": "data/states/hi.geojson",
       "kml": "data/kml/hi.kml",
-      "count": 1
-    },
-    {
-      "code": "ME",
-      "name": "Maine",
-      "geojson": "data/states/me.geojson",
-      "kml": "data/kml/me.kml",
       "count": 1
     },
     {
@@ -36,11 +29,25 @@
       "count": 1
     },
     {
+      "code": "ME",
+      "name": "Maine",
+      "geojson": "data/states/me.geojson",
+      "kml": "data/kml/me.kml",
+      "count": 1
+    },
+    {
       "code": "MD",
       "name": "Maryland",
       "geojson": "data/states/md.geojson",
       "kml": "data/kml/md.kml",
       "count": 10
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "geojson": "data/states/ms.geojson",
+      "kml": "data/kml/ms.kml",
+      "count": 1
     },
     {
       "code": "MT",
