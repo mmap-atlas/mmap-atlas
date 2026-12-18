@@ -36,6 +36,13 @@
       "count": 1
     },
     {
+      "code": "IA",
+      "name": "Iowa",
+      "geojson": "data/states/ia.geojson",
+      "kml": "data/kml/ia.kml",
+      "count": 1
+    },
+    {
       "code": "KS",
       "name": "Kansas",
       "geojson": "data/states/ks.geojson",

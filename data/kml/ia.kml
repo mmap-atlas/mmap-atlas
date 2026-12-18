@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Iowa (IA)</name>
+    <Placemark>
+      <name>Islamic Center of Des Moines</name>
+      <description>ID: ia-001 | 6201 Franklin Ave, Des Moines, IA 50322 | County: Polk</description>
+      <Point>
+        <coordinates>-93.70241,41.60831,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
