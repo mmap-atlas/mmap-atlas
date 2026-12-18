@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.32667,
+          28.57861
+        ]
+      },
+      "properties": {
+        "id": "fl-001",
+        "name": "Islamic Center of Central Florida",
+        "address": "1005 N Goldenrod Rd",
+        "city": "Orlando",
+        "state": "FL",
+        "zip": "32807",
+        "county": "Orange",
+        "lat": 28.57861,
+        "lon": -81.32667,
+        "phone": "407-238-2700",
+        "website": "https://www.iccf.org/",
+        "status": "active",
+        "source": "Facility website (iccf.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
