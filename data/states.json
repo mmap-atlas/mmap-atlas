@@ -141,6 +141,13 @@
       "count": 1
     },
     {
+      "code": "OR",
+      "name": "Oregon",
+      "geojson": "data/states/or.geojson",
+      "kml": "data/kml/or.kml",
+      "count": 1
+    },
+    {
       "code": "RI",
       "name": "Rhode Island",
       "geojson": "data/states/ri.geojson",
