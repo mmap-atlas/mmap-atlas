@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Alabama (AL)</name>
+    <Placemark>
+      <name>Birmingham Islamic Society (Masjid Al-Jannah)</name>
+      <description>ID: al-001 | 2524 Hackberry Ln, Hoover, AL 35226 | County: Jefferson</description>
+      <Point>
+        <coordinates>-86.81781,33.42843,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
