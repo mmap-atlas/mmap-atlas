@@ -50,6 +50,13 @@
       "count": 6
     },
     {
+      "code": "GA",
+      "name": "Georgia",
+      "geojson": "data/states/ga.geojson",
+      "kml": "data/kml/ga.kml",
+      "count": 1
+    },
+    {
       "code": "HI",
       "name": "Hawaii",
       "geojson": "data/states/hi.geojson",
@@ -238,7 +245,7 @@
       "kml": "data/kml/vt.kml",
       "count": 5
     },
-  {
+    {
       "code": "VA",
       "name": "Virginia",
       "geojson": "data/states/va.geojson",
