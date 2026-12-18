@@ -134,6 +134,13 @@
       "count": 9
     },
     {
+      "code": "SC",
+      "name": "South Carolina",
+      "geojson": "data/states/sc.geojson",
+      "kml": "data/kml/sc.kml",
+      "count": 1
+    },
+    {
       "code": "SD",
       "name": "South Dakota",
       "geojson": "data/states/sd.geojson",

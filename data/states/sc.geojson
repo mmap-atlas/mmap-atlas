@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.34621,
+          34.81945
+        ]
+      },
+      "properties": {
+        "id": "sc-001",
+        "name": "Islamic Society of Greenville",
+        "address": "2114 E North St",
+        "city": "Greenville",
+        "state": "SC",
+        "zip": "29607",
+        "county": "Greenville",
+        "lat": 34.81945,
+        "lon": -82.34621,
+        "phone": "864-244-1102",
+        "website": "https://www.isgsc.org/",
+        "status": "active",
+        "source": "Facility website (isgsc.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — South Carolina (SC)</name>
+    <Placemark>
+      <name>Islamic Society of Greenville</name>
+      <description>ID: sc-001 | 2114 E North St, Greenville, SC 29607 | County: Greenville</description>
+      <Point>
+        <coordinates>-82.34621,34.81945,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
