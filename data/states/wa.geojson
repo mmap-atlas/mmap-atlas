@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30694,
+          47.73472
+        ]
+      },
+      "properties": {
+        "id": "wa-001",
+        "name": "Idris Mosque",
+        "address": "1420 NE Northgate Way",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98125",
+        "county": "King",
+        "lat": 47.73472,
+        "lon": -122.30694,
+        "phone": "206-367-1677",
+        "website": "https://www.idrismosque.com/",
+        "status": "active",
+        "source": "Facility website (idrismosque.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

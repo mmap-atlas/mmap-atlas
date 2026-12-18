@@ -239,6 +239,13 @@
       "count": 5
     },
     {
+      "code": "WA",
+      "name": "Washington",
+      "geojson": "data/states/wa.geojson",
+      "kml": "data/kml/wa.kml",
+      "count": 1
+    },
+    {
       "code": "WV",
       "name": "West Virginia",
       "geojson": "data/states/wv.geojson",
