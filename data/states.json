@@ -169,6 +169,13 @@
       "count": 2
     },
     {
+      "code": "NJ",
+      "name": "New Jersey",
+      "geojson": "data/states/nj.geojson",
+      "kml": "data/kml/nj.kml",
+      "count": 1
+    },
+    {
       "code": "NM",
       "name": "New Mexico",
       "geojson": "data/states/nm.geojson",
@@ -238,7 +245,7 @@
       "kml": "data/kml/vt.kml",
       "count": 5
     },
-  {
+    {
       "code": "VA",
       "name": "Virginia",
       "geojson": "data/states/va.geojson",
