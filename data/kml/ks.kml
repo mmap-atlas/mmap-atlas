@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Kansas (KS)</name>
+    <Placemark>
+      <name>Islamic Society of Wichita</name>
+      <description>ID: ks-001 | 6655 E 34th St N, Wichita, KS 67226 | County: Sedgwick</description>
+      <Point>
+        <coordinates>-97.26028,37.74389,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

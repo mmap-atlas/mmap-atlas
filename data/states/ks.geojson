@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.26028,
+          37.74389
+        ]
+      },
+      "properties": {
+        "id": "ks-001",
+        "name": "Islamic Society of Wichita",
+        "address": "6655 E 34th St N",
+        "city": "Wichita",
+        "state": "KS",
+        "zip": "67226",
+        "county": "Sedgwick",
+        "lat": 37.74389,
+        "lon": -97.26028,
+        "phone": "316-682-5479",
+        "website": "https://myisw.org/",
+        "status": "active",
+        "source": "Facility website (myisw.org)"
+      }
+    }
+  ]
+}
