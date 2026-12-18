@@ -57,6 +57,13 @@
       "count": 1
     },
     {
+      "code": "IN",
+      "name": "Indiana",
+      "geojson": "data/states/in.geojson",
+      "kml": "data/kml/in.kml",
+      "count": 1
+    },
+    {
       "code": "IA",
       "name": "Iowa",
       "geojson": "data/states/ia.geojson",

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Indiana (IN)</name>
+    <Placemark>
+      <name>Islamic Society of North America (ISNA) Mosque</name>
+      <description>ID: in-001 | 6555 S 750 E, Plainfield, IN 46168 | County: Hendricks</description>
+      <Point>
+        <coordinates>-86.38639,39.68778,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
