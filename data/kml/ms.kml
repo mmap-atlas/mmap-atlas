@@ -6,7 +6,28 @@
       <name>Islamic Center of Mississippi</name>
       <description>ID: ms-001 | 204 Herbert St, Starkville, MS 39759 | County: Oktibbeha</description>
       <Point>
-        <coordinates>-88.81806,33.45028,0</coordinates>
+        <coordinates>-88.79889,33.45556,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid Muhammad Islamic Complex</name>
+      <description>ID: ms-002 | 6100 Flora Dr, Jackson, MS 39206 | County: Hinds</description>
+      <Point>
+        <coordinates>-90.21111,32.39222,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Magnolia Islamic Center</name>
+      <description>ID: ms-003 | 1465 US Hwy 51, Madison, MS 39110 | County: Madison</description>
+      <Point>
+        <coordinates>-90.11944,32.47306,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center at Gulfport</name>
+      <description>ID: ms-004 | 4226 Central St, Gulfport, MS 39501 | County: Harrison</description>
+      <Point>
+        <coordinates>-89.11528,30.39167,0</coordinates>
       </Point>
     </Placemark>
   </Document>
