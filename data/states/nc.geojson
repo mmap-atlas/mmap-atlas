@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.67889,
+          35.79278
+        ]
+      },
+      "properties": {
+        "id": "nc-001",
+        "name": "Islamic Association of Raleigh (IAR)",
+        "address": "808 Atwater St",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27607",
+        "county": "Wake",
+        "lat": 35.79278,
+        "lon": -78.67889,
+        "phone": "919-834-9572",
+        "website": "https://raleighmasjid.org/",
+        "status": "active",
+        "source": "Facility website (raleighmasjid.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

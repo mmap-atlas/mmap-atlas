@@ -176,6 +176,13 @@
       "count": 1
     },
     {
+      "code": "NC",
+      "name": "North Carolina",
+      "geojson": "data/states/nc.geojson",
+      "kml": "data/kml/nc.kml",
+      "count": 1
+    },
+    {
       "code": "ND",
       "name": "North Dakota",
       "geojson": "data/states/nd.geojson",
@@ -238,7 +245,7 @@
       "kml": "data/kml/vt.kml",
       "count": 5
     },
-  {
+    {
       "code": "VA",
       "name": "Virginia",
       "geojson": "data/states/va.geojson",
