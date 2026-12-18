@@ -64,6 +64,13 @@
       "count": 2
     },
     {
+      "code": "NM",
+      "name": "New Mexico",
+      "geojson": "data/states/nm.geojson",
+      "kml": "data/kml/nm.kml",
+      "count": 1
+    },
+    {
       "code": "ND",
       "name": "North Dakota",
       "geojson": "data/states/nd.geojson",
