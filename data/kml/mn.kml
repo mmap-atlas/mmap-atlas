@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Minnesota (MN)</name>
+    <Placemark>
+      <name>Dar Al-Hijrah Mosque</name>
+      <description>ID: mn-001 | 504 Cedar Ave S, Minneapolis, MN 55454 | County: Hennepin</description>
+      <Point>
+        <coordinates>-93.24167,44.96917,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
