@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.14694,
+          40.06833
+        ]
+      },
+      "properties": {
+        "id": "oh-001",
+        "name": "Noor Islamic Cultural Center (NICC)",
+        "address": "5001 Wilcox Rd",
+        "city": "Dublin",
+        "state": "OH",
+        "zip": "43016",
+        "county": "Franklin",
+        "lat": 40.06833,
+        "lon": -83.14694,
+        "phone": "614-527-7777",
+        "website": "https://www.noorislamiccenter.org/",
+        "status": "active",
+        "source": "Facility website (noorislamiccenter.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
