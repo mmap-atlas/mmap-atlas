@@ -22,6 +22,13 @@
       "count": 1
     },
     {
+      "code": "CO",
+      "name": "Colorado",
+      "geojson": "data/states/co.geojson",
+      "kml": "data/kml/co.kml",
+      "count": 1
+    },
+    {
       "code": "CT",
       "name": "Connecticut",
       "geojson": "data/states/ct.geojson",
