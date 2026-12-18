@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.38639,
+          39.68778
+        ]
+      },
+      "properties": {
+        "id": "in-001",
+        "name": "Islamic Society of North America (ISNA) Mosque",
+        "address": "6555 S 750 E",
+        "city": "Plainfield",
+        "state": "IN",
+        "zip": "46168",
+        "county": "Hendricks",
+        "lat": 39.68778,
+        "lon": -86.38639,
+        "phone": "317-839-8157",
+        "website": "https://isna.net/",
+        "status": "active",
+        "source": "Facility website (isna.net); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
