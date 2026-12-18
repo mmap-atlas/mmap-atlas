@@ -106,6 +106,13 @@
       "count": 10
     },
     {
+      "code": "MA",
+      "name": "Massachusetts",
+      "geojson": "data/states/ma.geojson",
+      "kml": "data/kml/ma.kml",
+      "count": 1
+    },
+    {
       "code": "MN",
       "name": "Minnesota",
       "geojson": "data/states/mn.geojson",

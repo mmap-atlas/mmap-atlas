@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Massachusetts (MA)</name>
+    <Placemark>
+      <name>Islamic Society of Boston Cultural Center (ISBCC)</name>
+      <description>ID: ma-001 | 100 Malcolm X Blvd, Roxbury, MA 02120 | County: Suffolk</description>
+      <Point>
+        <coordinates>-71.09222,42.32861,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
