@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.22667,
+          42.34556
+        ]
+      },
+      "properties": {
+        "id": "mi-001",
+        "name": "Islamic Center of America",
+        "address": "19500 Ford Rd",
+        "city": "Dearborn",
+        "state": "MI",
+        "zip": "48128",
+        "county": "Wayne",
+        "lat": 42.34556,
+        "lon": -83.22667,
+        "phone": "313-593-0000",
+        "website": "https://www.icofa.com/",
+        "status": "active",
+        "source": "Facility website (icofa.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
