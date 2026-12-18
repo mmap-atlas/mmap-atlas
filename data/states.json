@@ -85,6 +85,13 @@
       "count": 1
     },
     {
+      "code": "NV",
+      "name": "Nevada",
+      "geojson": "data/states/nv.geojson",
+      "kml": "data/kml/nv.kml",
+      "count": 1
+    },
+    {
       "code": "NH",
       "name": "New Hampshire",
       "geojson": "data/states/nh.geojson",
