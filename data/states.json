@@ -215,7 +215,7 @@
       "name": "New Mexico",
       "geojson": "data/states/nm.geojson",
       "kml": "data/kml/nm.kml",
-      "count": 1
+      "count": 2
     },
     {
       "code": "NY",
