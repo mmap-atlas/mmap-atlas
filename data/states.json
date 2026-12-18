@@ -63,12 +63,13 @@
       "kml": "data/kml/ks.kml",
       "count": 1
     },
+    {
       "code": "KY",
       "name": "Kentucky",
       "geojson": "data/states/ky.geojson",
       "kml": "data/kml/ky.kml",
       "count": 1
-},
+    },
     {
       "code": "LA",
       "name": "Louisiana",
