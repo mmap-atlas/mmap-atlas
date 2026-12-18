@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -116.2575,
-          43.63194
+          -116.27123,
+          43.63345
         ]
       },
       "properties": {
@@ -18,12 +18,12 @@
         "state": "ID",
         "zip": "83704",
         "county": "Ada",
-        "lat": 43.63194,
-        "lon": -116.2575,
+        "lat": 43.63345,
+        "lon": -116.27123,
         "phone": "208-429-1866",
-        "website": "https://boisemuslims.org/",
+        "website": "https://boisemuslims.org",
         "status": "active",
-        "source": "Facility website (boisemuslims.org); IRS / immigrantmap.us"
+        "source": "Official site (boisemuslims.org); Cause IQ; awqaf.us"
       }
     }
   ]
