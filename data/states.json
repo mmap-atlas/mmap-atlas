@@ -99,6 +99,13 @@
       "count": 4
     },
     {
+      "code": "OK",
+      "name": "Oklahoma",
+      "geojson": "data/states/ok.geojson",
+      "kml": "data/kml/ok.kml",
+      "count": 1
+    },
+    {
       "code": "RI",
       "name": "Rhode Island",
       "geojson": "data/states/ri.geojson",

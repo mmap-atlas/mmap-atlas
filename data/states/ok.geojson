@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.57944,
+          35.50972
+        ]
+      },
+      "properties": {
+        "id": "ok-001",
+        "name": "Islamic Society of Greater Oklahoma City",
+        "address": "3815 N Saint Clair Ave",
+        "city": "Oklahoma City",
+        "state": "OK",
+        "zip": "73112",
+        "county": "Oklahoma",
+        "lat": 35.50972,
+        "lon": -97.57944,
+        "phone": "405-946-2116",
+        "website": "https://www.isgoc.com/",
+        "status": "active",
+        "source": "Facility website (isgoc.com); MOHID Masjid Portal (us.mohid.co); OpenStreetMap"
+      }
+    }
+  ]
+}
