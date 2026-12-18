@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Missouri (MO)</name>
+    <Placemark>
+      <name>Islamic Foundation of Greater St. Louis (Masjid Bilal)</name>
+      <description>ID: mo-001 | 517 Weidman Rd, Ballwin, MO 63011 | County: St. Louis</description>
+      <Point>
+        <coordinates>-90.48333,38.58917,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

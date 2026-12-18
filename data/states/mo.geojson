@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.48333,
+          38.58917
+        ]
+      },
+      "properties": {
+        "id": "mo-001",
+        "name": "Islamic Foundation of Greater St. Louis (Masjid Bilal)",
+        "address": "517 Weidman Rd",
+        "city": "Ballwin",
+        "state": "MO",
+        "zip": "63011",
+        "county": "St. Louis",
+        "lat": 38.58917,
+        "lon": -90.48333,
+        "phone": "636-394-4900",
+        "website": "https://www.islamfoundation.org/",
+        "status": "active",
+        "source": "Facility website (islamfoundation.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
