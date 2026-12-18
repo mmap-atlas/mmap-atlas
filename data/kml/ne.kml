@@ -9,5 +9,75 @@
         <coordinates>-96.02583,41.29167,0</coordinates>
       </Point>
     </Placemark>
+    <Placemark>
+      <name>Islamic Foundation of Lincoln (IFOL)</name>
+      <description>ID: ne-002 | 129 W Belmont Ave, Lincoln, NE 68521 | County: Lancaster</description>
+      <Point>
+        <coordinates>-96.71861,40.84056,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid Al-Huda Islamic Center</name>
+      <description>ID: ne-003 | 4735 NW Radial Hwy, Omaha, NE 68104 | County: Douglas</description>
+      <Point>
+        <coordinates>-95.98472,41.29417,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Afghan Islamic Community Center of Omaha (AICCO)</name>
+      <description>ID: ne-004 | 5135 Marshall Dr, Omaha, NE 68137 | County: Douglas</description>
+      <Point>
+        <coordinates>-96.0825,41.20639,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Shafie Islamic Center</name>
+      <description>ID: ne-005 | 209 S 25th St, Omaha, NE 68131 | County: Douglas</description>
+      <Point>
+        <coordinates>-95.94889,41.25861,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Al Taqwa Islamic Center (AIC)</name>
+      <description>ID: ne-006 | 3427 N 190th St #4, Elkhorn, NE 68022 | County: Douglas</description>
+      <Point>
+        <coordinates>-96.21222,41.28889,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Masjid An-Noor (Noor Academy)</name>
+      <description>ID: ne-007 | 19175 Edna St, Omaha, NE 68136 | County: Sarpy</description>
+      <Point>
+        <coordinates>-96.21556,41.19639,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Midtown Islamic Center</name>
+      <description>ID: ne-008 | 1006 NW Radial Hwy, Omaha, NE 68132 | County: Douglas</description>
+      <Point>
+        <coordinates>-95.97361,41.26944,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Aboutaleb Mosque</name>
+      <description>ID: ne-009 | 11722 W Dodge Rd, Omaha, NE 68154 | County: Douglas</description>
+      <Point>
+        <coordinates>-96.09806,41.25972,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sabah Foundation Masjid</name>
+      <description>ID: ne-010 | 1145 Furnas Ave, Lincoln, NE 68521 | County: Lancaster</description>
+      <Point>
+        <coordinates>-96.70528,40.84833,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Myanmar Islamic Center (MIC)</name>
+      <description>ID: ne-011 | 4510 N 64th St, Omaha, NE 68104 | County: Douglas</description>
+      <Point>
+        <coordinates>-96.01083,41.29889,0</coordinates>
+      </Point>
+    </Placemark>
   </Document>
 </kml>
