@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -81.70389,
-          38.36806
+          -81.70123,
+          38.36621
         ]
       },
       "properties": {
@@ -18,12 +18,187 @@
         "state": "WV",
         "zip": "25303",
         "county": "Kanawha",
-        "lat": 38.36806,
-        "lon": -81.70389,
-        "phone": "",
-        "website": "https://www.iawv.net/",
+        "lat": 38.36621,
+        "lon": -81.70123,
+        "phone": "304-744-1031",
+        "website": "https://iawv.net",
         "status": "active",
-        "source": "Facility website (iawv.net); IRS eo_wv.csv; mosquedirectoryusa.com"
+        "source": "Official site (iawv.net); IRS eo_wv.csv; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.18938,
+          37.76895
+        ]
+      },
+      "properties": {
+        "id": "wv-002",
+        "name": "Islamic Association of West Virginia - Beckley Chapter",
+        "address": "307 Stanford Rd",
+        "city": "Beckley",
+        "state": "WV",
+        "zip": "25801",
+        "county": "Raleigh",
+        "lat": 37.76895,
+        "lon": -81.18938,
+        "phone": "304-252-8863",
+        "website": "",
+        "status": "active",
+        "source": "Cause IQ; Awqaf America; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.24279,
+          39.29392
+        ]
+      },
+      "properties": {
+        "id": "wv-003",
+        "name": "Islamic Center of Bridgeport",
+        "address": "170 Thompson Dr Suite 105",
+        "city": "Bridgeport",
+        "state": "WV",
+        "zip": "26330",
+        "county": "Harrison",
+        "lat": 39.29392,
+        "lon": -80.24279,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Cause IQ; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.43168,
+          38.41925
+        ]
+      },
+      "properties": {
+        "id": "wv-004",
+        "name": "Muslim Association of Huntington",
+        "address": "944 20th St",
+        "city": "Huntington",
+        "state": "WV",
+        "zip": "25703",
+        "county": "Cabell",
+        "lat": 38.41925,
+        "lon": -82.43168,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "Cause IQ; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.96934,
+          39.64762
+        ]
+      },
+      "properties": {
+        "id": "wv-005",
+        "name": "Islamic Center of Morgantown",
+        "address": "441 Harding Ave",
+        "city": "Morgantown",
+        "state": "WV",
+        "zip": "26505",
+        "county": "Monongalia",
+        "lat": 39.64762,
+        "lon": -79.96934,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "mosquesusa.com; Masjidway; HalalGuide"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.10234,
+          37.36942
+        ]
+      },
+      "properties": {
+        "id": "wv-006",
+        "name": "Princeton Masjid",
+        "address": "247 Frontage Rd",
+        "city": "Princeton",
+        "state": "WV",
+        "zip": "24740",
+        "county": "Mercer",
+        "lat": 37.36942,
+        "lon": -81.10234,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.69265,
+          40.07549
+        ]
+      },
+      "properties": {
+        "id": "wv-007",
+        "name": "Islamic Center of Wheeling",
+        "address": "260 Bethany Pike",
+        "city": "Wheeling",
+        "state": "WV",
+        "zip": "26003",
+        "county": "Ohio",
+        "lat": 40.07549,
+        "lon": -80.69265,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.96754,
+          39.45342
+        ]
+      },
+      "properties": {
+        "id": "wv-008",
+        "name": "Islamic Society of Martinsburg",
+        "address": "312 Wilson St",
+        "city": "Martinsburg",
+        "state": "WV",
+        "zip": "25401",
+        "county": "Berkeley",
+        "lat": 39.45342,
+        "lon": -77.96754,
+        "phone": "304-884-9224",
+        "website": "https://islamicsocietyofmartinsburg.org",
+        "status": "active",
+        "source": "Cause IQ; GTA Masjids / OSM; The Masjid App"
       }
     }
   ]
