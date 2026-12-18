@@ -8,6 +8,13 @@
       "count": 2
     },
     {
+      "code": "AR",
+      "name": "Arkansas",
+      "geojson": "data/states/ar.geojson",
+      "kml": "data/kml/ar.kml",
+      "count": 1
+    },
+    {
       "code": "DE",
       "name": "Delaware",
       "geojson": "data/states/de.geojson",
