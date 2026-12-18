@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.40278,
+          33.78667
+        ]
+      },
+      "properties": {
+        "id": "ga-001",
+        "name": "Al-Farooq Masjid of Atlanta",
+        "address": "442 14th St NW",
+        "city": "Atlanta",
+        "state": "GA",
+        "zip": "30318",
+        "county": "Fulton",
+        "lat": 33.78667,
+        "lon": -84.40278,
+        "phone": "404-874-7521",
+        "website": "https://alfarooqmasjid.org/",
+        "status": "active",
+        "source": "Facility website (alfarooqmasjid.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
