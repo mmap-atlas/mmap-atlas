@@ -43,6 +43,13 @@
       "count": 10
     },
     {
+      "code": "MS",
+      "name": "Mississippi",
+      "geojson": "data/states/ms.geojson",
+      "kml": "data/kml/ms.kml",
+      "count": 1
+    },
+    {
       "code": "MT",
       "name": "Montana",
       "geojson": "data/states/mt.geojson",
