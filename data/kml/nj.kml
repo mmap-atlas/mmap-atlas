@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — New Jersey (NJ)</name>
+    <Placemark>
+      <name>Islamic Center of Passaic County (ICPC)</name>
+      <description>ID: nj-001 | 152 Derrom Ave, Paterson, NJ 07504 | County: Passaic</description>
+      <Point>
+        <coordinates>-74.16278,40.89389,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

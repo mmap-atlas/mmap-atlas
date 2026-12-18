@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.16278,
+          40.89389
+        ]
+      },
+      "properties": {
+        "id": "nj-001",
+        "name": "Islamic Center of Passaic County (ICPC)",
+        "address": "152 Derrom Ave",
+        "city": "Paterson",
+        "state": "NJ",
+        "zip": "07504",
+        "county": "Passaic",
+        "lat": 40.89389,
+        "lon": -74.16278,
+        "phone": "973-278-7070",
+        "website": "https://www.icpcnj.org/",
+        "status": "active",
+        "source": "Facility website (icpcnj.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
