@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Kentucky (KY)</name>
+    <Placemark>
+      <name>Islamic Center of Louisville (Masjid Al-Nur)</name>
+      <description>ID: ky-001 | 4007 River Rd, Louisville, KY 40207 | County: Jefferson</description>
+      <Point>
+        <coordinates>-85.60336,38.24844,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
