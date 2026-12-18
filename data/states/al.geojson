@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.81781,
+          33.42843
+        ]
+      },
+      "properties": {
+        "id": "al-001",
+        "name": "Birmingham Islamic Society (Masjid Al-Jannah)",
+        "address": "2524 Hackberry Ln",
+        "city": "Hoover",
+        "state": "AL",
+        "zip": "35226",
+        "county": "Jefferson",
+        "lat": 33.42843,
+        "lon": -86.81781,
+        "phone": "205-879-4247",
+        "website": "https://www.bisweb.org/",
+        "status": "active",
+        "source": "Facility website (bisweb.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
