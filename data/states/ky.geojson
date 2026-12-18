@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.60336,
+          38.24844
+        ]
+      },
+      "properties": {
+        "id": "ky-001",
+        "name": "Islamic Center of Louisville (Masjid Al-Nur)",
+        "address": "4007 River Rd",
+        "city": "Louisville",
+        "state": "KY",
+        "zip": "40207",
+        "county": "Jefferson",
+        "lat": 38.24844,
+        "lon": -85.60336,
+        "phone": "502-423-1988",
+        "website": "https://www.iclou.org/",
+        "status": "active",
+        "source": "Facility website (iclou.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
