@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Texas (TX)</name>
+    <Placemark>
+      <name>Islamic Association of North Texas (IANT)</name>
+      <description>ID: tx-001 | 840 Abrams Rd, Richardson, TX 75081 | County: Dallas</description>
+      <Point>
+        <coordinates>-96.71667,32.94889,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
