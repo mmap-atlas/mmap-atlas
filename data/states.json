@@ -15,6 +15,13 @@
       "count": 1
     },
     {
+      "code": "CT",
+      "name": "Connecticut",
+      "geojson": "data/states/ct.geojson",
+      "kml": "data/kml/ct.kml",
+      "count": 1
+    },
+    {
       "code": "DE",
       "name": "Delaware",
       "geojson": "data/states/de.geojson",
