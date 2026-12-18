@@ -195,7 +195,7 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button:hover:not(.active) { background: #f3f4f6; }
     .style-switcher button.active { background: var(--primary); color: #fff; }
-    #toggle-3d-btn { border-left: 2px solid var(--border-strong); }
+    #toggle-3d-btn { border-left: none; }
 
     /* Unified MapLibre Control Stack Styling */
     .maplibregl-ctrl-top-left {
@@ -700,7 +700,7 @@
           <button type="button" data-style="liberty">Liberty</button>
           <button type="button" data-style="dark">Dark</button>
           <button type="button" data-style="satellite">Satellite</button>
-          <button type="button" id="toggle-3d-btn" title="Toggle 3D terrain">3D</button>
+          <button type="button" id="toggle-3d-btn" title="Toggle 3D terrain and buildings">3D</button>
         </div>
 
         <!-- 3.2 & 3.3 Layer & Overlay Manager -->
@@ -857,8 +857,12 @@
       function applyTerrainState() {
         if (!terrainEnabled) {
           map.setTerrain(null);
+          if (map.getLayer("3d-buildings")) {
+            map.removeLayer("3d-buildings");
+          }
           return;
         }
+        // 1. Elevation mesh (hills, mountains, valleys)
         if (!map.getSource("maptiler-terrain")) {
           map.addSource("maptiler-terrain", {
             type: "raster-dem",
@@ -868,6 +872,41 @@
           });
         }
         map.setTerrain({ source: "maptiler-terrain", exaggeration: 1.5 });
+
+        // 2. 3D Extruded Buildings (OpenFreeMap openmaptiles vector source)
+        if (!map.getSource("openfreemap-buildings")) {
+          map.addSource("openfreemap-buildings", {
+            type: "vector",
+            url: "https://tiles.openfreemap.org/planet"
+          });
+        }
+        if (!map.getLayer("3d-buildings")) {
+          const beforeId = map.getLayer("clusters")
+            ? "clusters"
+            : (map.getLayer("unclustered-point") ? "unclustered-point" : undefined);
+          map.addLayer(
+            {
+              id: "3d-buildings",
+              source: "openfreemap-buildings",
+              "source-layer": "building",
+              type: "fill-extrusion",
+              minzoom: 14,
+              paint: {
+                "fill-extrusion-color": currentStyleKey === "dark" ? "#4b5563" : "#d1d5db",
+                "fill-extrusion-height": [
+                  "interpolate", ["linear"], ["zoom"],
+                  14, 0,
+                  14.5, ["coalesce", ["get", "render_height"], 10]
+                ],
+                "fill-extrusion-base": [
+                  "coalesce", ["get", "render_min_height"], 0
+                ],
+                "fill-extrusion-opacity": currentStyleKey === "satellite" ? 0.65 : 0.85
+              }
+            },
+            beforeId
+          );
+        }
       }
 
       toggle3dBtn.addEventListener("click", () => {
