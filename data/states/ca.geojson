@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.29389,
+          34.06472
+        ]
+      },
+      "properties": {
+        "id": "ca-001",
+        "name": "Islamic Center of Southern California",
+        "address": "434 S Vermont Ave",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zip": "90020",
+        "county": "Los Angeles",
+        "lat": 34.06472,
+        "lon": -118.29389,
+        "phone": "213-382-9200",
+        "website": "https://www.icsc.org/",
+        "status": "active",
+        "source": "Facility website (icsc.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

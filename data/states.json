@@ -29,6 +29,13 @@
       "count": 1
     },
     {
+      "code": "CA",
+      "name": "California",
+      "geojson": "data/states/ca.geojson",
+      "kml": "data/kml/ca.kml",
+      "count": 1
+    },
+    {
       "code": "CO",
       "name": "Colorado",
       "geojson": "data/states/co.geojson",

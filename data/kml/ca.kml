@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — California (CA)</name>
+    <Placemark>
+      <name>Islamic Center of Southern California</name>
+      <description>ID: ca-001 | 434 S Vermont Ave, Los Angeles, CA 90020 | County: Los Angeles</description>
+      <Point>
+        <coordinates>-118.29389,34.06472,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
