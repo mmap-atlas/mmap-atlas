@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.97361,
+          42.96139
+        ]
+      },
+      "properties": {
+        "id": "wi-001",
+        "name": "Islamic Society of Milwaukee",
+        "address": "4707 S 13th St",
+        "city": "Milwaukee",
+        "state": "WI",
+        "zip": "53221",
+        "county": "Milwaukee",
+        "lat": 42.96139,
+        "lon": -87.97361,
+        "phone": "414-282-1812",
+        "website": "https://www.ismwm.org/",
+        "status": "active",
+        "source": "Facility website (ismwm.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
