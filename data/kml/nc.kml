@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — North Carolina (NC)</name>
+    <Placemark>
+      <name>Islamic Association of Raleigh (IAR)</name>
+      <description>ID: nc-001 | 808 Atwater St, Raleigh, NC 27607 | County: Wake</description>
+      <Point>
+        <coordinates>-78.67889,35.79278,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
