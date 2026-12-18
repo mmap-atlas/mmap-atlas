@@ -309,6 +309,13 @@
       "count": 1
     },
     {
+      "code": "DC",
+      "name": "Washington DC",
+      "geojson": "data/states/dc.geojson",
+      "kml": "data/kml/dc.kml",
+      "count": 1
+    },
+    {
       "code": "WV",
       "name": "West Virginia",
       "geojson": "data/states/wv.geojson",
