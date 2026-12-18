@@ -195,6 +195,7 @@
     .style-switcher button:last-child { border-right: none; }
     .style-switcher button:hover:not(.active) { background: #f3f4f6; }
     .style-switcher button.active { background: var(--primary); color: #fff; }
+    #toggle-3d-btn { border-left: 2px solid var(--border-strong); }
 
     /* Unified MapLibre Control Stack Styling */
     .maplibregl-ctrl-top-left {
@@ -238,7 +239,7 @@
       stroke-linejoin: round;
     }
     .maplibregl-ctrl-share.copied { color: #0a7a2f !important; background: #e8f5e9 !important; }
-  .maplibregl-ctrl-measure.active,
+    .maplibregl-ctrl-measure.active,
     .maplibregl-ctrl-boxselect.active,
     .maplibregl-ctrl-layers.active,
     .maplibregl-ctrl-contextzoom.active {
@@ -699,6 +700,7 @@
           <button type="button" data-style="liberty">Liberty</button>
           <button type="button" data-style="dark">Dark</button>
           <button type="button" data-style="satellite">Satellite</button>
+          <button type="button" id="toggle-3d-btn" title="Toggle 3D terrain">3D</button>
         </div>
 
         <!-- 3.2 & 3.3 Layer & Overlay Manager -->
@@ -806,12 +808,12 @@
         expandMinimap: `<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`
       };
 
-      // 3.1 Basemap styles (all free OpenFreeMap vector styles, zero API keys)
+      // 3.1 Basemap styles (all free OpenFreeMap vector styles + MapTiler hybrid-v4)
       const STYLES = {
         positron: "https://tiles.openfreemap.org/styles/positron",
         bright: "https://tiles.openfreemap.org/styles/bright",
         liberty: "https://tiles.openfreemap.org/styles/liberty",
-       dark: "https://tiles.openfreemap.org/styles/dark",
+        dark: "https://tiles.openfreemap.org/styles/dark",
         satellite: "https://api.maptiler.com/maps/hybrid-v4/style.json?key=x0QFJPyfqOurLYaaqwse"
       };
 
@@ -848,7 +850,37 @@
       const exportGeojsonBtn = document.getElementById("export-geojson-btn");
       const exportKmlBtn = document.getElementById("export-kml-btn");
       const exportCsvBtn = document.getElementById("export-csv-btn");
-      const styleButtons = document.querySelectorAll("#style-switcher button");
+      const styleButtons = document.querySelectorAll("#style-switcher button[data-style]");
+      const toggle3dBtn = document.getElementById("toggle-3d-btn");
+      let terrainEnabled = false;
+
+      function applyTerrainState() {
+        if (!terrainEnabled) {
+          map.setTerrain(null);
+          return;
+        }
+        if (!map.getSource("maptiler-terrain")) {
+          map.addSource("maptiler-terrain", {
+            type: "raster-dem",
+            url: "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key=x0QFJPyfqOurLYaaqwse",
+            tileSize: 512,
+            maxzoom: 14
+          });
+        }
+        map.setTerrain({ source: "maptiler-terrain", exaggeration: 1.5 });
+      }
+
+      toggle3dBtn.addEventListener("click", () => {
+        terrainEnabled = !terrainEnabled;
+        toggle3dBtn.classList.toggle("active", terrainEnabled);
+        applyTerrainState();
+        if (terrainEnabled) {
+          map.easeTo({ pitch: 60, duration: 600 });
+        } else {
+          map.easeTo({ pitch: 0, duration: 600 });
+        }
+      });
+
       const shareToast = document.getElementById("share-toast");
       const minimapWrapper = document.getElementById("minimap-wrapper");
       const minimapToggle = document.getElementById("minimap-toggle");
@@ -968,7 +1000,7 @@
         window.history.replaceState(null, "", buildShareUrl());
       }
 
-   // Standard + / - zoom & compass controls
+      // Standard + / - zoom & compass controls
       map.addControl(new maplibregl.NavigationControl(), "top-left");
 
       // Context Zoom (magnifying glass tool: click to toggle, then click map to zoom in)
@@ -997,7 +1029,7 @@
           contextZoomBtnEl = btn;
           btn.addEventListener("click", () => {
             if (measureMode) setMeasureMode(false);
-if (boxSelectMode) setBoxSelectMode(false);
+            if (boxSelectMode) setBoxSelectMode(false);
             if (contextZoomMode) setContextZoomMode(false);
             setContextZoomMode(!contextZoomMode);
           });
@@ -1015,6 +1047,7 @@ if (boxSelectMode) setBoxSelectMode(false);
           zoom: Math.min(map.getZoom() + 2, 18)
         });
       });
+
       // Back / Forward View History Control
       const viewHistory = [];
       let historyIndex = -1;
@@ -1100,7 +1133,7 @@ if (boxSelectMode) setBoxSelectMode(false);
 
       // 1.1 Reset View / Home Button
       class HomeControl {
-      onAdd() {
+        onAdd() {
           this._container = document.createElement("div");
           this._container.className = "maplibregl-ctrl maplibregl-ctrl-group";
           const btn = document.createElement("button");
@@ -1873,7 +1906,7 @@ if (boxSelectMode) setBoxSelectMode(false);
         if (layerEventsBound) return;
         layerEventsBound = true;
 
-     map.on("click", "clusters", (e) => {
+        map.on("click", "clusters", (e) => {
           if (measureMode || boxSelectMode || contextZoomMode || !clusteringEnabled) return;
           const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
           if (!features.length) return;
@@ -1958,7 +1991,7 @@ if (boxSelectMode) setBoxSelectMode(false);
               "circle-stroke-color": "#ffffff"
             }
           });
-     updateMeasureLayers();
+          updateMeasureLayers();
         }
 
         // U.S. State Boundaries (visible when zoomed out, fades out when zoomed in)
@@ -1968,7 +2001,7 @@ if (boxSelectMode) setBoxSelectMode(false);
             data: "https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json"
           });
 
-map.addLayer({
+          map.addLayer({
             id: "us-states-outline",
             type: "line",
             source: "us-states-boundaries",
@@ -1992,6 +2025,7 @@ map.addLayer({
 
         rebuildLocationSourceAndLayers();
         bindLayerInteractions();
+        applyTerrainState();
       }
 
       map.on("load", () => {
@@ -2266,4 +2300,3 @@ map.addLayer({
   </script>
 </body>
 </html>
-```[cite: 5]
