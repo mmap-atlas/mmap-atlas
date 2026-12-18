@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.14944,
+          36.18528
+        ]
+      },
+      "properties": {
+        "id": "nv-001",
+        "name": "Masjid As-Sabur",
+        "address": "711 Morgan Ave",
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89106",
+        "county": "Clark",
+        "lat": 36.18528,
+        "lon": -115.14944,
+        "phone": "702-647-2500",
+        "website": "https://www.masjidassaburlv.com/",
+        "status": "active",
+        "source": "Facility website (masjidassaburlv.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

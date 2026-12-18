@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Nevada (NV)</name>
+    <Placemark>
+      <name>Masjid As-Sabur</name>
+      <description>ID: nv-001 | 711 Morgan Ave, Las Vegas, NV 89106 | County: Clark</description>
+      <Point>
+        <coordinates>-115.14944,36.18528,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
