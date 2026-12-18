@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Washington DC (DC)</name>
+    <Placemark>
+      <name>Islamic Center of Washington, D.C.</name>
+      <description>ID: dc-001 | 2551 Massachusetts Ave NW, Washington, DC 20008 | County: District of Columbia</description>
+      <Point>
+        <coordinates>-77.05583,38.91639,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
