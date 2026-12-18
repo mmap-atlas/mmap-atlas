@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Oklahoma (OK)</name>
+    <Placemark>
+      <name>Islamic Society of Greater Oklahoma City</name>
+      <description>ID: ok-001 | 3815 N Saint Clair Ave, Oklahoma City, OK 73112 | County: Oklahoma</description>
+      <Point>
+        <coordinates>-97.57944,35.50972,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
