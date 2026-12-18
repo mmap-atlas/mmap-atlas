@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.80167,
+          41.72444
+        ]
+      },
+      "properties": {
+        "id": "il-001",
+        "name": "Mosque Foundation",
+        "address": "7360 W 93rd St",
+        "city": "Bridgeview",
+        "state": "IL",
+        "zip": "60455",
+        "county": "Cook",
+        "lat": 41.72444,
+        "lon": -87.80167,
+        "phone": "708-430-5666",
+        "website": "https://mosquefoundation.org/",
+        "status": "active",
+        "source": "Facility website (mosquefoundation.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

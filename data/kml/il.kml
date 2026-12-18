@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Illinois (IL)</name>
+    <Placemark>
+      <name>Mosque Foundation</name>
+      <description>ID: il-001 | 7360 W 93rd St, Bridgeview, IL 60455 | County: Cook</description>
+      <Point>
+        <coordinates>-87.80167,41.72444,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

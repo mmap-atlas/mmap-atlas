@@ -71,6 +71,13 @@
       "count": 1
     },
     {
+      "code": "IL",
+      "name": "Illinois",
+      "geojson": "data/states/il.geojson",
+      "kml": "data/kml/il.kml",
+      "count": 1
+    },
+    {
       "code": "IN",
       "name": "Indiana",
       "geojson": "data/states/in.geojson",
