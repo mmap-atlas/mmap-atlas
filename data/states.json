@@ -113,6 +113,13 @@
       "count": 4
     },
     {
+      "code": "UT",
+      "name": "Utah",
+      "geojson": "data/states/ut.geojson",
+      "kml": "data/kml/ut.kml",
+      "count": 1
+    },
+    {
       "code": "VT",
       "name": "Vermont",
       "geojson": "data/states/vt.geojson",

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Utah (UT)</name>
+    <Placemark>
+      <name>Utah Islamic Center (UIC)</name>
+      <description>ID: ut-001 | 9000 S 225 W, Sandy, UT 84070 | County: Salt Lake</description>
+      <Point>
+        <coordinates>-111.89778,40.58778,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

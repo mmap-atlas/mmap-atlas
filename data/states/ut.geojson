@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.89778,
+          40.58778
+        ]
+      },
+      "properties": {
+        "id": "ut-001",
+        "name": "Utah Islamic Center (UIC)",
+        "address": "9000 S 225 W",
+        "city": "Sandy",
+        "state": "UT",
+        "zip": "84070",
+        "county": "Salt Lake",
+        "lat": 40.58778,
+        "lon": -111.89778,
+        "phone": "801-306-6340",
+        "website": "https://utislamiccenter.org/",
+        "status": "active",
+        "source": "Facility website (utislamiccenter.org); Muslim Guide (muslimguide.com); OpenStreetMap"
+      }
+    }
+  ]
+}
