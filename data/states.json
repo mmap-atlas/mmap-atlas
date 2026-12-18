@@ -99,6 +99,13 @@
       "count": 1
     },
     {
+      "code": "MO",
+      "name": "Missouri",
+      "geojson": "data/states/mo.geojson",
+      "kml": "data/kml/mo.kml",
+      "count": 1
+    },
+    {
       "code": "MT",
       "name": "Montana",
       "geojson": "data/states/mt.geojson",
