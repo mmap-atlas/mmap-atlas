@@ -50,6 +50,13 @@
       "count": 6
     },
     {
+      "code": "FL",
+      "name": "Florida",
+      "geojson": "data/states/fl.geojson",
+      "kml": "data/kml/fl.kml",
+      "count": 1
+    },
+    {
       "code": "GA",
       "name": "Georgia",
       "geojson": "data/states/ga.geojson",

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Florida (FL)</name>
+    <Placemark>
+      <name>Islamic Center of Central Florida</name>
+      <description>ID: fl-001 | 1005 N Goldenrod Rd, Orlando, FL 32807 | County: Orange</description>
+      <Point>
+        <coordinates>-81.32667,28.57861,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
