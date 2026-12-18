@@ -92,6 +92,13 @@
       "count": 10
     },
     {
+      "code": "MN",
+      "name": "Minnesota",
+      "geojson": "data/states/mn.geojson",
+      "kml": "data/kml/mn.kml",
+      "count": 1
+    },
+    {
       "code": "MS",
       "name": "Mississippi",
       "geojson": "data/states/ms.geojson",

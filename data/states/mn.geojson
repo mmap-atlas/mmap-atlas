@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.24167,
+          44.96917
+        ]
+      },
+      "properties": {
+        "id": "mn-001",
+        "name": "Dar Al-Hijrah Mosque",
+        "address": "504 Cedar Ave S",
+        "city": "Minneapolis",
+        "state": "MN",
+        "zip": "55454",
+        "county": "Hennepin",
+        "lat": 44.96917,
+        "lon": -93.24167,
+        "phone": "612-339-9941",
+        "website": "https://www.daralhijrah.org/",
+        "status": "active",
+        "source": "Facility website (daralhijrah.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
