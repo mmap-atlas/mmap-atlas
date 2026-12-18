@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.70241,
+          41.60831
+        ]
+      },
+      "properties": {
+        "id": "ia-001",
+        "name": "Islamic Center of Des Moines",
+        "address": "6201 Franklin Ave",
+        "city": "Des Moines",
+        "state": "IA",
+        "zip": "50322",
+        "county": "Polk",
+        "lat": 41.60831,
+        "lon": -93.70241,
+        "phone": "515-255-0212",
+        "website": "https://www.islamiccenterdm.com/",
+        "status": "active",
+        "source": "Facility website (islamiccenterdm.com); The Masjid App (themasjidapp.org); OpenStreetMap"
+      }
+    }
+  ]
+}
