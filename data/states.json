@@ -8,13 +8,20 @@
       "count": 2
     },
     {
+      "code": "AR",
+      "name": "Arkansas",
+      "geojson": "data/states/ar.geojson",
+      "kml": "data/kml/ar.kml",
+      "count": 1
+    },
+    {
       "code": "DE",
       "name": "Delaware",
       "geojson": "data/states/de.geojson",
       "kml": "data/kml/de.kml",
       "count": 6
     },
-   {
+    {
       "code": "HI",
       "name": "Hawaii",
       "geojson": "data/states/hi.geojson",
@@ -22,17 +29,17 @@
       "count": 1
     },
     {
-      "code": "ME",
-      "name": "Maine",
-      "geojson": "data/states/me.geojson",
-      "kml": "data/kml/me.kml",
-      "count": 1
-    },
-    {
       "code": "ID",
       "name": "Idaho",
       "geojson": "data/states/id.geojson",
       "kml": "data/kml/id.kml",
+      "count": 1
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "geojson": "data/states/me.geojson",
+      "kml": "data/kml/me.kml",
       "count": 1
     },
     {
