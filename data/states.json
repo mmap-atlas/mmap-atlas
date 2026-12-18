@@ -211,6 +211,13 @@
       "count": 1
     },
     {
+      "code": "WI",
+      "name": "Wisconsin",
+      "geojson": "data/states/wi.geojson",
+      "kml": "data/kml/wi.kml",
+      "count": 1
+    },
+    {
       "code": "WY",
       "name": "Wyoming",
       "geojson": "data/states/wy.geojson",

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Wisconsin (WI)</name>
+    <Placemark>
+      <name>Islamic Society of Milwaukee</name>
+      <description>ID: wi-001 | 4707 S 13th St, Milwaukee, WI 53221 | County: Milwaukee</description>
+      <Point>
+        <coordinates>-87.97361,42.96139,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
