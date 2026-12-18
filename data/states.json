@@ -204,6 +204,13 @@
       "count": 1
     },
     {
+      "code": "NY",
+      "name": "New York",
+      "geojson": "data/states/ny.geojson",
+      "kml": "data/kml/ny.kml",
+      "count": 1
+    },
+    {
       "code": "NC",
       "name": "North Carolina",
       "geojson": "data/states/nc.geojson",

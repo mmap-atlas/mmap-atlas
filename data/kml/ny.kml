@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — New York (NY)</name>
+    <Placemark>
+      <name>Islamic Cultural Center of New York</name>
+      <description>ID: ny-001 | 1711 3rd Ave, New York, NY 10029 | County: New York</description>
+      <Point>
+        <coordinates>-73.94917,40.78528,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.94917,
+          40.78528
+        ]
+      },
+      "properties": {
+        "id": "ny-001",
+        "name": "Islamic Cultural Center of New York",
+        "address": "1711 3rd Ave",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10029",
+        "county": "New York",
+        "lat": 40.78528,
+        "lon": -73.94917,
+        "phone": "212-722-5234",
+        "website": "https://www.icc-ny.us/",
+        "status": "active",
+        "source": "Facility website (icc-ny.us); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
