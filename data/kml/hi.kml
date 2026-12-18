@@ -6,7 +6,21 @@
       <name>Muslim Association of Hawaii</name>
       <description>ID: hi-001 | 1935 Aleo Pl, Honolulu, HI 96822 | County: Honolulu</description>
       <Point>
-        <coordinates>-157.82417,21.29667,0</coordinates>
+        <coordinates>-157.82665,21.30056,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Honolulu Mosque Community Center (Ahmadiyya Muslim Community)</name>
+      <description>ID: hi-002 | 650 Kohou St Ste 1B, Honolulu, HI 96817 | County: Honolulu</description>
+      <Point>
+        <coordinates>-157.87129,21.32044,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Maui Islamic Center</name>
+      <description>ID: hi-003 | 170 Kaahumanu Ave, Kahului, HI 96732 | County: Maui</description>
+      <Point>
+        <coordinates>-156.47295,20.88934,0</coordinates>
       </Point>
     </Placemark>
   </Document>

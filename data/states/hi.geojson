@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -157.82417,
-          21.29667
+          -157.82665,
+          21.30056
         ]
       },
       "properties": {
@@ -18,12 +18,62 @@
         "state": "HI",
         "zip": "96822",
         "county": "Honolulu",
-        "lat": 21.29667,
-        "lon": -157.82417,
+        "lat": 21.30056,
+        "lon": -157.82665,
         "phone": "808-947-6263",
-        "website": "https://www.hawaiimasjid.com/",
+        "website": "https://hawaiimasjid.com",
         "status": "active",
-        "source": "Facility website (hawaiimasjid.com); mosquedirectoryusa.com"
+        "source": "Official site (hawaiimasjid.com); Google Maps; mosquesusa.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -157.87129,
+          21.32044
+        ]
+      },
+      "properties": {
+        "id": "hi-002",
+        "name": "Honolulu Mosque Community Center (Ahmadiyya Muslim Community)",
+        "address": "650 Kohou St Ste 1B",
+        "city": "Honolulu",
+        "state": "HI",
+        "zip": "96817",
+        "county": "Honolulu",
+        "lat": 21.32044,
+        "lon": -157.87129,
+        "phone": "808-367-0192",
+        "website": "https://www.ahmadiyya.us/mosques/honolulu-mosque-community-center-honolulu/",
+        "status": "active",
+        "source": "Official site (ahmadiyya.us); Google Maps"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -156.47295,
+          20.88934
+        ]
+      },
+      "properties": {
+        "id": "hi-003",
+        "name": "Maui Islamic Center",
+        "address": "170 Kaahumanu Ave",
+        "city": "Kahului",
+        "state": "HI",
+        "zip": "96732",
+        "county": "Maui",
+        "lat": 20.88934,
+        "lon": -156.47295,
+        "phone": "",
+        "website": "",
+        "status": "active",
+        "source": "mosquesusa.com"
       }
     }
   ]
