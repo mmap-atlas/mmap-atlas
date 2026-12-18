@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.71667,
+          32.94889
+        ]
+      },
+      "properties": {
+        "id": "tx-001",
+        "name": "Islamic Association of North Texas (IANT)",
+        "address": "840 Abrams Rd",
+        "city": "Richardson",
+        "state": "TX",
+        "zip": "75081",
+        "county": "Dallas",
+        "lat": 32.94889,
+        "lon": -96.71667,
+        "phone": "972-231-5698",
+        "website": "https://www.iant.com/",
+        "status": "active",
+        "source": "Facility website (iant.com); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

@@ -281,6 +281,13 @@
       "count": 1
     },
     {
+      "code": "TX",
+      "name": "Texas",
+      "geojson": "data/states/tx.geojson",
+      "kml": "data/kml/tx.kml",
+      "count": 1
+    },
+    {
       "code": "UT",
       "name": "Utah",
       "geojson": "data/states/ut.geojson",
