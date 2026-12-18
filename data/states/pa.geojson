@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.95694,
+          40.44944
+        ]
+      },
+      "properties": {
+        "id": "pa-001",
+        "name": "Islamic Center of Pittsburgh",
+        "address": "4100 Bigelow Blvd",
+        "city": "Pittsburgh",
+        "state": "PA",
+        "zip": "15213",
+        "county": "Allegheny",
+        "lat": 40.44944,
+        "lon": -79.95694,
+        "phone": "412-682-5555",
+        "website": "https://www.icp-pgh.org/",
+        "status": "active",
+        "source": "Facility website (icp-pgh.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}
