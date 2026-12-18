@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.85694,
+          39.70194
+        ]
+      },
+      "properties": {
+        "id": "co-001",
+        "name": "Colorado Muslim Society (Masjid Abu Bakr)",
+        "address": "2071 S Parker Rd",
+        "city": "Denver",
+        "state": "CO",
+        "zip": "80231",
+        "county": "Arapahoe",
+        "lat": 39.70194,
+        "lon": -104.85694,
+        "phone": "303-696-9800",
+        "website": "https://www.coloradomuslims.org/",
+        "status": "active",
+        "source": "Facility website (coloradomuslims.org); OpenStreetMap; public directory"
+      }
+    }
+  ]
+}

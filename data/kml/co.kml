@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>MMAP Atlas — Colorado (CO)</name>
+    <Placemark>
+      <name>Colorado Muslim Society (Masjid Abu Bakr)</name>
+      <description>ID: co-001 | 2071 S Parker Rd, Denver, CO 80231 | County: Arapahoe</description>
+      <Point>
+        <coordinates>-104.85694,39.70194,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
