@@ -6,7 +6,56 @@
       <name>Islamic Association of West Virginia</name>
       <description>ID: wv-001 | 1 Valley Dr, South Charleston, WV 25303 | County: Kanawha</description>
       <Point>
-        <coordinates>-81.70389,38.36806,0</coordinates>
+        <coordinates>-81.70123,38.36621,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Association of West Virginia - Beckley Chapter</name>
+      <description>ID: wv-002 | 307 Stanford Rd, Beckley, WV 25801 | County: Raleigh</description>
+      <Point>
+        <coordinates>-81.18938,37.76895,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Bridgeport</name>
+      <description>ID: wv-003 | 170 Thompson Dr Suite 105, Bridgeport, WV 26330 | County: Harrison</description>
+      <Point>
+        <coordinates>-80.24279,39.29392,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muslim Association of Huntington</name>
+      <description>ID: wv-004 | 944 20th St, Huntington, WV 25703 | County: Cabell</description>
+      <Point>
+        <coordinates>-82.43168,38.41925,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Morgantown</name>
+      <description>ID: wv-005 | 441 Harding Ave, Morgantown, WV 26505 | County: Monongalia</description>
+      <Point>
+        <coordinates>-79.96934,39.64762,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Princeton Masjid</name>
+      <description>ID: wv-006 | 247 Frontage Rd, Princeton, WV 24740 | County: Mercer</description>
+      <Point>
+        <coordinates>-81.10234,37.36942,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Center of Wheeling</name>
+      <description>ID: wv-007 | 260 Bethany Pike, Wheeling, WV 26003 | County: Ohio</description>
+      <Point>
+        <coordinates>-80.69265,40.07549,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Islamic Society of Martinsburg</name>
+      <description>ID: wv-008 | 312 Wilson St, Martinsburg, WV 25401 | County: Berkeley</description>
+      <Point>
+        <coordinates>-77.96754,39.45342,0</coordinates>
       </Point>
     </Placemark>
   </Document>

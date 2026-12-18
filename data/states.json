@@ -341,7 +341,7 @@
       "name": "West Virginia",
       "geojson": "data/states/wv.geojson",
       "kml": "data/kml/wv.kml",
-      "count": 1
+      "count": 8
     },
     {
       "code": "WI",
