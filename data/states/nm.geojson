@@ -12,7 +12,7 @@
       },
       "properties": {
         "id": "nm-001",
-        "name": "Islamic Center of New Mexico",
+        "name": "Islamic Center of New Mexico (ICNM)",
         "address": "1100 Yale Blvd SE",
         "city": "Albuquerque",
         "state": "NM",
@@ -24,6 +24,31 @@
         "website": "https://www.icnmabq.org/",
         "status": "active",
         "source": "Facility website (icnmabq.org); OpenStreetMap; public directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.54444,
+          35.10917
+        ]
+      },
+      "properties": {
+        "id": "nm-002",
+        "name": "Albuquerque Islamic Center",
+        "address": "8900 Menaul Blvd NE",
+        "city": "Albuquerque",
+        "state": "NM",
+        "zip": "87112",
+        "county": "Bernalillo",
+        "lat": 35.10917,
+        "lon": -106.54444,
+        "phone": "505-299-2579",
+        "website": "https://www.abqislamiccenter.org/",
+        "status": "active",
+        "source": "Facility website (abqislamiccenter.org); Moonode directory"
       }
     }
   ]
